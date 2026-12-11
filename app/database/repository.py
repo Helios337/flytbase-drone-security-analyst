@@ -232,12 +232,19 @@ def sync_rules(session: Session, rules: Iterable[RuleDefinition]) -> None:
 # Jobs
 # --------------------------------------------------------------------------
 def find_reusable_job(session: Session, video_id: str, config_hash: str) -> ProcessingJob | None:
+    """Match a finished or in-flight job for the same config.
+
+    In-flight rows matter: a container restart must not queue a duplicate full
+    run while the previous attempt is still executing.
+    """
     return session.scalar(
-        select(ProcessingJob).where(
+        select(ProcessingJob)
+        .where(
             ProcessingJob.video_id == video_id,
             ProcessingJob.config_hash == config_hash,
-            ProcessingJob.status == "succeeded",
+            ProcessingJob.status.in_(("queued", "running", "succeeded")),
         )
+        .order_by(ProcessingJob.created_at.desc())
     )
 
 

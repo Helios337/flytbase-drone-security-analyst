@@ -213,6 +213,28 @@ def test_claim_next_job_returns_none_when_queue_empty(db_session):
     assert claim_next_job(db_session, lease_s=60) is None
 
 
+def test_find_reusable_job_matches_in_flight_and_succeeded_runs(db_session):
+    from app.database.repository import find_reusable_job
+
+    _seed_video(db_session)
+    job = _started_job(db_session)
+    db_session.flush()
+
+    # Queued and running rows are reused, so a restart cannot queue a duplicate run.
+    assert find_reusable_job(db_session, VIDEO_ID, "deadbeef" * 8).id == job.id
+    job.status = "running"
+    db_session.flush()
+    assert find_reusable_job(db_session, VIDEO_ID, "deadbeef" * 8).id == job.id
+
+    job.status = "succeeded"
+    db_session.flush()
+    assert find_reusable_job(db_session, VIDEO_ID, "deadbeef" * 8).id == job.id
+
+    job.status = "cancelled"
+    db_session.flush()
+    assert find_reusable_job(db_session, VIDEO_ID, "deadbeef" * 8) is None
+
+
 def test_clear_job_results_leaves_that_job_reusable(db_session):
     _seed_video(db_session)
     job = _started_job(db_session)
