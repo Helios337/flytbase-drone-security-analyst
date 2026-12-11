@@ -28,5 +28,9 @@ COPY migrations ./migrations
 COPY alembic.ini ./
 COPY scripts ./scripts
 
+# The recorded clip is 659 MB, larger than Railway's smallest volume. Bake the
+# immutable dataset and weights into the image; the volume holds evidence only.
+RUN python scripts/bake_assets.py /opt/assets
+
 EXPOSE 8000 8501
 CMD ["bash", "scripts/start.sh"]
