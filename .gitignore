@@ -1,0 +1,22 @@
+# Large or generated files stay out of Git.
+data/
+artifacts/
+models/
+.venv/
+.pytest_cache/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Model weights are downloaded, not committed.
+*.pt
+*.onnx
+*.engine
+
+# Local secrets and machine-specific settings.
+.env
+
+# OS noise.
+.DS_Store
+
+.playwright-mcp/

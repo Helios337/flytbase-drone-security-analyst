@@ -1,0 +1,77 @@
+# Reproducible local prototype: API, worker, PostgreSQL, dashboard.
+# The dataset and model weights are mounted read-only from the host and are
+# never baked into an image.
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: flytbase
+      POSTGRES_PASSWORD: flytbase
+      POSTGRES_DB: flytbase_analyst
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U flytbase -d flytbase_analyst"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  api:
+    build: .
+    environment:
+      DATABASE_URL: postgresql+psycopg://flytbase:flytbase@postgres:5432/flytbase_analyst
+      DATA_ROOT: /data/airlock
+      ARTIFACTS_ROOT: /app/artifacts
+      DEVICE: cpu
+      AGENT_PROVIDER: deterministic
+    volumes:
+      - ./data/raw/airlock:/data/airlock:ro
+      - ./models:/app/models:ro
+      - ./artifacts:/app/artifacts
+    command: >
+      sh -c "alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port 8000"
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8000/api/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+  worker:
+    build: .
+    environment:
+      DATABASE_URL: postgresql+psycopg://flytbase:flytbase@postgres:5432/flytbase_analyst
+      DATA_ROOT: /data/airlock
+      ARTIFACTS_ROOT: /app/artifacts
+      DEVICE: cpu
+    volumes:
+      - ./data/raw/airlock:/data/airlock:ro
+      - ./models:/app/models:ro
+      - ./artifacts:/app/artifacts
+    command: >
+      sh -c "alembic upgrade head && python -m app.worker"
+    depends_on:
+      api:
+        condition: service_healthy
+
+  dashboard:
+    build: .
+    environment:
+      API_BASE_URL: http://api:8000
+      DATA_ROOT: /data/airlock
+    volumes:
+      - ./data/raw/airlock:/data/airlock:ro
+    command: >
+      streamlit run dashboard/Home.py --server.port 8501 --server.address 0.0.0.0
+    ports:
+      - "8501:8501"
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  pgdata:

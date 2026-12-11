@@ -1,0 +1,99 @@
+# Security configuration for the DJI_1002 prototype.
+#
+# IMPORTANT: every zone here is an OPERATOR ASSUMPTION. The AirLock+ dataset does not
+# publish property boundaries, driveways or access schedules for this neighbourhood.
+# The polygons were drawn from the recorded target-vehicle GPS track so that the demo
+# exercises real coordinates, but they are not surveyed ground truth.
+#
+# Coordinates are (lon, lat) WGS84, matching the telemetry CSV column order used by
+# shapely. Pixel-space zones would use (x, y) from the top-left of the source frame and
+# are deliberately not used here: DJI_1002 is a transit flight (the drone covers 723 m),
+# so a fixed pixel polygon drifts off its real location within seconds.
+
+zones:
+  - id: property_perimeter
+    space: geo
+    name: Monitored property perimeter
+    description: >-
+      Operator-configured rectangular perimeter, roughly 150 m by 150 m, centred on the
+      block where the recorded target vehicle stops. Assumption, not dataset ground truth.
+    points:
+      - [-97.765980, 30.278820]
+      - [-97.764420, 30.278820]
+      - [-97.764420, 30.280180]
+      - [-97.765980, 30.280180]
+
+  - id: access_gate
+    space: geo
+    name: Access gate apron
+    description: >-
+      Operator-configured 36 m square around the point where the recorded vehicle comes to
+      rest. Stands in for a driveway gate apron. Assumption, not dataset ground truth.
+    points:
+      - [-97.765426, 30.279318]
+      - [-97.765052, 30.279318]
+      - [-97.765052, 30.279642]
+      - [-97.765426, 30.279642]
+
+rules:
+  - key: property_perimeter_entry
+    version: 1
+    name: Vehicle enters the monitored perimeter
+    rule_type: geofence_entry
+    severity: medium
+    enabled: true
+    description: >-
+      Fires when the tracked vehicle's recorded GPS crosses into the monitored perimeter.
+    params:
+      zone_id: property_perimeter
+
+  - key: access_gate_stop
+    version: 1
+    name: Vehicle stationary at the access gate
+    rule_type: geofence_dwell
+    severity: high
+    enabled: true
+    description: >-
+      Fires when the tracked vehicle stays inside the gate apron while moving slower than
+      1 m/s for at least 3 s. Prototype default: the recorded 6.5-minute clip contains a
+      ~5 s stop, so longer thresholds would simply produce no events on this footage.
+      This is a configurable default, not an industry standard.
+    params:
+      zone_id: access_gate
+      dwell_s: 3.0
+      max_speed_mps: 1.0
+      cooldown_s: 30.0
+
+  - key: high_vehicle_occupancy
+    version: 1
+    name: High vehicle count in frame
+    rule_type: frame_occupancy
+    severity: low
+    enabled: true
+    description: >-
+      Fires when at least 25 vehicle-class detections appear in one analysed frame for 4
+      consecutive analysed frames. Whole-frame count, used as an activity proxy because a
+      geofenced pixel zone is not valid on a moving camera. At threshold 15 this clip
+      produced six alerts whose peaks were 19, 16, 18, 17, 57 and 16 objects; 25 keeps only
+      the dense parking area (peak 57) and drops street-level counts that are normal here.
+    params:
+      classes: [car, van, truck, bus, motor, tricycle, awning-tricycle]
+      threshold: 25
+      persistence_frames: 4
+      cooldown_s: 60.0
+
+  - key: person_observed_in_frame
+    version: 1
+    name: Person observed in frame
+    rule_type: class_presence
+    severity: medium
+    enabled: false
+    description: >-
+      Disabled by default. The detector produces pedestrian false positives on shadows and
+      roof edges at this altitude, so this rule would raise alerts that a reviewer would
+      dismiss. Enable only after measuring precision on your own footage.
+    params:
+      classes: [person, pedestrian, people]
+      min_confidence: 0.6
+      min_count: 1
+      cooldown_s: 120.0
