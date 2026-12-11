@@ -62,8 +62,10 @@ Docker Compose runs the detector on CPU.
 The MPS path is a local convenience and is not exercised inside the container.
 Throughput in the container will be lower than the local measurements.
 
-The compose file resolves with `docker compose config`, but the image was not built on this machine because the Docker daemon was not running.
-That build is unverified here; the native virtual environment is the path that was actually executed end to end.
+The compose file builds and runs on this machine.
+The image was built and smoke-tested: migrations applied, the mounted dataset registered, and a short container job succeeded on CPU (`3 frames, 39 detections, 10 tracks, 1 event`).
+The Debian sources in the image are rewritten from HTTP to HTTPS because this host blocks plain HTTP.
+Throughput in the container will be lower than the local MPS measurements, and full-clip container timing was not measured.
 
 ## 11. The agent is a retrieval interface, not an analyst
 

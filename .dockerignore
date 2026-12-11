@@ -1,0 +1,16 @@
+# Keep the build context small: the image copies only source, never data.
+data/
+artifacts/
+models/
+.venv/
+.git/
+tests/
+docs/
+.pytest_cache/
+.playwright-mcp/
+__pycache__/
+*.pt
+*.onnx
+*.engine
+.env
+.DS_Store
