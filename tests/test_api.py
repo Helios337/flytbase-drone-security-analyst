@@ -149,6 +149,11 @@ def test_alert_acknowledge_is_idempotent(client, seeded, db_session):
     )
 
 
+def test_telemetry_stride_accepts_the_dashboard_maximum(client, seeded):
+    assert client.get(f"/api/videos/{VIDEO_ID}/telemetry?stride=120").status_code == 200
+    assert client.get(f"/api/videos/{VIDEO_ID}/telemetry?stride=121").status_code == 422
+
+
 def test_unknown_alert_is_404(client):
     assert client.post("/api/alerts/999999/acknowledge").status_code == 404
 

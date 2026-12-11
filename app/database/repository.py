@@ -673,6 +673,8 @@ def list_frames(
     *,
     start_frame: int | None = None,
     end_frame: int | None = None,
+    start_pts: float | None = None,
+    end_pts: float | None = None,
     inference_status: str | None = None,
     limit: int = 500,
     offset: int = 0,
@@ -684,6 +686,10 @@ def list_frames(
         statement = statement.where(Frame.frame_index >= start_frame)
     if end_frame is not None:
         statement = statement.where(Frame.frame_index <= end_frame)
+    if start_pts is not None:
+        statement = statement.where(Frame.pts_s >= start_pts)
+    if end_pts is not None:
+        statement = statement.where(Frame.pts_s <= end_pts)
     if inference_status:
         statement = statement.where(Frame.inference_status == inference_status)
     statement = statement.order_by(Frame.frame_index).limit(min(limit, 5000)).offset(offset)
