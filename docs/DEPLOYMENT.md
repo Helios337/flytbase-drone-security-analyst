@@ -61,7 +61,7 @@ railway add --database postgres
 
 railway add --service app
 railway volume add --service app --mount-path /data
-railway domain --service app --port 8000
+railway domain --service app --port 8080
 railway variables --service app --set 'DATABASE_URL=${{Postgres.DATABASE_URL}}' \
   --set 'DATA_ROOT=/opt/assets/airlock' --set 'ARTIFACTS_ROOT=/data/artifacts' \
   --set 'MODEL_WEIGHTS=/opt/assets/models/visdrone-yolo11s/yolo11s-visdrone.pt' \
@@ -69,7 +69,7 @@ railway variables --service app --set 'DATABASE_URL=${{Postgres.DATABASE_URL}}' 
 railway up --service app
 
 railway add --service dashboard
-railway domain --service dashboard --port 8501
+railway domain --service dashboard --port 8080
 railway variables --service dashboard --set 'SERVICE_ROLE=dashboard' \
   --set 'RAILWAY_DOCKERFILE_PATH=Dockerfile.dashboard' \
   --set 'API_BASE_URL=https://<app domain>'

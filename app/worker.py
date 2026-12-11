@@ -144,7 +144,7 @@ def main(argv: list[str] | None = None) -> int:
                 f"{'Queued' if created else 'Reusing'} job {job.id} "
                 f"(status {job.status}, config {job.config})"
             )
-        if not (args.submit and args.once):
+        if not args.submit:
             return 0
 
     stopping = False
