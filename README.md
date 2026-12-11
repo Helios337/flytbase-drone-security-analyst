@@ -113,6 +113,12 @@ docker compose up --build
 This starts PostgreSQL, the API, the worker and the dashboard.
 The dataset and weights are mounted read-only from the host, and container inference runs on CPU.
 
+### Railway
+
+The same image deploys to Railway as two services, `app` (API plus worker on a data volume) and `dashboard` (Streamlit).
+First boot downloads the dataset and weights into the volume, verifies the video checksum, migrates the schema and queues the full processing run.
+Exact variables and CLI commands: `docs/DEPLOYMENT.md`.
+
 ## Tests
 
 ```
@@ -153,6 +159,7 @@ Security rules and zones live in `app/security/rules.yaml` and are versioned in 
 - `docs/EXPERIMENTS.md`: detector comparison, sampling and measured results.
 - `docs/LIMITATIONS.md`: what this data cannot support.
 - `docs/REPORT_OUTLINE.md`: submission report and video checklist.
+- `docs/DEPLOYMENT.md`: Railway services, volumes, variables and first-boot behaviour.
 
 ## Licence and attribution
 

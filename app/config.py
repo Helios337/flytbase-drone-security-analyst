@@ -10,7 +10,7 @@ from __future__ import annotations
 from functools import lru_cache
 from pathlib import Path
 
-from pydantic import Field
+from pydantic import Field, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
@@ -28,6 +28,15 @@ class Settings(BaseSettings):
     database_url: str = "postgresql+psycopg://localhost:5432/flytbase_analyst"
     data_root: Path = PROJECT_ROOT / "data" / "raw" / "airlock"
     artifacts_root: Path = PROJECT_ROOT / "artifacts"
+
+    @field_validator("database_url")
+    @classmethod
+    def _use_psycopg_driver(cls, value: str) -> str:
+        """Managed providers hand out plain postgres URLs; SQLAlchemy needs the driver named."""
+        for prefix in ("postgresql+psycopg://", "postgres://", "postgresql://"):
+            if value.startswith(prefix):
+                return "postgresql+psycopg://" + value[len(prefix) :]
+        return value
 
     # --- Selected real dataset sequence (paths relative to data_root) ---
     video_relpath: str = "uav-video/1080p/DJI_1002_1080p.mp4"

@@ -11,13 +11,14 @@ from dataclasses import asdict
 from pathlib import Path
 from typing import Annotated, Any
 
-from fastapi import APIRouter, Depends, HTTPException, Query, status
+from fastapi import APIRouter, Depends, HTTPException, Query, Response, status
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 from sqlalchemy import text
 from sqlalchemy.orm import Session
 
 from app.api import serializers as s
+from app.api.frame_images import frame_image_cache
 from app.api.deps import get_session
 from app.config import Settings, get_settings
 from app.database import repository
@@ -218,6 +219,28 @@ def frame_detail(
         "tracks": [s.observation_dict(o) for o in observations],
         "telemetry": s.telemetry_dict(telemetry) if telemetry else None,
     }
+
+
+@router.get("/videos/{video_id}/frames/{frame_index}/image")
+def frame_image(
+    video_id: str,
+    frame_index: int,
+    session: Annotated[Session, Depends(get_session)],
+) -> Response:
+    video = repository.get_video(session, video_id)
+    if video is None:
+        raise HTTPException(status_code=404, detail="video not found")
+    source = Path(video.source_path)
+    if not source.is_file():
+        raise HTTPException(status_code=404, detail=f"source video not found: {source}")
+    data = frame_image_cache().frame_jpeg(video_id, source, frame_index)
+    if data is None:
+        raise HTTPException(status_code=404, detail=f"frame {frame_index} could not be decoded")
+    return Response(
+        content=data,
+        media_type="image/jpeg",
+        headers={"Cache-Control": "public, max-age=3600"},
+    )
 
 
 @router.get("/videos/{video_id}/telemetry")

@@ -123,6 +123,28 @@ def test_indexed_frame_endpoint_is_404_when_frame_was_never_read(client, seeded)
     assert response.status_code == 404
 
 
+def test_frame_image_endpoint_serves_the_source_frame(client, db_session, synthetic_video):
+    db_session.add(
+        VideoAsset(
+            id="vid_image00000000",
+            source_path=str(synthetic_video),
+            checksum_sha256="b" * 64,
+            codec="h264",
+            width=320,
+            height=240,
+            fps_num=10,
+            fps_den=1,
+            frame_count=20,
+        )
+    )
+    db_session.flush()
+    response = client.get("/api/videos/vid_image00000000/frames/5/image")
+    assert response.status_code == 200
+    assert response.headers["content-type"] == "image/jpeg"
+    assert response.content[:2] == b"\xff\xd8"
+    assert client.get("/api/videos/vid_image00000000/frames/999/image").status_code == 404
+
+
 def test_event_filter_and_detail_round_trip(client, seeded):
     events = client.get("/api/events", params={"severity": "high"}).json()["events"]
     assert len(events) == 1

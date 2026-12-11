@@ -62,7 +62,7 @@ frame = detail["frame"]
 detections = detail["detections"]
 tracks = detail["tracks"]
 
-image = read_frame(int(frame_index))
+image = read_frame(video_id, int(frame_index))
 if image is None:
     st.error(f"Could not decode source frame {frame_index}.")
 else:

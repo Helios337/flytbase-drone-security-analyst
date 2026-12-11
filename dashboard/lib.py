@@ -74,15 +74,15 @@ def hhmmss(seconds: float | None) -> str:
     return f"{total // 3600:02d}:{(total % 3600) // 60:02d}:{total % 60:02d}"
 
 
-def read_frame(frame_index: int) -> np.ndarray | None:
-    """Read the original video pixel for display. Frames are never stored in the DB."""
-    capture = cv2.VideoCapture(str(settings().video_path))
-    try:
-        capture.set(cv2.CAP_PROP_POS_FRAMES, float(frame_index))
-        ok, image = capture.read()
-        return image if ok else None
-    finally:
-        capture.release()
+def read_frame(video_id: str, frame_index: int) -> np.ndarray | None:
+    """Fetch the original frame as a JPEG from the API. Frames are never stored in the DB."""
+    response = httpx.get(
+        api_url(f"/api/videos/{video_id}/frames/{frame_index}/image"), timeout=60
+    )
+    if response.status_code != 200:
+        return None
+    image = cv2.imdecode(np.frombuffer(response.content, np.uint8), cv2.IMREAD_COLOR)
+    return image
 
 
 CLASS_COLORS = {
