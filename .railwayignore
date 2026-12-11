@@ -1,0 +1,16 @@
+# Keep the upload small. Railway packs the working tree, not just tracked files.
+data/
+artifacts/
+models/
+.venv/
+.git/
+tests/
+docs/
+.pytest_cache/
+.playwright-mcp/
+__pycache__/
+*.pt
+*.onnx
+*.engine
+.env
+.DS_Store

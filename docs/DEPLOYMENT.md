@@ -17,13 +17,27 @@ The dashboard owns no data: every count comes from the API, and frames are fetch
 `scripts/start_app.sh` runs in order:
 
 1. `scripts/bootstrap_dataset.py` verifies the baked dataset files and the video SHA-256 prefix. The files are downloaded into the image at build time by `scripts/bake_assets.py`, because Railway's smallest volume is 500 MB and the clip is 659 MB. A partial or mismatched file stops the boot instead of entering the pipeline.
-2. `alembic upgrade head` applies the schema.
-3. `python -m app.worker --register --submit --fps 5` starts in the background. Registration is idempotent; the submit reuses an existing job with the same config hash, so restarts do not duplicate work.
-4. `uvicorn` serves the API on `$PORT`.
+2. If `SEED_DB_FILE` points at a SQL dump, `scripts/seed_results.py` restores it once (see "Preloading verified results" below).
+3. `alembic upgrade head` applies the schema.
+4. Unless `AUTO_PROCESS=0`, `python -m app.worker --register --submit --fps 5` starts in the background. Registration is idempotent; the submit reuses an existing job with the same config hash, so restarts do not duplicate work.
+5. `uvicorn` serves the API on `$PORT`.
 
 The first boot processes 1,948 of 23,372 source frames.
-Processing took 623 s on the local Apple M3 GPU path; expect longer on Railway CPU. The job is queued in PostgreSQL, so the API answers immediately and the dashboard shows progress.
+Processing took 623 s on the local Apple M3 GPU path; expect longer on Railway CPU.
+The job is queued in PostgreSQL, so the API answers immediately and the dashboard shows progress.
 Evidence JPEGs are written to the mounted volume, so they survive restarts.
+
+## Preloading verified results
+
+A full CPU pass on Railway takes hours, so a deployment can be given the rows of a run that was already verified locally:
+
+1. `pg_dump -d flytbase_analyst --no-owner --no-acl --inserts -f seed.sql` on the machine that holds the verified run, after removing any line that starts with a backslash (psql meta-commands such as `\restrict`, added by recent `pg_dump` versions).
+2. Build an image that copies `seed.sql` and runs `python scripts/seed_results.py /app/seed.sql` before `uvicorn`.
+3. Set `RAILWAY_DOCKERFILE_PATH` to that Dockerfile, deploy, then set it back to `Dockerfile`.
+
+The script drops and recreates the `public` schema, so it must only run against a database whose contents can be replaced.
+It writes a `.seed_complete` marker next to `ARTIFACTS_ROOT` and never seeds twice, which matters because a crash loop that re-seeds on every restart will fill the 500 MB Postgres volume and leave PostgreSQL unable to start.
+The seeded rows are real measurements; the job row, metrics and evidence pointers come from the verified run.
 
 ## Variables
 

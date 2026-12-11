@@ -5,6 +5,13 @@
 set -euo pipefail
 
 python scripts/bootstrap_dataset.py
+
+# One-off: preload a deployment with the rows of an already verified run so a
+# first visit does not wait for a full inference pass. Unset after use.
+if [ -n "${SEED_DB_FILE:-}" ] && [ -f "${SEED_DB_FILE}" ]; then
+    python scripts/seed_results.py "${SEED_DB_FILE}"
+fi
+
 alembic upgrade head
 
 # AUTO_PROCESS=0 keeps the worker off, for a deployment that only serves the
