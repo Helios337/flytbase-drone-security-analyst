@@ -10,7 +10,7 @@ from __future__ import annotations
 from functools import lru_cache
 from pathlib import Path
 
-from pydantic import Field, field_validator
+from pydantic import AliasChoices, Field, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
@@ -84,13 +84,45 @@ class Settings(BaseSettings):
     evidence_jpeg_quality: int = 88
     evidence_padding_px: int = 24
 
-    # --- Agent ---
-    agent_provider: str = Field(default="deterministic", description="'deterministic' or 'openai'.")
-    agent_model: str = "gpt-4o-mini"
-    agent_base_url: str | None = None
-    agent_api_key: str | None = None
+    # --- Language and vision models (OpenAI-compatible API, OpenRouter by default) ---
+    # "auto" uses the LLM when a key is configured and the deterministic router otherwise.
+    agent_provider: str = Field(
+        default="auto", description="'auto', 'llm' (alias 'openai') or 'deterministic'."
+    )
+    agent_model: str = Field(
+        default="google/gemini-3.8-flash",
+        validation_alias=AliasChoices("LLM_MODEL", "AGENT_MODEL"),
+    )
+    vision_model: str = Field(
+        default="google/gemini-3.8-flash",
+        validation_alias=AliasChoices("VISION_MODEL", "VLM_MODEL"),
+    )
+    agent_base_url: str | None = Field(
+        default="https://openrouter.ai/api/v1",
+        validation_alias=AliasChoices("LLM_BASE_URL", "AGENT_BASE_URL"),
+    )
+    agent_api_key: str | None = Field(
+        default=None,
+        validation_alias=AliasChoices("OPENROUTER_API_KEY", "LLM_API_KEY", "AGENT_API_KEY"),
+    )
     agent_temperature: float = 0.0
-    agent_max_tool_rounds: int = 6
+    agent_max_tool_rounds: int = 8
+    llm_timeout_s: float = 60.0
+
+    # --- Video intelligence (VLM captions and rolling summaries) ---
+    caption_interval_s: float = Field(
+        default=5.0, description="Seconds of video between captioned keyframes."
+    )
+    summary_segment_s: float = Field(
+        default=60.0, description="Length of one rolling-context summary segment."
+    )
+    caption_workers: int = 6
+
+    @property
+    def llm_enabled(self) -> bool:
+        if self.agent_provider == "deterministic":
+            return False
+        return bool(self.agent_api_key)
 
     # --- Worker ---
     worker_poll_interval_s: float = 2.0

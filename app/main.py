@@ -11,6 +11,7 @@ from fastapi import FastAPI
 
 from app import __version__
 from app.api.agent import router as agent_router
+from app.api.intel import router as intel_router
 from app.api.routes import router as index_router
 
 logging.basicConfig(
@@ -28,6 +29,7 @@ def create_app() -> FastAPI:
         ),
     )
     app.include_router(index_router)
+    app.include_router(intel_router)
     app.include_router(agent_router)
     return app
 

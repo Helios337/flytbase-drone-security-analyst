@@ -124,3 +124,148 @@ def draw_overlay(image: np.ndarray, boxes: list[dict[str, Any]]) -> np.ndarray:
             cv2.LINE_AA,
         )
     return cv2.cvtColor(canvas, cv2.COLOR_BGR2RGB)
+
+
+# ---------------------------------------------------------------------------
+# Presentation helpers shared by every view.
+# ---------------------------------------------------------------------------
+SEVERITY_COLORS = {
+    "critical": "#EF4444",
+    "high": "#F97316",
+    "medium": "#EAB308",
+    "low": "#22C55E",
+    "info": "#64748B",
+    "none": "#64748B",
+}
+SEVERITY_ICONS = {"critical": "🚨", "high": "⚠️", "medium": "🔶", "low": "🟢", "info": "ℹ️"}
+
+_CSS = """
+<style>
+.block-container {padding-top: 2.2rem; max-width: 1400px;}
+h1 {font-weight: 800; letter-spacing: -0.02em;}
+.hero {background: linear-gradient(135deg, #0F2A44 0%, #111A2E 60%, #1B1340 100%);
+  border: 1px solid #1F2A44; border-radius: 16px; padding: 22px 26px; margin-bottom: 18px;}
+.hero .eyebrow {color: #22D3EE; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em;
+  text-transform: uppercase;}
+.hero .headline {font-size: 1.25rem; font-weight: 650; color: #F1F5F9; margin-top: 6px; line-height: 1.45;}
+.hero .sub {color: #94A3B8; font-size: 0.88rem; margin-top: 8px;}
+.kpi {background: #111A2E; border: 1px solid #1F2A44; border-radius: 14px; padding: 14px 16px;}
+.kpi .label {color: #94A3B8; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.08em;}
+.kpi .value {color: #F8FAFC; font-size: 1.7rem; font-weight: 750; margin-top: 2px;}
+.kpi .hint {color: #64748B; font-size: 0.76rem;}
+.card {background: #111A2E; border: 1px solid #1F2A44; border-radius: 14px; padding: 14px 16px;
+  margin-bottom: 10px;}
+.alert-card {border-left: 4px solid var(--sev); background: #111A2E; border-radius: 10px;
+  padding: 12px 14px; margin-bottom: 10px; border-top: 1px solid #1F2A44;
+  border-right: 1px solid #1F2A44; border-bottom: 1px solid #1F2A44;}
+.alert-card .top {display: flex; gap: 8px; align-items: center; flex-wrap: wrap;}
+.alert-card .msg {color: #F1F5F9; font-weight: 600; margin-top: 4px;}
+.alert-card .why {color: #94A3B8; font-size: 0.84rem; margin-top: 4px;}
+.alert-card .rec {color: #A5F3FC; font-size: 0.84rem; margin-top: 6px;}
+.pill {display: inline-block; padding: 1px 9px; border-radius: 999px; font-size: 0.72rem;
+  font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #0B1220;}
+.tag {display: inline-block; padding: 1px 8px; border-radius: 6px; font-size: 0.74rem;
+  background: #1E293B; color: #CBD5E1; margin-right: 4px;}
+.frame-card {background: #0E1628; border: 1px solid #1F2A44; border-radius: 12px; padding: 12px 14px;
+  margin-bottom: 8px;}
+.frame-card .meta {color: #64748B; font-size: 0.76rem;}
+.frame-card .raw {color: #CBD5E1; font-size: 0.9rem; margin-top: 4px;}
+.frame-card .analysis {color: #F1F5F9; font-size: 0.92rem; margin-top: 6px;}
+.muted {color: #94A3B8;}
+</style>
+"""
+
+
+def inject_css() -> None:
+    st.markdown(_CSS, unsafe_allow_html=True)
+
+
+def _esc(value: Any) -> str:
+    import html
+
+    return html.escape("" if value is None else str(value))
+
+
+def pill(severity: str) -> str:
+    color = SEVERITY_COLORS.get(severity, "#64748B")
+    return f'<span class="pill" style="background:{color}">{_esc(severity)}</span>'
+
+
+def tag(text: str) -> str:
+    return f'<span class="tag">{_esc(text)}</span>'
+
+
+def hero(eyebrow: str, headline: str, sub: str = "") -> None:
+    st.markdown(
+        f'<div class="hero"><div class="eyebrow">{_esc(eyebrow)}</div>'
+        f'<div class="headline">{_esc(headline)}</div>'
+        + (f'<div class="sub">{_esc(sub)}</div>' if sub else "")
+        + "</div>",
+        unsafe_allow_html=True,
+    )
+
+
+def kpi_row(items: list[tuple[str, Any, str]]) -> None:
+    columns = st.columns(len(items))
+    for column, (label, value, hint) in zip(columns, items):
+        column.markdown(
+            f'<div class="kpi"><div class="label">{_esc(label)}</div>'
+            f'<div class="value">{_esc(value)}</div><div class="hint">{_esc(hint)}</div></div>',
+            unsafe_allow_html=True,
+        )
+
+
+def alert_card(alert: dict[str, Any], *, show_recommendation: bool = True) -> None:
+    severity = alert.get("severity", "info")
+    color = SEVERITY_COLORS.get(severity, "#64748B")
+    when = alert.get("time") or alert.get("when") or ""
+    location = alert.get("location_name") or (alert.get("location") or "").replace("_", " ").title()
+    category = alert.get("category", "")
+    html = (
+        f'<div class="alert-card" style="--sev:{color}"><div class="top">{pill(severity)}'
+        + (tag(when) if when else "")
+        + (tag(location) if location else "")
+        + (tag(category) if category else "")
+        + (tag(alert["rule_key"]) if alert.get("rule_key") else "")
+        + f'</div><div class="msg">{_esc(alert.get("message") or alert.get("headline"))}</div>'
+        + (f'<div class="why">Why: {_esc(alert.get("reason"))}</div>' if alert.get("reason") else "")
+        + (
+            f'<div class="rec">➜ {_esc(alert.get("recommendation"))}</div>'
+            if show_recommendation and alert.get("recommendation")
+            else ""
+        )
+        + "</div>"
+    )
+    st.markdown(html, unsafe_allow_html=True)
+
+
+def frame_card(frame: dict[str, Any], alerts: list[dict[str, Any]] | None = None) -> None:
+    telemetry = frame.get("telemetry") or {}
+    bits = [f"Frame {frame.get('frame_no')}", frame.get("time", ""), frame.get("location_name", "")]
+    if telemetry.get("battery_pct") is not None:
+        bits.append(f"battery {telemetry['battery_pct']:.0f}%")
+    if telemetry.get("altitude_m") is not None:
+        bits.append(f"alt {telemetry['altitude_m']:.0f} m")
+    if telemetry.get("wind_mps") is not None:
+        bits.append(f"wind {telemetry['wind_mps']:.0f} m/s")
+    if frame.get("perception_source") == "llm":
+        bits.append("perception: LLM")
+    worst = None
+    for alert in alerts or []:
+        order = ["info", "low", "medium", "high", "critical"]
+        if worst is None or order.index(alert["severity"]) > order.index(worst):
+            worst = alert["severity"]
+    border = f"border-left: 4px solid {SEVERITY_COLORS[worst]};" if worst else ""
+    st.markdown(
+        f'<div class="frame-card" style="{border}"><div class="meta">{_esc(" · ".join(b for b in bits if b))}</div>'
+        f'<div class="raw">📷 {_esc(frame.get("description"))}</div>'
+        f'<div class="analysis">🧠 {_esc(frame.get("analysis"))}</div></div>',
+        unsafe_allow_html=True,
+    )
+
+
+def ai_status() -> dict[str, Any]:
+    try:
+        return api_get("/api/ai/status")
+    except Exception:  # noqa: BLE001
+        return {"llm_enabled": False}

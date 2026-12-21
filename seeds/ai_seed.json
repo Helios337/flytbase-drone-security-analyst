@@ -1,0 +1,5690 @@
+{
+ "captions": [
+  {
+   "video_id": "vid_86ecfd79e1cd",
+   "frame_index": 0,
+   "pts_s": 0.0,
+   "caption": "An aerial nadir view shows a recreational park area with a tennis court, access road, small parking area, and several parked vehicles.",
+   "scene": "park and recreational facility",
+   "activity": "vehicles parked in access driveway and parking stalls, no active movement observed",
+   "objects": [
+    {
+     "type": "pickup",
+     "color": "red",
+     "count": 1,
+     "description": "parked in the middle of an access driveway",
+     "position": "centre"
+    },
+    {
+     "type": "car",
+     "color": "black",
+     "count": 1,
+     "description": "parked near trees along the access driveway",
+     "position": "centre"
+    },
+    {
+     "type": "car",
+     "color": "white",
+     "count": 1,
+     "description": "parked in a designated parking stall near a small building",
+     "position": "bottom-centre"
+    },
+    {
+     "type": "suv",
+     "color": "black",
+     "count": 1,
+     "description": "parked along the driveway adjacent to the tennis court",
+     "position": "bottom-right"
+    },
+    {
+     "type": "car",
+     "color": "silver",
+     "count": 1,
+     "description": "partially visible on the main road",
+     "position": "top-right"
+    }
+   ],
+   "tags": [
+    "park",
+    "tennis court",
+    "driveway",
+    "parked cars",
+    "trees",
+    "aerial",
+    "daytime"
+   ],
+   "risk_level": "none",
+   "risk_reason": "",
+   "detector_counts": {
+    "car": 5
+   },
+   "model": "google/gemini-3.8-flash"
+  },
+  {
+   "video_id": "vid_86ecfd79e1cd",
+   "frame_index": 300,
+   "pts_s": 5.005000000000001,
+   "caption": "An aerial view shows a red car driving along an access road adjacent to grassy fields, parking bays, and a tennis court. Several vehicles are parked nearby, with a pedestrian and bicycle visible beside the parking area.",
+   "scene": "residential or park grounds with driveway and tennis court",
+   "activity": "vehicle driving down the access road while other vehicles are parked",
+   "objects": [
+    {
+     "type": "car",
+     "color": "red",
+     "count": 1,
+     "description": "sedan driving along the curved access road",
+     "position": "centre-left"
+    },
+    {
+     "type": "car",
+     "color": "black",
+     "count": 1,
+     "description": "car parked in a diagonal parking space",
+     "position": "centre"
+    },
+    {
+     "type": "car",
+     "color": "white",
+     "count": 1,
+     "description": "car parked adjacent to a low building",
+     "position": "lower centre"
+    },
+    {
+     "type": "car",
+     "color": "black",
+     "count": 1,
+     "description": "vehicle parked along the road edge near the tennis court",
+     "position": "bottom-right corner"
+    },
+    {
+     "type": "person",
+     "color": null,
+     "count": 1,
+     "description": "pedestrian standing or walking near the parking stalls",
+     "position": "centre"
+    },
+    {
+     "type": "bicycle",
+     "color": null,
+     "count": 1,
+     "description": "bicycle near the pedestrian beside the parking spaces",
+     "position": "centre"
+    }
+   ],
+   "tags": [
+    "aerial",
+    "access road",
+    "parking",
+    "tennis court",
+    "car",
+    "pedestrian",
+    "bicycle",
+    "trees",
+    "residential"
+   ],
+   "risk_level": "none",
+   "risk_reason": "",
+   "detector_counts": {
+    "pedestrian": 1,
+    "bicycle": 1,
+    "car": 4
+   },
+   "model": "google/gemini-3.8-flash"
+  },
+  {
+   "video_id": "vid_86ecfd79e1cd",
+   "frame_index": 600,
+   "pts_s": 10.010000000000002,
+   "caption": "An aerial view shows a park facility with tennis courts, open grass, and an access road where a red car is driving. Other vehicles are parked in the lot or traveling along the adjacent multi-lane road.",
+   "scene": "park and recreational facility",
+   "activity": "vehicle navigating park access road, other vehicles parked or traveling on adjacent road",
+   "objects": [
+    {
+     "type": "car",
+     "color": "red",
+     "count": 1,
+     "description": "sedan driving along the curved park access road",
+     "position": "centre-left"
+    },
+    {
+     "type": "car",
+     "color": "white",
+     "count": 1,
+     "description": "sedan traveling eastbound on the main road",
+     "position": "top-left"
+    },
+    {
+     "type": "car",
+     "color": "black",
+     "count": 1,
+     "description": "parked car in the parking stalls near trees",
+     "position": "lower centre"
+    },
+    {
+     "type": "car",
+     "color": "white",
+     "count": 1,
+     "description": "parked vehicle near the utility or park building",
+     "position": "bottom centre"
+    }
+   ],
+   "tags": [
+    "park",
+    "tennis court",
+    "access road",
+    "parking lot",
+    "car",
+    "aerial",
+    "daytime"
+   ],
+   "risk_level": "none",
+   "risk_reason": "",
+   "detector_counts": {
+    "car": 4
+   },
+   "model": "google/gemini-3.8-flash"
+  },
+  {
+   "video_id": "vid_86ecfd79e1cd",
+   "frame_index": 900,
+   "pts_s": 15.015,
+   "caption": "An aerial view of a suburban four-way intersection with light vehicle traffic crossing between a residential complex with a pool and an open park area.",
+   "scene": "road intersection",
+   "activity": "light vehicle traffic navigating intersection, multiple vehicles parked in lot",
+   "objects": [
+    {
+     "type": "car",
+     "color": "dark",
+     "count": 1,
+     "description": "dark sedan or SUV approaching intersection westbound",
+     "position": "upper-centre, left of intersection"
+    },
+    {
+     "type": "car",
+     "color": "white",
+     "count": 1,
+     "description": "white sedan travelling westbound near intersection",
+     "position": "upper-centre, left of intersection"
+    },
+    {
+     "type": "pickup",
+     "color": "red",
+     "count": 1,
+     "description": "red vehicle stopped or approaching intersection northbound",
+     "position": "centre, on connecting road"
+    },
+    {
+     "type": "car",
+     "color": "dark",
+     "count": 1,
+     "description": "dark car travelling eastbound",
+     "position": "upper-right, along main road"
+    },
+    {
+     "type": "car",
+     "color": null,
+     "count": 15,
+     "description": "parked vehicles in residential parking lot and driveway",
+     "position": "lower-left along building and driveway"
+    },
+    {
+     "type": "person",
+     "color": null,
+     "count": 3,
+     "description": "pedestrians visible as small figures near sidewalks and crossings",
+     "position": "near crosswalks and walkways"
+    }
+   ],
+   "tags": [
+    "intersection",
+    "crosswalk",
+    "residential",
+    "swimming pool",
+    "park",
+    "parking lot",
+    "traffic",
+    "aerial"
+   ],
+   "risk_level": "none",
+   "risk_reason": "",
+   "detector_counts": {
+    "pedestrian": 3,
+    "car": 19
+   },
+   "model": "google/gemini-3.8-flash"
+  },
+  {
+   "video_id": "vid_86ecfd79e1cd",
+   "frame_index": 1200,
+   "pts_s": 20.020000000000003,
+   "caption": "An aerial nadir view of a four-way intersection with vehicles moving along the main road, bordered by residential housing, a multi-story building, and landscaped green areas.",
+   "scene": "suburban intersection",
+   "activity": "vehicles navigating the intersection, parked cars in adjacent lots and driveways",
+   "objects": [
+    {
+     "type": "car",
+     "color": "red",
+     "count": 1,
+     "description": "sedan travelling westbound near the crosswalk",
+     "position": "centre"
+    },
+    {
+     "type": "car",
+     "color": "white",
+     "count": 1,
+     "description": "sedan travelling eastbound approaching the intersection",
+     "position": "centre-left"
+    },
+    {
+     "type": "car",
+     "color": "black",
+     "count": 1,
+     "description": "sedan travelling eastbound alongside the white sedan",
+     "position": "centre-left"
+    },
+    {
+     "type": "car",
+     "color": "black",
+     "count": 1,
+     "description": "sedan travelling along the eastbound lane",
+     "position": "far right"
+    },
+    {
+     "type": "van",
+     "color": "white",
+     "count": 1,
+     "description": "van visible on the northbound road",
+     "position": "top centre"
+    },
+    {
+     "type": "car",
+     "color": "white",
+     "count": 2,
+     "description": "vehicles parked in a residential parking area",
+     "position": "bottom-left"
+    },
+    {
+     "type": "car",
+     "color": null,
+     "count": 8,
+     "description": "parked vehicles in residential driveways and adjacent property stalls",
+     "position": "scattered across left and top edges"
+    }
+   ],
+   "tags": [
+    "aerial",
+    "intersection",
+    "traffic",
+    "residential",
+    "parking",
+    "swimming pool"
+   ],
+   "risk_level": "none",
+   "risk_reason": "",
+   "detector_counts": {
+    "car": 14,
+    "van": 1
+   },
+   "model": "google/gemini-3.8-flash"
+  },
+  {
+   "video_id": "vid_86ecfd79e1cd",
+   "frame_index": 1500,
+   "pts_s": 25.025000000000002,
+   "caption": "An aerial view of an urban intersection and commercial building with light road traffic. A red car travels along the main multi-lane roadway, while other vehicles approach on a connecting street.",
+   "scene": "urban intersection",
+   "activity": "light traffic moving through an intersection and along adjacent streets",
+   "objects": [
+    {
+     "type": "car",
+     "color": "red",
+     "count": 1,
+     "description": "sedan traveling eastbound on the main roadway",
+     "position": "centre"
+    },
+    {
+     "type": "car",
+     "color": "blue",
+     "count": 1,
+     "description": "dark blue sedan on the side road approaching the intersection",
+     "position": "mid-left"
+    },
+    {
+     "type": "car",
+     "color": "white",
+     "count": 1,
+     "description": "white sedan traveling behind the blue car",
+     "position": "mid-left"
+    },
+    {
+     "type": "car",
+     "color": "white",
+     "count": 1,
+     "description": "light-colored vehicle entering the frame on the western roadway",
+     "position": "far left"
+    },
+    {
+     "type": "van",
+     "color": "white",
+     "count": 1,
+     "description": "white van on the northern cross street",
+     "position": "top-left"
+    }
+   ],
+   "tags": [
+    "aerial",
+    "intersection",
+    "traffic",
+    "road",
+    "commercial building",
+    "nadir"
+   ],
+   "risk_level": "none",
+   "risk_reason": "",
+   "detector_counts": {
+    "car": 5,
+    "van": 1
+   },
+   "model": "google/gemini-3.8-flash"
+  },
+  {
+   "video_id": "vid_86ecfd79e1cd",
+   "frame_index": 1800,
+   "pts_s": 30.03,
+   "caption": "High-altitude nadir view of an urban road running past commercial complexes and residential plots with light vehicular traffic.",
+   "scene": "arterial road",
+   "activity": "Light vehicular traffic moving smoothly along a multi-lane roadway.",
+   "objects": [
+    {
+     "type": "car",
+     "color": "red",
+     "count": 1,
+     "description": "sedan traveling eastbound",
+     "position": "centre along the road"
+    },
+    {
+     "type": "car",
+     "color": "black",
+     "count": 1,
+     "description": "sedan traveling westbound",
+     "position": "left side of the main road"
+    },
+    {
+     "type": "car",
+     "color": "white",
+     "count": 1,
+     "description": "passenger car near road edge",
+     "position": "far left along the road"
+    },
+    {
+     "type": "car",
+     "color": "red",
+     "count": 1,
+     "description": "parked car",
+     "position": "top-right parking area"
+    },
+    {
+     "type": "car",
+     "color": "white",
+     "count": 1,
+     "description": "parked vehicle between buildings",
+     "position": "top-centre alleyway"
+    },
+    {
+     "type": "other",
+     "color": null,
+     "count": 1,
+     "description": "small tricycle or utility cart detected near the roadside",
+     "position": "roadside margin"
+    }
+   ],
+   "tags": [
+    "aerial",
+    "nadir",
+    "urban",
+    "traffic",
+    "rooftops",
+    "roadway",
+    "daytime"
+   ],
+   "risk_level": "none",
+   "risk_reason": "",
+   "detector_counts": {
+    "car": 5,
+    "tricycle": 1
+   },
+   "model": "google/gemini-3.8-flash"
+  },
+  {
+   "video_id": "vid_86ecfd79e1cd",
+   "frame_index": 2100,
+   "pts_s": 35.035000000000004,
+   "caption": "An overhead view of a multi-lane road passing between a commercial building and residential areas with a tennis court. Minimal traffic is moving along the roadway with several vehicles parked along side streets and driveways.",
+   "scene": "suburban roadway",
+   "activity": "light traffic travelling along the main street",
+   "objects": [
+    {
+     "type": "van",
+     "color": "black",
+     "count": 1,
+     "description": "dark van or SUV travelling along the main road",
+     "position": "centre"
+    },
+    {
+     "type": "car",
+     "color": "white",
+     "count": 1,
+     "description": "white sedan travelling along the main road",
+     "position": "lower centre"
+    },
+    {
+     "type": "car",
+     "color": "red",
+     "count": 1,
+     "description": "red car parked or stopped on an intersecting side street",
+     "position": "centre-right"
+    },
+    {
+     "type": "car",
+     "color": "dark",
+     "count": 1,
+     "description": "dark vehicle parked in a residential driveway",
+     "position": "top-right"
+    },
+    {
+     "type": "car",
+     "color": "white",
+     "count": 1,
+     "description": "light-coloured vehicle parked behind commercial building",
+     "position": "top-left"
+    }
+   ],
+   "tags": [
+    "overhead",
+    "road",
+    "traffic",
+    "commercial building",
+    "tennis court",
+    "daytime"
+   ],
+   "risk_level": "none",
+   "risk_reason": "",
+   "detector_counts": {
+    "car": 4,
+    "van": 1
+   },
+   "model": "google/gemini-3.8-flash"
+  },
+  {
+   "video_id": "vid_86ecfd79e1cd",
+   "frame_index": 2400,
+   "pts_s": 40.040000000000006,
+   "caption": "An aerial view of a multi-lane road running past residential properties, recreational courts, and trees, with several vehicles in transit and parked.",
+   "scene": "residential road",
+   "activity": "Vehicles in motion along the main road, with other vehicles parked near residential properties",
+   "objects": [
+    {
+     "type": "car",
+     "color": "black",
+     "count": 2,
+     "description": "sedans traveling along the main roadway",
+     "position": "centre-left and bottom-centre"
+    },
+    {
+     "type": "car",
+     "color": "white",
+     "count": 2,
+     "description": "sedans traveling along the main roadway",
+     "position": "centre and bottom-right"
+    },
+    {
+     "type": "car",
+     "color": "blue",
+     "count": 1,
+     "description": "car driving along the roadway",
+     "position": "bottom-centre"
+    },
+    {
+     "type": "car",
+     "color": "red",
+     "count": 1,
+     "description": "car parked in a parking bay",
+     "position": "lower-left"
+    },
+    {
+     "type": "car",
+     "color": "black",
+     "count": 1,
+     "description": "partially visible parked vehicle",
+     "position": "middle-left edge"
+    },
+    {
+     "type": "car",
+     "color": "red",
+     "count": 1,
+     "description": "vehicle parked along a residential driveway",
+     "position": "top-centre"
+    },
+    {
+     "type": "car",
+     "color": "white",
+     "count": 2,
+     "description": "vehicles parked near buildings and driveways",
+     "position": "top-centre and top-right"
+    }
+   ],
+   "tags": [
+    "aerial",
+    "suburban",
+    "road",
+    "traffic",
+    "tennis court",
+    "parked cars",
+    "daytime"
+   ],
+   "risk_level": "none",
+   "risk_reason": "",
+   "detector_counts": {
+    "car": 10
+   },
+   "model": "google/gemini-3.8-flash"
+  },
+  {
+   "video_id": "vid_86ecfd79e1cd",
+   "frame_index": 2700,
+   "pts_s": 45.045,
+   "caption": "An aerial view showing a residential neighborhood with dense tree cover adjacent to outdoor basketball and tennis courts and multi-unit buildings. Several vehicles are parked in residential driveways and adjacent parking bays.",
+   "scene": "residential neighborhood",
+   "activity": "vehicles parked in driveways and marked parking bays",
+   "objects": [
+    {
+     "type": "car",
+     "color": "white",
+     "count": 4,
+     "description": "parked passenger cars",
+     "position": "top edge along street and right parking bays"
+    },
+    {
+     "type": "car",
+     "color": "dark",
+     "count": 6,
+     "description": "parked dark-colored cars and SUVs",
+     "position": "scattered in driveways and right parking bays"
+    },
+    {
+     "type": "car",
+     "color": "red",
+     "count": 1,
+     "description": "parked red car",
+     "position": "centre right near driveway"
+    },
+    {
+     "type": "car",
+     "color": null,
+     "count": 3,
+     "description": "partially obscured parked vehicles",
+     "position": "under tree canopy and near buildings"
+    },
+    {
+     "type": "van",
+     "color": "white",
+     "count": 1,
+     "description": "parked white van",
+     "position": "near residential driveway"
+    }
+   ],
+   "tags": [
+    "aerial",
+    "suburban",
+    "residential",
+    "sports court",
+    "tennis court",
+    "basketball court",
+    "parked vehicles",
+    "trees"
+   ],
+   "risk_level": "none",
+   "risk_reason": "",
+   "detector_counts": {
+    "car": 14,
+    "van": 1
+   },
+   "model": "google/gemini-3.8-flash"
+  },
+  {
+   "video_id": "vid_86ecfd79e1cd",
+   "frame_index": 3000,
+   "pts_s": 50.050000000000004,
+   "caption": "High-altitude aerial view of a heavily wooded residential neighborhood featuring houses, driveways, an adjacent parking lot, and light traffic on a two-lane road.",
+   "scene": "residential neighborhood",
+   "activity": "light vehicle movement on residential road with multiple vehicles parked in driveways and adjacent parking lot",
+   "objects": [
+    {
+     "type": "car",
+     "color": "white",
+     "count": 1,
+     "description": "sedan driving along the residential road",
+     "position": "upper-centre road"
+    },
+    {
+     "type": "car",
+     "color": "black",
+     "count": 1,
+     "description": "dark car on the road",
+     "position": "centre road"
+    },
+    {
+     "type": "pickup",
+     "color": "red",
+     "count": 1,
+     "description": "pickup truck driving or stopped on the road",
+     "position": "lower-centre road"
+    },
+    {
+     "type": "car",
+     "color": "white",
+     "count": 2,
+     "description": "cars parked in marked spaces in the asphalt parking lot",
+     "position": "middle-right"
+    },
+    {
+     "type": "car",
+     "color": null,
+     "count": 9,
+     "description": "various vehicles parked in residential driveways and road shoulders",
+     "position": "scattered throughout"
+    },
+    {
+     "type": "person",
+     "color": null,
+     "count": 1,
+     "description": "pedestrian largely obscured by tree canopy or shadows",
+     "position": "along roadside"
+    }
+   ],
+   "tags": [
+    "aerial",
+    "residential",
+    "street",
+    "houses",
+    "trees",
+    "parking lot",
+    "vehicles"
+   ],
+   "risk_level": "none",
+   "risk_reason": "",
+   "detector_counts": {
+    "pedestrian": 1,
+    "car": 13,
+    "van": 1,
+    "truck": 1
+   },
+   "model": "google/gemini-3.8-flash"
+  },
+  {
+   "video_id": "vid_86ecfd79e1cd",
+   "frame_index": 3300,
+   "pts_s": 55.05500000000001,
+   "caption": "An aerial view of a heavily wooded residential neighborhood showing houses, driveways, and vehicles on the road and in parking lots.",
+   "scene": "residential neighborhood",
+   "activity": "Light vehicular and pedestrian activity along residential streets and parking areas",
+   "objects": [
+    {
+     "type": "car",
+     "color": "white",
+     "count": 1,
+     "description": "white sedan on the central roadway",
+     "position": "centre"
+    },
+    {
+     "type": "car",
+     "color": "black",
+     "count": 1,
+     "description": "dark vehicle stopped or parked on the road shoulder",
+     "position": "lower centre"
+    },
+    {
+     "type": "car",
+     "color": "white",
+     "count": 2,
+     "description": "white vehicles parked in parking spaces",
+     "position": "bottom-right"
+    },
+    {
+     "type": "car",
+     "color": null,
+     "count": 8,
+     "description": "various vehicles parked in driveways, lots, and along streets",
+     "position": "scattered throughout"
+    },
+    {
+     "type": "person",
+     "color": null,
+     "count": 3,
+     "description": "pedestrians visible as small figures near driveways and roadsides",
+     "position": "mid-ground"
+    }
+   ],
+   "tags": [
+    "aerial",
+    "residential",
+    "suburban",
+    "trees",
+    "houses",
+    "vehicles",
+    "parking lot"
+   ],
+   "risk_level": "none",
+   "risk_reason": "",
+   "detector_counts": {
+    "pedestrian": 3,
+    "car": 12,
+    "bus": 1
+   },
+   "model": "google/gemini-3.8-flash"
+  },
+  {
+   "video_id": "vid_86ecfd79e1cd",
+   "frame_index": 3600,
+   "pts_s": 60.06,
+   "caption": "High-altitude nadir view of a leafy residential neighborhood featuring single-family homes and narrow streets. Several passenger vehicles and a van are parked along roadsides and in private driveways.",
+   "scene": "residential neighborhood",
+   "activity": "routine residential activity with parked vehicles along local roads",
+   "objects": [
+    {
+     "type": "van",
+     "color": "white",
+     "count": 1,
+     "description": "white van stopped along the northern road",
+     "position": "top-centre"
+    },
+    {
+     "type": "car",
+     "color": "white",
+     "count": 2,
+     "description": "white cars on the roadway",
+     "position": "top-centre and lower-centre"
+    },
+    {
+     "type": "car",
+     "color": "red",
+     "count": 1,
+     "description": "red car parked on roadside",
+     "position": "centre"
+    },
+    {
+     "type": "car",
+     "color": "silver",
+     "count": 1,
+     "description": "silver car parked on roadside",
+     "position": "centre"
+    },
+    {
+     "type": "car",
+     "color": null,
+     "count": 4,
+     "description": "other cars parked in driveways and along streets",
+     "position": "scattered"
+    },
+    {
+     "type": "person",
+     "color": null,
+     "count": 1,
+     "description": "pedestrian near roadside",
+     "position": "centre"
+    }
+   ],
+   "tags": [
+    "aerial",
+    "nadir",
+    "residential",
+    "suburban",
+    "driveways",
+    "parked vehicles",
+    "houses",
+    "trees"
+   ],
+   "risk_level": "none",
+   "risk_reason": "",
+   "detector_counts": {
+    "pedestrian": 1,
+    "car": 8,
+    "van": 1
+   },
+   "model": "google/gemini-3.8-flash"
+  },
+  {
+   "video_id": "vid_86ecfd79e1cd",
+   "frame_index": 3900,
+   "pts_s": 65.06500000000001,
+   "caption": "A high-altitude nadir view over a quiet residential neighborhood with houses and dense trees bordering a horizontal street where several vehicles are parked.",
+   "scene": "residential neighborhood",
+   "activity": "vehicles parked along curbs and in driveways in a quiet residential area",
+   "objects": [
+    {
+     "type": "van",
+     "color": "white",
+     "count": 1,
+     "description": "parked curbside along the main street",
+     "position": "centre-left"
+    },
+    {
+     "type": "car",
+     "color": "white",
+     "count": 5,
+     "description": "cars parked along the curbside and in residential driveways",
+     "position": "centre-left and right"
+    },
+    {
+     "type": "car",
+     "color": null,
+     "count": 3,
+     "description": "vehicles partially shaded under trees in driveways",
+     "position": "centre and top-right"
+    },
+    {
+     "type": "person",
+     "color": null,
+     "count": 1,
+     "description": "pedestrian barely discernable from high altitude near the roadway",
+     "position": "centre"
+    }
+   ],
+   "tags": [
+    "aerial",
+    "drone",
+    "residential",
+    "street",
+    "parked vehicles",
+    "driveways",
+    "trees",
+    "houses"
+   ],
+   "risk_level": "none",
+   "risk_reason": "",
+   "detector_counts": {
+    "pedestrian": 1,
+    "car": 8,
+    "van": 1
+   },
+   "model": "google/gemini-3.8-flash"
+  },
+  {
+   "video_id": "vid_86ecfd79e1cd",
+   "frame_index": 4200,
+   "pts_s": 70.07000000000001,
+   "caption": "An aerial view of a densely wooded residential neighborhood with single-family houses and multiple cars parked along the curving streets and driveways.",
+   "scene": "residential neighborhood",
+   "activity": "vehicles parked along streets and private driveways",
+   "objects": [
+    {
+     "type": "car",
+     "color": "white",
+     "count": 2,
+     "description": "parked curbside along the lower road section",
+     "position": "lower-centre"
+    },
+    {
+     "type": "car",
+     "color": "red",
+     "count": 1,
+     "description": "stopped or parked along the road curve",
+     "position": "centre"
+    },
+    {
+     "type": "car",
+     "color": "white",
+     "count": 1,
+     "description": "parked along the road near the top right",
+     "position": "top-right"
+    },
+    {
+     "type": "car",
+     "color": "white",
+     "count": 1,
+     "description": "parked along the curb on the bottom-right street",
+     "position": "bottom-right"
+    },
+    {
+     "type": "car",
+     "color": "white",
+     "count": 2,
+     "description": "parked in driveways on the left side of the scene",
+     "position": "left"
+    },
+    {
+     "type": "car",
+     "color": "red",
+     "count": 1,
+     "description": "parked in a driveway next to a green-roofed house",
+     "position": "centre-left"
+    }
+   ],
+   "tags": [
+    "aerial",
+    "residential",
+    "neighborhood",
+    "suburban",
+    "parked cars",
+    "trees",
+    "houses"
+   ],
+   "risk_level": "none",
+   "risk_reason": "",
+   "detector_counts": {
+    "car": 8
+   },
+   "model": "google/gemini-3.8-flash"
+  },
+  {
+   "video_id": "vid_86ecfd79e1cd",
+   "frame_index": 4500,
+   "pts_s": 75.075,
+   "caption": "A high-altitude overhead view of a residential neighborhood with single-family homes, dense tree cover, and a central paved road. Several vehicles are parked in driveways or along the street with no active pedestrian traffic.",
+   "scene": "residential neighborhood",
+   "activity": "parked vehicles along residential street and driveways",
+   "objects": [
+    {
+     "type": "car",
+     "color": "red",
+     "count": 1,
+     "description": "sedan on the central roadway",
+     "position": "centre"
+    },
+    {
+     "type": "car",
+     "color": "white",
+     "count": 1,
+     "description": "car parked near the curb on the main street",
+     "position": "centre"
+    },
+    {
+     "type": "car",
+     "color": "silver",
+     "count": 1,
+     "description": "sedan parked perpendicular in a driveway",
+     "position": "centre right"
+    },
+    {
+     "type": "car",
+     "color": "white",
+     "count": 1,
+     "description": "sedan near the bottom edge of the central street",
+     "position": "bottom-centre"
+    },
+    {
+     "type": "car",
+     "color": "red",
+     "count": 1,
+     "description": "sedan parked in a driveway or yard",
+     "position": "mid-left"
+    },
+    {
+     "type": "car",
+     "color": "dark",
+     "count": 1,
+     "description": "vehicle parked in a residential driveway",
+     "position": "mid-left"
+    },
+    {
+     "type": "car",
+     "color": "dark",
+     "count": 1,
+     "description": "vehicle parked partially shaded by trees",
+     "position": "mid-right"
+    },
+    {
+     "type": "van",
+     "color": "white",
+     "count": 1,
+     "description": "van or utility vehicle parked along the roadway",
+     "position": "upper-centre"
+    }
+   ],
+   "tags": [
+    "residential",
+    "neighborhood",
+    "suburban",
+    "overhead",
+    "parked vehicles",
+    "driveways",
+    "trees"
+   ],
+   "risk_level": "none",
+   "risk_reason": "",
+   "detector_counts": {
+    "car": 8,
+    "van": 1
+   },
+   "model": "google/gemini-3.8-flash"
+  },
+  {
+   "video_id": "vid_86ecfd79e1cd",
+   "frame_index": 4800,
+   "pts_s": 80.08000000000001,
+   "caption": "A high-altitude nadir view of a residential neighborhood street lined with single-family houses and dense trees. Several vehicles are parked along driveways and on the curbside.",
+   "scene": "residential street",
+   "activity": "vehicles parked along residential street and in private driveways",
+   "objects": [
+    {
+     "type": "car",
+     "color": "white",
+     "count": 1,
+     "description": "sedan on the roadway",
+     "position": "lower-centre along the road"
+    },
+    {
+     "type": "car",
+     "color": "red",
+     "count": 1,
+     "description": "parked curbside along the street",
+     "position": "centre along the road"
+    },
+    {
+     "type": "car",
+     "color": "white",
+     "count": 1,
+     "description": "parked in a residential driveway",
+     "position": "centre-left"
+    },
+    {
+     "type": "car",
+     "color": "white",
+     "count": 1,
+     "description": "parked near a driveway",
+     "position": "bottom-centre"
+    },
+    {
+     "type": "car",
+     "color": "black",
+     "count": 1,
+     "description": "parked along the roadside edge",
+     "position": "bottom edge"
+    },
+    {
+     "type": "car",
+     "color": "white",
+     "count": 1,
+     "description": "parked curbside",
+     "position": "top-centre"
+    }
+   ],
+   "tags": [
+    "aerial",
+    "nadir",
+    "residential",
+    "suburban",
+    "parked cars",
+    "houses",
+    "trees"
+   ],
+   "risk_level": "none",
+   "risk_reason": "",
+   "detector_counts": {
+    "car": 6
+   },
+   "model": "google/gemini-3.8-flash"
+  },
+  {
+   "video_id": "vid_86ecfd79e1cd",
+   "frame_index": 5028,
+   "pts_s": 83.88380000000001,
+   "caption": "A high-altitude nadir view over a tree-lined residential street showing houses with driveways and a few parked and traveling vehicles.",
+   "scene": "residential street",
+   "activity": "A red car is navigating or stopped on the residential road while other vehicles remain parked.",
+   "objects": [
+    {
+     "type": "car",
+     "color": "red",
+     "count": 1,
+     "description": "sedan or compact car on the central roadway",
+     "position": "centre"
+    },
+    {
+     "type": "car",
+     "color": "white",
+     "count": 3,
+     "description": "cars parked along curbsides and in driveways",
+     "position": "centre-right and lower-left"
+    },
+    {
+     "type": "car",
+     "color": null,
+     "count": 3,
+     "description": "vehicles parked along edges and driveways partially shaded by trees",
+     "position": "top-right and roadside margins"
+    }
+   ],
+   "tags": [
+    "aerial",
+    "residential",
+    "neighborhood",
+    "trees",
+    "houses",
+    "driveway",
+    "parked cars"
+   ],
+   "risk_level": "none",
+   "risk_reason": "",
+   "detector_counts": {
+    "car": 7
+   },
+   "model": "google/gemini-3.8-flash"
+  },
+  {
+   "video_id": "vid_86ecfd79e1cd",
+   "frame_index": 5100,
+   "pts_s": 85.08500000000001,
+   "caption": "An aerial view of a heavily wooded residential neighborhood with single-family homes. A red vehicle travels along the central north-south street, with several other vehicles parked in driveways and curbside.",
+   "scene": "residential neighborhood",
+   "activity": "vehicle driving on residential street, other vehicles parked",
+   "objects": [
+    {
+     "type": "pickup",
+     "color": "red",
+     "count": 1,
+     "description": "pickup truck or SUV traveling along the roadway",
+     "position": "centre"
+    },
+    {
+     "type": "truck",
+     "color": "black",
+     "count": 1,
+     "description": "pickup truck parked in a driveway",
+     "position": "top-centre"
+    },
+    {
+     "type": "car",
+     "color": "red",
+     "count": 1,
+     "description": "car parked in a driveway next to a truck",
+     "position": "top-centre"
+    },
+    {
+     "type": "car",
+     "color": "dark",
+     "count": 1,
+     "description": "car parked along the curbside",
+     "position": "upper centre"
+    },
+    {
+     "type": "car",
+     "color": "white",
+     "count": 2,
+     "description": "vehicles parked in separate residential driveways",
+     "position": "bottom-left and right of centre"
+    },
+    {
+     "type": "car",
+     "color": "white",
+     "count": 1,
+     "description": "car parked on an adjacent street or driveway",
+     "position": "far top-right"
+    }
+   ],
+   "tags": [
+    "aerial",
+    "suburban",
+    "residential",
+    "houses",
+    "trees",
+    "driveways",
+    "parked cars"
+   ],
+   "risk_level": "none",
+   "risk_reason": "",
+   "detector_counts": {
+    "car": 10,
+    "truck": 2
+   },
+   "model": "google/gemini-3.8-flash"
+  },
+  {
+   "video_id": "vid_86ecfd79e1cd",
+   "frame_index": 5400,
+   "pts_s": 90.09,
+   "caption": "An aerial nadir view of a heavily wooded residential cul-de-sac and surrounding homes. Multiple passenger vehicles and pickup trucks are parked in driveways and along the street, with no visible pedestrian activity.",
+   "scene": "residential neighborhood",
+   "activity": "normal residential parking, minimal to no traffic",
+   "objects": [
+    {
+     "type": "car",
+     "color": "red",
+     "count": 1,
+     "description": "car positioned on the roadway",
+     "position": "centre"
+    },
+    {
+     "type": "pickup",
+     "color": "red",
+     "count": 1,
+     "description": "pickup truck parked in driveway",
+     "position": "centre-left"
+    },
+    {
+     "type": "pickup",
+     "color": "black",
+     "count": 1,
+     "description": "dark pickup truck parked next to red pickup in driveway",
+     "position": "centre-left"
+    },
+    {
+     "type": "car",
+     "color": "black",
+     "count": 2,
+     "description": "dark vehicles parked near driveway and road curve",
+     "position": "centre and upper-centre"
+    },
+    {
+     "type": "car",
+     "color": "blue",
+     "count": 1,
+     "description": "blue car parked in a driveway",
+     "position": "mid-left"
+    },
+    {
+     "type": "car",
+     "color": "white",
+     "count": 1,
+     "description": "light-coloured car parked in driveway",
+     "position": "mid-left"
+    },
+    {
+     "type": "car",
+     "color": "black",
+     "count": 1,
+     "description": "dark vehicle parked in driveway",
+     "position": "mid-left"
+    },
+    {
+     "type": "car",
+     "color": null,
+     "count": 7,
+     "description": "various parked vehicles partially shaded by trees or along perimeter roads",
+     "position": "scattered across upper-left and far right"
+    },
+    {
+     "type": "motorcycle",
+     "color": null,
+     "count": 1,
+     "description": "small two-wheeled vehicle parked on residential property",
+     "position": "upper-left"
+    }
+   ],
+   "tags": [
+    "aerial",
+    "residential",
+    "cul-de-sac",
+    "driveways",
+    "parked vehicles",
+    "suburban",
+    "trees"
+   ],
+   "risk_level": "none",
+   "risk_reason": "",
+   "detector_counts": {
+    "car": 15,
+    "motor": 1
+   },
+   "model": "google/gemini-3.8-flash"
+  },
+  {
+   "video_id": "vid_86ecfd79e1cd",
+   "frame_index": 5700,
+   "pts_s": 95.09500000000001,
+   "caption": "An aerial view of a heavily wooded residential neighborhood showing a red vehicle travelling along a curved road, with numerous vehicles parked in driveways and parking spaces.",
+   "scene": "residential neighborhood",
+   "activity": "vehicle moving along residential street; others parked",
+   "objects": [
+    {
+     "type": "car",
+     "color": "red",
+     "count": 1,
+     "description": "vehicle on the roadway",
+     "position": "centre"
+    },
+    {
+     "type": "pickup",
+     "color": "black",
+     "count": 1,
+     "description": "pickup truck parked or turning at the road curve",
+     "position": "centre"
+    },
+    {
+     "type": "car",
+     "color": null,
+     "count": 17,
+     "description": "vehicles parked in residential driveways and along side roads",
+     "position": "scattered across left and right portions of the frame"
+    }
+   ],
+   "tags": [
+    "aerial",
+    "residential",
+    "neighborhood",
+    "roadway",
+    "parked vehicles",
+    "suburban"
+   ],
+   "risk_level": "none",
+   "risk_reason": "",
+   "detector_counts": {
+    "car": 19
+   },
+   "model": "google/gemini-3.8-flash"
+  },
+  {
+   "video_id": "vid_86ecfd79e1cd",
+   "frame_index": 6000,
+   "pts_s": 100.10000000000001,
+   "caption": "High-altitude aerial view of a densely wooded residential neighborhood featuring single-family homes, driveways, and vehicles parked or traversing local roads.",
+   "scene": "residential neighborhood",
+   "activity": "Vehicle traversing a residential curve with other vehicles parked in driveways and curbsides",
+   "objects": [
+    {
+     "type": "truck",
+     "color": "black",
+     "count": 1,
+     "description": "pickup truck on curved roadway",
+     "position": "bottom-centre"
+    },
+    {
+     "type": "car",
+     "color": "red",
+     "count": 1,
+     "description": "sedan or compact vehicle near the road curve",
+     "position": "bottom-centre"
+    },
+    {
+     "type": "car",
+     "color": "black",
+     "count": 1,
+     "description": "car parked in a residential driveway",
+     "position": "bottom-centre"
+    },
+    {
+     "type": "car",
+     "color": "blue",
+     "count": 1,
+     "description": "car parked in driveway near street edge",
+     "position": "bottom-left"
+    },
+    {
+     "type": "car",
+     "color": null,
+     "count": 4,
+     "description": "various parked passenger vehicles along driveways and adjacent roads",
+     "position": "bottom-left and bottom-right"
+    }
+   ],
+   "tags": [
+    "residential",
+    "aerial",
+    "cul-de-sac",
+    "driveway",
+    "parked vehicles",
+    "trees"
+   ],
+   "risk_level": "none",
+   "risk_reason": "",
+   "detector_counts": {
+    "car": 8,
+    "truck": 1
+   },
+   "model": "google/gemini-3.8-flash"
+  },
+  {
+   "video_id": "vid_86ecfd79e1cd",
+   "frame_index": 6288,
+   "pts_s": 104.90480000000001,
+   "caption": "Nadir aerial view over a heavily wooded residential neighborhood showing single-family houses, driveways, and residential streets. Several parked vehicles are visible in driveways and along curbs with no active movement observed.",
+   "scene": "residential neighborhood",
+   "activity": "vehicles parked in residential driveways",
+   "objects": [
+    {
+     "type": "car",
+     "color": "white",
+     "count": 1,
+     "description": "parked in driveway",
+     "position": "top-left"
+    },
+    {
+     "type": "car",
+     "color": "blue",
+     "count": 1,
+     "description": "parked adjacent to white car",
+     "position": "top-left"
+    },
+    {
+     "type": "car",
+     "color": "black",
+     "count": 2,
+     "description": "parked near street and driveway",
+     "position": "top-left"
+    },
+    {
+     "type": "car",
+     "color": "black",
+     "count": 1,
+     "description": "parked in curved residential driveway",
+     "position": "centre-left"
+    },
+    {
+     "type": "pickup",
+     "color": "red",
+     "count": 1,
+     "description": "pickup truck parked in driveway",
+     "position": "lower-left"
+    },
+    {
+     "type": "car",
+     "color": "red",
+     "count": 1,
+     "description": "parked along street bend under tree cover",
+     "position": "centre"
+    },
+    {
+     "type": "car",
+     "color": "black",
+     "count": 2,
+     "description": "parked along driveway near lower edge",
+     "position": "bottom-left"
+    }
+   ],
+   "tags": [
+    "aerial",
+    "nadir",
+    "residential",
+    "houses",
+    "trees",
+    "suburban",
+    "parked cars",
+    "driveways"
+   ],
+   "risk_level": "none",
+   "risk_reason": "",
+   "detector_counts": {
+    "car": 12
+   },
+   "model": "google/gemini-3.8-flash"
+  },
+  {
+   "video_id": "vid_86ecfd79e1cd",
+   "frame_index": 6468,
+   "pts_s": 107.90780000000001,
+   "caption": "High-altitude aerial view of a wooded residential neighborhood with houses, winding streets, and multiple parked vehicles.",
+   "scene": "residential neighborhood",
+   "activity": "vehicles parked in residential driveways and along the road with no visible pedestrian activity",
+   "objects": [
+    {
+     "type": "car",
+     "color": "black",
+     "count": 1,
+     "description": "parked in a paved driveway",
+     "position": "centre-left"
+    },
+    {
+     "type": "pickup",
+     "color": "brown",
+     "count": 1,
+     "description": "parked along a driveway edge",
+     "position": "centre-left"
+    },
+    {
+     "type": "car",
+     "color": "red",
+     "count": 1,
+     "description": "parked or stationary along the curving road",
+     "position": "centre"
+    },
+    {
+     "type": "car",
+     "color": "blue",
+     "count": 1,
+     "description": "parked in a residential parking spot",
+     "position": "top-left"
+    },
+    {
+     "type": "car",
+     "color": "white",
+     "count": 2,
+     "description": "parked in residential driveways",
+     "position": "top-left and top-right"
+    },
+    {
+     "type": "car",
+     "color": null,
+     "count": 7,
+     "description": "partially obscured vehicles parked around driveways and road margins",
+     "position": "scattered throughout"
+    }
+   ],
+   "tags": [
+    "aerial",
+    "nadir",
+    "residential",
+    "suburban",
+    "driveways",
+    "parked cars",
+    "trees"
+   ],
+   "risk_level": "none",
+   "risk_reason": "",
+   "detector_counts": {
+    "car": 13
+   },
+   "model": "google/gemini-3.8-flash"
+  },
+  {
+   "video_id": "vid_86ecfd79e1cd",
+   "frame_index": 6588,
+   "pts_s": 109.9098,
+   "caption": "An aerial nadir view captures a quiet residential neighborhood featuring houses with metal roofs, dense tree canopies, and several vehicles parked along streets and driveways.",
+   "scene": "residential neighborhood",
+   "activity": "vehicles parked in residential driveways and along curbs",
+   "objects": [
+    {
+     "type": "car",
+     "color": "blue",
+     "count": 1,
+     "description": "compact car parked in a driveway",
+     "position": "top center"
+    },
+    {
+     "type": "car",
+     "color": "white",
+     "count": 2,
+     "description": "cars parked in residential driveways",
+     "position": "top center and top right"
+    },
+    {
+     "type": "car",
+     "color": "black",
+     "count": 4,
+     "description": "vehicles parked in driveways and along the residential road",
+     "position": "centre and along curved street"
+    },
+    {
+     "type": "car",
+     "color": "red",
+     "count": 2,
+     "description": "dark red vehicles parked off the road edge and driveway",
+     "position": "centre and centre-left"
+    },
+    {
+     "type": "car",
+     "color": null,
+     "count": 2,
+     "description": "partially obscured parked vehicles",
+     "position": "along curbs and periphery"
+    }
+   ],
+   "tags": [
+    "aerial",
+    "drone",
+    "residential",
+    "neighborhood",
+    "suburban",
+    "parked cars",
+    "trees",
+    "driveway"
+   ],
+   "risk_level": "none",
+   "risk_reason": "",
+   "detector_counts": {
+    "car": 11
+   },
+   "model": "google/gemini-3.8-flash"
+  },
+  {
+   "video_id": "vid_86ecfd79e1cd",
+   "frame_index": 6888,
+   "pts_s": 114.91480000000001,
+   "caption": "An aerial nadir view of a quiet residential neighborhood featuring houses with metal roofs and solar panels, surrounded by dense trees and several parked vehicles.",
+   "scene": "residential neighborhood",
+   "activity": "all vehicles parked, no active traffic or pedestrian movement",
+   "objects": [
+    {
+     "type": "car",
+     "color": "blue",
+     "count": 1,
+     "description": "parked in driveway",
+     "position": "top-center"
+    },
+    {
+     "type": "car",
+     "color": "white",
+     "count": 1,
+     "description": "parked in driveway next to blue car",
+     "position": "top-center"
+    },
+    {
+     "type": "car",
+     "color": "black",
+     "count": 2,
+     "description": "parked in residential driveways",
+     "position": "top-center and center-left"
+    },
+    {
+     "type": "pickup",
+     "color": "red",
+     "count": 1,
+     "description": "parked in driveway near house entrance",
+     "position": "center-left"
+    },
+    {
+     "type": "car",
+     "color": null,
+     "count": 9,
+     "description": "various vehicles parked in driveways and along residential road edges",
+     "position": "scattered throughout"
+    },
+    {
+     "type": "van",
+     "color": null,
+     "count": 2,
+     "description": "parked vehicles in residential parking areas",
+     "position": "top-center and lower-left"
+    }
+   ],
+   "tags": [
+    "residential",
+    "neighborhood",
+    "aerial",
+    "nadir",
+    "parked cars",
+    "driveways",
+    "rooftops"
+   ],
+   "risk_level": "none",
+   "risk_reason": "",
+   "detector_counts": {
+    "car": 13,
+    "van": 2
+   },
+   "model": "google/gemini-3.8-flash"
+  },
+  {
+   "video_id": "vid_86ecfd79e1cd",
+   "frame_index": 7188,
+   "pts_s": 119.91980000000001,
+   "caption": "Nadir aerial view over a residential neighborhood showing single-family homes surrounded by mature trees. A red car is visible on the narrow central street, while multiple other vehicles are parked in private driveways.",
+   "scene": "residential neighborhood",
+   "activity": "vehicle moving or stopped on residential street with other vehicles parked in driveways",
+   "objects": [
+    {
+     "type": "car",
+     "color": "red",
+     "count": 1,
+     "description": "car traveling or stopped on the central road",
+     "position": "centre"
+    },
+    {
+     "type": "car",
+     "color": "blue",
+     "count": 1,
+     "description": "sedan parked in a driveway",
+     "position": "centre-left"
+    },
+    {
+     "type": "car",
+     "color": "white",
+     "count": 3,
+     "description": "white cars parked in driveways and side roads",
+     "position": "top-centre and centre-left"
+    },
+    {
+     "type": "car",
+     "color": "dark",
+     "count": 8,
+     "description": "dark-colored cars and SUVs parked in residential driveways",
+     "position": "scattered across driveways"
+    },
+    {
+     "type": "van",
+     "color": "white",
+     "count": 1,
+     "description": "van parked along property access",
+     "position": "top-centre"
+    },
+    {
+     "type": "person",
+     "color": null,
+     "count": 1,
+     "description": "pedestrian walking near residential roadway",
+     "position": "centre"
+    }
+   ],
+   "tags": [
+    "residential",
+    "aerial",
+    "suburban",
+    "driveways",
+    "houses",
+    "parked vehicles"
+   ],
+   "risk_level": "none",
+   "risk_reason": "",
+   "detector_counts": {
+    "pedestrian": 1,
+    "car": 13,
+    "van": 1
+   },
+   "model": "google/gemini-3.8-flash"
+  },
+  {
+   "video_id": "vid_86ecfd79e1cd",
+   "frame_index": 7488,
+   "pts_s": 124.9248,
+   "caption": "A high-altitude aerial view of a heavily wooded residential neighborhood. A single white vehicle is visible on the roadway while other vehicles are parked in driveways and along the street.",
+   "scene": "residential neighborhood",
+   "activity": "single vehicle navigating a residential street with several cars parked in private driveways",
+   "objects": [
+    {
+     "type": "pickup",
+     "color": "white",
+     "count": 1,
+     "description": "pickup truck driving or stopped on the residential road near a bend",
+     "position": "centre-left"
+    },
+    {
+     "type": "car",
+     "color": "white",
+     "count": 1,
+     "description": "sedan parked in a driveway next to a residence",
+     "position": "bottom-centre"
+    },
+    {
+     "type": "car",
+     "color": "white",
+     "count": 1,
+     "description": "sedan parked along the curb under tree canopy",
+     "position": "centre-right"
+    },
+    {
+     "type": "car",
+     "color": "silver",
+     "count": 1,
+     "description": "car parked in a residential driveway",
+     "position": "bottom-left"
+    },
+    {
+     "type": "car",
+     "color": "blue",
+     "count": 1,
+     "description": "car parked adjacent to another vehicle in a driveway",
+     "position": "bottom-left"
+    },
+    {
+     "type": "car",
+     "color": "dark",
+     "count": 2,
+     "description": "vehicles parked in residential driveways",
+     "position": "mid-right and bottom-centre"
+    }
+   ],
+   "tags": [
+    "residential",
+    "neighborhood",
+    "aerial",
+    "driveway",
+    "parked vehicles",
+    "trees",
+    "houses"
+   ],
+   "risk_level": "none",
+   "risk_reason": "",
+   "detector_counts": {
+    "car": 7
+   },
+   "model": "google/gemini-3.8-flash"
+  },
+  {
+   "video_id": "vid_86ecfd79e1cd",
+   "frame_index": 7788,
+   "pts_s": 129.9298,
+   "caption": "An aerial perspective captures a highway overpass on the left alongside a quiet, tree-covered residential neighborhood on the right. A red vehicle travels southbound on the highway ramp while various cars are parked in driveways and along neighborhood streets.",
+   "scene": "residential neighborhood adjacent to highway",
+   "activity": "traffic moving on highway ramp; vehicles parked at residences",
+   "objects": [
+    {
+     "type": "car",
+     "color": "red",
+     "count": 1,
+     "description": "sedan traveling southbound on highway ramp",
+     "position": "bottom-left on overpass"
+    },
+    {
+     "type": "car",
+     "color": "red",
+     "count": 1,
+     "description": "vehicle parked or stopped along residential street",
+     "position": "centre"
+    },
+    {
+     "type": "car",
+     "color": "white",
+     "count": 1,
+     "description": "vehicle parked in residential driveway",
+     "position": "lower centre-right"
+    },
+    {
+     "type": "car",
+     "color": null,
+     "count": 7,
+     "description": "various vehicles parked in driveways and along properties",
+     "position": "scattered across residential section"
+    }
+   ],
+   "tags": [
+    "aerial",
+    "highway",
+    "residential",
+    "houses",
+    "driveways",
+    "trees",
+    "suburban"
+   ],
+   "risk_level": "none",
+   "risk_reason": "",
+   "detector_counts": {
+    "car": 10
+   },
+   "model": "google/gemini-3.8-flash"
+  },
+  {
+   "video_id": "vid_86ecfd79e1cd",
+   "frame_index": 8088,
+   "pts_s": 134.93480000000002,
+   "caption": "An aerial nadir view displays a residential neighborhood flanked by a highway on the left. A red car and a white van travel on the roadway, while various other vehicles are parked in residential driveways.",
+   "scene": "residential neighborhood adjacent to highway",
+   "activity": "traffic moving on the highway while vehicles remain parked in the residential zone",
+   "objects": [
+    {
+     "type": "van",
+     "color": "white",
+     "count": 1,
+     "description": "traveling northbound along highway lane",
+     "position": "far left, middle-lower"
+    },
+    {
+     "type": "car",
+     "color": "red",
+     "count": 1,
+     "description": "traveling northbound on highway entrance or lane",
+     "position": "top-left"
+    },
+    {
+     "type": "car",
+     "color": null,
+     "count": 12,
+     "description": "assorted cars, SUVs, and pickups parked in driveways and along the street",
+     "position": "centre and top-right residential area"
+    }
+   ],
+   "tags": [
+    "aerial",
+    "highway",
+    "residential",
+    "neighborhood",
+    "vehicles",
+    "traffic",
+    "daytime"
+   ],
+   "risk_level": "none",
+   "risk_reason": "",
+   "detector_counts": {
+    "car": 13,
+    "van": 1
+   },
+   "model": "google/gemini-3.8-flash"
+  },
+  {
+   "video_id": "vid_86ecfd79e1cd",
+   "frame_index": 8388,
+   "pts_s": 139.93980000000002,
+   "caption": "An aerial nadir view shows a suburban residential street lined with houses and mature trees, bordered by a highway on the left. Several vehicles are parked in driveways and along the road, while a red vehicle is on the residential street and a white car travels on the highway.",
+   "scene": "residential street",
+   "activity": "traffic moving on the highway and normal residential vehicle presence",
+   "objects": [
+    {
+     "type": "car",
+     "color": "white",
+     "count": 1,
+     "description": "traveling southbound on the highway",
+     "position": "far left"
+    },
+    {
+     "type": "pickup",
+     "color": "red",
+     "count": 1,
+     "description": "on the central residential street",
+     "position": "centre"
+    },
+    {
+     "type": "car",
+     "color": null,
+     "count": 14,
+     "description": "various sedans and SUVs parked in driveways and along the curb",
+     "position": "throughout residential street and driveways"
+    },
+    {
+     "type": "van",
+     "color": "white",
+     "count": 1,
+     "description": "parked curbside near the top of the street",
+     "position": "top-centre"
+    },
+    {
+     "type": "truck",
+     "color": "dark",
+     "count": 1,
+     "description": "parked along the residential curb",
+     "position": "lower centre"
+    }
+   ],
+   "tags": [
+    "aerial",
+    "suburban",
+    "residential",
+    "highway",
+    "driveway",
+    "parked vehicles",
+    "trees"
+   ],
+   "risk_level": "none",
+   "risk_reason": "",
+   "detector_counts": {
+    "car": 15,
+    "van": 1,
+    "truck": 1
+   },
+   "model": "google/gemini-3.8-flash"
+  },
+  {
+   "video_id": "vid_86ecfd79e1cd",
+   "frame_index": 8688,
+   "pts_s": 144.94480000000001,
+   "caption": "Nadir aerial view of a residential neighborhood featuring single-family homes, driveways, and vehicles parked or travelling along local streets.",
+   "scene": "residential neighborhood",
+   "activity": "vehicles parked along residential curbs and driveways with minimal traffic movement",
+   "objects": [
+    {
+     "type": "car",
+     "color": "white",
+     "count": 7,
+     "description": "Sedans and SUVs parked on streets, in driveways, and one traveling along the roadway on the left",
+     "position": "scattered across the frame"
+    },
+    {
+     "type": "car",
+     "color": "black",
+     "count": 6,
+     "description": "Dark-colored passenger vehicles parked along street curbs and driveways",
+     "position": "along the horizontal street and in driveways"
+    },
+    {
+     "type": "car",
+     "color": "red",
+     "count": 1,
+     "description": "Passenger vehicle on the central north-south street",
+     "position": "centre-bottom street"
+    },
+    {
+     "type": "car",
+     "color": "silver",
+     "count": 5,
+     "description": "Light-colored sedans and SUVs parked in driveways and street curbs",
+     "position": "driveways and along street curbs"
+    },
+    {
+     "type": "person",
+     "color": null,
+     "count": 1,
+     "description": "Pedestrian visible near the roadway",
+     "position": "along the roadside"
+    },
+    {
+     "type": "bicycle",
+     "color": null,
+     "count": 1,
+     "description": "Bicycle near the street corridor",
+     "position": "near the roadway"
+    }
+   ],
+   "tags": [
+    "aerial",
+    "residential",
+    "neighborhood",
+    "suburb",
+    "parked vehicles",
+    "driveways",
+    "trees"
+   ],
+   "risk_level": "none",
+   "risk_reason": "",
+   "detector_counts": {
+    "pedestrian": 1,
+    "bicycle": 1,
+    "car": 19
+   },
+   "model": "google/gemini-3.8-flash"
+  },
+  {
+   "video_id": "vid_86ecfd79e1cd",
+   "frame_index": 8988,
+   "pts_s": 149.9498,
+   "caption": "High-altitude aerial view of a residential street with several cars parked along the curbs and in driveways, adjacent to single-family homes and an open field.",
+   "scene": "residential street",
+   "activity": "vehicles parked along residential curbs and driveways",
+   "objects": [
+    {
+     "type": "car",
+     "color": "white",
+     "count": 4,
+     "description": "white sedans parked along curbs and roadway",
+     "position": "along the central horizontal street"
+    },
+    {
+     "type": "car",
+     "color": "black",
+     "count": 3,
+     "description": "dark vehicles parked along curbs",
+     "position": "along the central horizontal street"
+    },
+    {
+     "type": "pickup",
+     "color": "red",
+     "count": 1,
+     "description": "red pickup truck stopped or parked near a side street intersection",
+     "position": "centre-bottom"
+    },
+    {
+     "type": "car",
+     "color": "white",
+     "count": 2,
+     "description": "vehicles parked in residential driveways",
+     "position": "left and bottom-left"
+    },
+    {
+     "type": "car",
+     "color": "silver",
+     "count": 2,
+     "description": "cars parked in driveways",
+     "position": "centre-left and bottom-right"
+    }
+   ],
+   "tags": [
+    "residential",
+    "street",
+    "parked vehicles",
+    "houses",
+    "aerial",
+    "driveways"
+   ],
+   "risk_level": "none",
+   "risk_reason": "",
+   "detector_counts": {
+    "bicycle": 2,
+    "car": 15
+   },
+   "model": "google/gemini-3.8-flash"
+  },
+  {
+   "video_id": "vid_86ecfd79e1cd",
+   "frame_index": 9288,
+   "pts_s": 154.9548,
+   "caption": "An aerial view of a residential neighborhood showing a street running diagonally through the center with several parked and moving vehicles, surrounded by houses, driveways, and dense trees.",
+   "scene": "residential neighborhood",
+   "activity": "Vehicle traversing a residential street while multiple other vehicles remain parked along curbs and driveways",
+   "objects": [
+    {
+     "type": "car",
+     "color": "red",
+     "count": 1,
+     "description": "red passenger car travelling along the central roadway",
+     "position": "centre"
+    },
+    {
+     "type": "car",
+     "color": "white",
+     "count": 4,
+     "description": "white cars parked curbside and in driveways",
+     "position": "along the central road"
+    },
+    {
+     "type": "car",
+     "color": "black",
+     "count": 3,
+     "description": "dark-colored vehicles parked along curbs and driveways",
+     "position": "upper-centre and along the street"
+    },
+    {
+     "type": "car",
+     "color": null,
+     "count": 9,
+     "description": "other cars and SUVs parked near residences and along curbs",
+     "position": "scattered throughout driveways and streets"
+    },
+    {
+     "type": "person",
+     "color": null,
+     "count": 1,
+     "description": "pedestrian walking near the roadside",
+     "position": "along residential sidewalk"
+    }
+   ],
+   "tags": [
+    "aerial",
+    "suburban",
+    "residential",
+    "street",
+    "houses",
+    "driveways",
+    "parked cars",
+    "traffic"
+   ],
+   "risk_level": "none",
+   "risk_reason": "",
+   "detector_counts": {
+    "pedestrian": 1,
+    "car": 17
+   },
+   "model": "google/gemini-3.8-flash"
+  },
+  {
+   "video_id": "vid_86ecfd79e1cd",
+   "frame_index": 9588,
+   "pts_s": 159.9598,
+   "caption": "An aerial nadir view shows a residential street adjacent to an open park field and sports court. Several vehicles are parked along the curbs and in driveways, with normal daytime activity.",
+   "scene": "residential neighborhood",
+   "activity": "vehicles parked along residential street, quiet daytime neighborhood activity",
+   "objects": [
+    {
+     "type": "car",
+     "color": "red",
+     "count": 1,
+     "description": "parked curbside along the street",
+     "position": "centre"
+    },
+    {
+     "type": "car",
+     "color": "white",
+     "count": 3,
+     "description": "parked or traveling along the main residential street and driveways",
+     "position": "centre and bottom-centre"
+    },
+    {
+     "type": "car",
+     "color": "black",
+     "count": 4,
+     "description": "parked curbside and in driveways",
+     "position": "centre and right"
+    },
+    {
+     "type": "car",
+     "color": "grey",
+     "count": 5,
+     "description": "parked along curbs and residential lots",
+     "position": "top-centre and centre"
+    },
+    {
+     "type": "person",
+     "color": null,
+     "count": 2,
+     "description": "pedestrians visible in the open park area",
+     "position": "centre-left"
+    }
+   ],
+   "tags": [
+    "aerial",
+    "residential",
+    "park",
+    "suburban",
+    "parked vehicles",
+    "street"
+   ],
+   "risk_level": "none",
+   "risk_reason": "",
+   "detector_counts": {
+    "pedestrian": 2,
+    "car": 13
+   },
+   "model": "google/gemini-3.8-flash"
+  },
+  {
+   "video_id": "vid_86ecfd79e1cd",
+   "frame_index": 9888,
+   "pts_s": 164.96480000000003,
+   "caption": "High-altitude aerial view of a suburban residential neighborhood featuring a central roadway bordered by single-family homes, lush trees, parked vehicles, and a park field on the lower left.",
+   "scene": "residential neighborhood",
+   "activity": "vehicles parked along curbs and traveling slowly along a residential street",
+   "objects": [
+    {
+     "type": "car",
+     "color": "red",
+     "count": 1,
+     "description": "passenger vehicle driving or stopped along the center road",
+     "position": "centre"
+    },
+    {
+     "type": "car",
+     "color": "white",
+     "count": 5,
+     "description": "sedans and SUVs parked along the curbs and driveways",
+     "position": "along the road and top right"
+    },
+    {
+     "type": "car",
+     "color": "black",
+     "count": 5,
+     "description": "dark sedans and SUVs parked or navigating residential streets",
+     "position": "along the road and driveways"
+    },
+    {
+     "type": "van",
+     "color": "white",
+     "count": 1,
+     "description": "white van parked curbside",
+     "position": "top right"
+    },
+    {
+     "type": "bicycle",
+     "color": null,
+     "count": 1,
+     "description": "bicycle detected near roadside/property",
+     "position": "along the sidewalk"
+    }
+   ],
+   "tags": [
+    "aerial",
+    "residential",
+    "suburban",
+    "street",
+    "park",
+    "vehicles",
+    "daytime"
+   ],
+   "risk_level": "none",
+   "risk_reason": "",
+   "detector_counts": {
+    "bicycle": 1,
+    "car": 15,
+    "van": 1
+   },
+   "model": "google/gemini-3.8-flash"
+  },
+  {
+   "video_id": "vid_86ecfd79e1cd",
+   "frame_index": 10188,
+   "pts_s": 169.96980000000002,
+   "caption": "High-altitude nadir view of a leafy residential neighborhood with vehicles parked and traveling along an intersection.",
+   "scene": "residential street",
+   "activity": "normal residential traffic and parked vehicles",
+   "objects": [
+    {
+     "type": "car",
+     "color": "red",
+     "count": 1,
+     "description": "compact car on the central roadway",
+     "position": "centre"
+    },
+    {
+     "type": "car",
+     "color": "white",
+     "count": 1,
+     "description": "sedan driving or stopped along central street",
+     "position": "centre"
+    },
+    {
+     "type": "car",
+     "color": "white",
+     "count": 1,
+     "description": "car parked along curb",
+     "position": "centre-left"
+    },
+    {
+     "type": "car",
+     "color": "black",
+     "count": 3,
+     "description": "dark cars parked along central road and nearby driveways",
+     "position": "along the road"
+    },
+    {
+     "type": "van",
+     "color": "white",
+     "count": 1,
+     "description": "van parked curbside along cross street",
+     "position": "centre-right"
+    },
+    {
+     "type": "car",
+     "color": null,
+     "count": 7,
+     "description": "various vehicles parked in driveways and side parking areas",
+     "position": "scattered across properties"
+    }
+   ],
+   "tags": [
+    "residential",
+    "neighborhood",
+    "suburban",
+    "street",
+    "houses",
+    "vehicles",
+    "trees",
+    "aerial"
+   ],
+   "risk_level": "none",
+   "risk_reason": "",
+   "detector_counts": {
+    "car": 13,
+    "van": 1,
+    "motor": 1
+   },
+   "model": "google/gemini-3.8-flash"
+  },
+  {
+   "video_id": "vid_86ecfd79e1cd",
+   "frame_index": 10488,
+   "pts_s": 174.97480000000002,
+   "caption": "An aerial nadir view of a tree-lined residential intersection showing a red vehicle traveling northbound and several parked cars along curbs and driveways.",
+   "scene": "residential intersection",
+   "activity": "vehicle moving along residential street, others parked",
+   "objects": [
+    {
+     "type": "car",
+     "color": "red",
+     "count": 1,
+     "description": "vehicle traveling northbound on vertical road",
+     "position": "centre"
+    },
+    {
+     "type": "car",
+     "color": "black",
+     "count": 1,
+     "description": "sedan parked along curb on vertical road",
+     "position": "bottom-centre"
+    },
+    {
+     "type": "car",
+     "color": "white",
+     "count": 1,
+     "description": "sedan parked along curb on vertical road",
+     "position": "bottom-centre"
+    },
+    {
+     "type": "van",
+     "color": "white",
+     "count": 1,
+     "description": "commercial or passenger van parked along east-west street",
+     "position": "centre-right"
+    },
+    {
+     "type": "car",
+     "color": "black",
+     "count": 1,
+     "description": "car parked curbside next to white van",
+     "position": "centre-right"
+    },
+    {
+     "type": "car",
+     "color": "white",
+     "count": 1,
+     "description": "vehicle parked in driveway",
+     "position": "middle-right"
+    },
+    {
+     "type": "car",
+     "color": "blue",
+     "count": 1,
+     "description": "car parked in driveway next to white vehicle",
+     "position": "middle-right"
+    },
+    {
+     "type": "car",
+     "color": "black",
+     "count": 1,
+     "description": "car parked curbside",
+     "position": "top-left"
+    },
+    {
+     "type": "pickup",
+     "color": "silver",
+     "count": 1,
+     "description": "pickup truck parked near trees and residential building",
+     "position": "centre-left"
+    }
+   ],
+   "tags": [
+    "aerial",
+    "residential",
+    "intersection",
+    "vehicles",
+    "daytime",
+    "trees",
+    "parked cars"
+   ],
+   "risk_level": "none",
+   "risk_reason": "",
+   "detector_counts": {
+    "car": 8,
+    "van": 2
+   },
+   "model": "google/gemini-3.8-flash"
+  },
+  {
+   "video_id": "vid_86ecfd79e1cd",
+   "frame_index": 10788,
+   "pts_s": 179.9798,
+   "caption": "An overhead view of a heavily wooded residential area showing a red car navigating an intersection and a dark car parked on a side street.",
+   "scene": "residential street",
+   "activity": "car travelling through a residential intersection",
+   "objects": [
+    {
+     "type": "car",
+     "color": "red",
+     "count": 1,
+     "description": "car driving through a street intersection",
+     "position": "lower-centre"
+    },
+    {
+     "type": "car",
+     "color": "black",
+     "count": 1,
+     "description": "vehicle parked along the curb",
+     "position": "far lower-left"
+    }
+   ],
+   "tags": [
+    "aerial",
+    "residential",
+    "suburban",
+    "trees",
+    "road",
+    "intersection",
+    "car"
+   ],
+   "risk_level": "none",
+   "risk_reason": "",
+   "detector_counts": {
+    "car": 2
+   },
+   "model": "google/gemini-3.8-flash"
+  },
+  {
+   "video_id": "vid_86ecfd79e1cd",
+   "frame_index": 11088,
+   "pts_s": 184.9848,
+   "caption": "An aerial view of a wooded residential neighborhood showing houses surrounded by dense trees, with a red car and a light-colored vehicle on the street.",
+   "scene": "residential neighborhood",
+   "activity": "vehicle moving or parked on a quiet residential street",
+   "objects": [
+    {
+     "type": "car",
+     "color": "red",
+     "count": 1,
+     "description": "red car on the residential road",
+     "position": "centre-left"
+    },
+    {
+     "type": "car",
+     "color": "white",
+     "count": 1,
+     "description": "light-colored vehicle on the road near the top edge",
+     "position": "top-left"
+    }
+   ],
+   "tags": [
+    "aerial",
+    "residential",
+    "trees",
+    "suburban",
+    "street",
+    "car"
+   ],
+   "risk_level": "none",
+   "risk_reason": "",
+   "detector_counts": {
+    "car": 2
+   },
+   "model": "google/gemini-3.8-flash"
+  },
+  {
+   "video_id": "vid_86ecfd79e1cd",
+   "frame_index": 11388,
+   "pts_s": 189.9898,
+   "caption": "Nadir aerial view of a leafy residential neighbourhood with several parked cars along driveways and curbs, and a red car driving along the central street.",
+   "scene": "residential neighbourhood",
+   "activity": "vehicle moving along residential street; others parked",
+   "objects": [
+    {
+     "type": "car",
+     "color": "red",
+     "count": 1,
+     "description": "sedan driving south along the central street",
+     "position": "centre"
+    },
+    {
+     "type": "pickup",
+     "color": "dark grey",
+     "count": 1,
+     "description": "pickup parked along the curb north of the red car",
+     "position": "upper-centre"
+    },
+    {
+     "type": "car",
+     "color": "dark grey",
+     "count": 1,
+     "description": "sedan parked along the curb south of the red car",
+     "position": "centre"
+    },
+    {
+     "type": "car",
+     "color": "white",
+     "count": 2,
+     "description": "vehicles parked along side streets and driveways",
+     "position": "top-centre and top-right"
+    },
+    {
+     "type": "car",
+     "color": null,
+     "count": 7,
+     "description": "various vehicles parked in driveways and along streets",
+     "position": "throughout top-left and top edge"
+    }
+   ],
+   "tags": [
+    "aerial",
+    "residential",
+    "suburban",
+    "houses",
+    "trees",
+    "parked cars",
+    "street"
+   ],
+   "risk_level": "none",
+   "risk_reason": "",
+   "detector_counts": {
+    "car": 11,
+    "van": 1
+   },
+   "model": "google/gemini-3.8-flash"
+  },
+  {
+   "video_id": "vid_86ecfd79e1cd",
+   "frame_index": 11688,
+   "pts_s": 194.99480000000003,
+   "caption": "An aerial nadir view over a suburban residential intersection where a red car travels northbound while several other vehicles are parked in driveways and along the roadside.",
+   "scene": "residential neighborhood",
+   "activity": "A red vehicle is traveling toward an intersection while other vehicles remain parked at residential properties.",
+   "objects": [
+    {
+     "type": "car",
+     "color": "red",
+     "count": 1,
+     "description": "sedan driving northbound towards the intersection",
+     "position": "lower centre along north-south street"
+    },
+    {
+     "type": "pickup",
+     "color": "black",
+     "count": 2,
+     "description": "dark pickups/SUVs along the north-south street",
+     "position": "along the central vertical road"
+    },
+    {
+     "type": "car",
+     "color": "white",
+     "count": 3,
+     "description": "white passenger cars parked in residential driveways",
+     "position": "far left, centre, and bottom right"
+    },
+    {
+     "type": "car",
+     "color": null,
+     "count": 5,
+     "description": "various vehicles parked in driveways and under tree cover",
+     "position": "scattered in residential driveways"
+    }
+   ],
+   "tags": [
+    "residential",
+    "aerial",
+    "intersection",
+    "suburban",
+    "street",
+    "parked vehicles",
+    "driveways",
+    "trees"
+   ],
+   "risk_level": "none",
+   "risk_reason": "",
+   "detector_counts": {
+    "car": 11
+   },
+   "model": "google/gemini-3.8-flash"
+  },
+  {
+   "video_id": "vid_86ecfd79e1cd",
+   "frame_index": 11988,
+   "pts_s": 199.99980000000002,
+   "caption": "Nadir view of a suburban residential intersection with detached homes and mature trees, featuring a red vehicle traveling along the central roadway and several parked cars.",
+   "scene": "residential neighborhood",
+   "activity": "light traffic moving through a residential intersection with parked vehicles in driveways",
+   "objects": [
+    {
+     "type": "pickup",
+     "color": "red",
+     "count": 1,
+     "description": "pickup truck driving northbound towards the intersection",
+     "position": "centre"
+    },
+    {
+     "type": "pickup",
+     "color": "black",
+     "count": 1,
+     "description": "dark pickup truck facing northbound at the lower section of the street",
+     "position": "bottom-centre"
+    },
+    {
+     "type": "car",
+     "color": "white",
+     "count": 1,
+     "description": "sedan parked in a driveway",
+     "position": "centre-right"
+    },
+    {
+     "type": "car",
+     "color": "white",
+     "count": 1,
+     "description": "sedan parked in a residential driveway",
+     "position": "mid-left"
+    },
+    {
+     "type": "car",
+     "color": "blue",
+     "count": 1,
+     "description": "car parked along the street curb",
+     "position": "mid-left"
+    },
+    {
+     "type": "car",
+     "color": null,
+     "count": 12,
+     "description": "various vehicles parked in driveways, carports, and along curbs throughout the neighborhood",
+     "position": "scattered throughout"
+    }
+   ],
+   "tags": [
+    "residential",
+    "intersection",
+    "suburban",
+    "parked vehicles",
+    "aerial",
+    "nadir",
+    "driveways"
+   ],
+   "risk_level": "none",
+   "risk_reason": "",
+   "detector_counts": {
+    "car": 17
+   },
+   "model": "google/gemini-3.8-flash"
+  },
+  {
+   "video_id": "vid_86ecfd79e1cd",
+   "frame_index": 12288,
+   "pts_s": 205.00480000000002,
+   "caption": "A nadir aerial view of a suburban residential neighborhood showing a red vehicle traveling along a north-south street, with multiple other vehicles parked along curbs and in private driveways.",
+   "scene": "residential street",
+   "activity": "vehicle traveling along a residential street; normal neighborhood parking",
+   "objects": [
+    {
+     "type": "pickup",
+     "color": "red",
+     "count": 1,
+     "description": "pickup truck driving southbound along central residential street",
+     "position": "centre"
+    },
+    {
+     "type": "car",
+     "color": "black",
+     "count": 2,
+     "description": "vehicles parked curbside along the central street",
+     "position": "centre-bottom"
+    },
+    {
+     "type": "car",
+     "color": "white",
+     "count": 2,
+     "description": "cars parked in residential driveways",
+     "position": "mid-left and bottom-left"
+    },
+    {
+     "type": "car",
+     "color": "dark",
+     "count": 5,
+     "description": "various vehicles parked in driveways and property lots",
+     "position": "scattered across properties"
+    }
+   ],
+   "tags": [
+    "aerial",
+    "residential",
+    "suburban",
+    "houses",
+    "street",
+    "driveways",
+    "parked vehicles"
+   ],
+   "risk_level": "none",
+   "risk_reason": "",
+   "detector_counts": {
+    "car": 10,
+    "van": 1,
+    "motor": 1
+   },
+   "model": "google/gemini-3.8-flash"
+  },
+  {
+   "video_id": "vid_86ecfd79e1cd",
+   "frame_index": 12588,
+   "pts_s": 210.0098,
+   "caption": "High-altitude aerial view of a residential neighborhood with single-family homes, mature trees, and intersecting streets. Several vehicles are parked in driveways and along curbs, with one red car visible traveling or stopped along the central roadway.",
+   "scene": "residential street",
+   "activity": "quiet residential area with parked vehicles and minimal movement",
+   "objects": [
+    {
+     "type": "car",
+     "color": "red",
+     "count": 1,
+     "description": "car located on the central roadway",
+     "position": "centre"
+    },
+    {
+     "type": "car",
+     "color": "red",
+     "count": 1,
+     "description": "parked car along the upper street curb",
+     "position": "top-centre"
+    },
+    {
+     "type": "car",
+     "color": "black",
+     "count": 1,
+     "description": "vehicle parked in a residential driveway",
+     "position": "centre-left"
+    },
+    {
+     "type": "car",
+     "color": "white",
+     "count": 1,
+     "description": "car parked in driveway beside house",
+     "position": "bottom-left"
+    },
+    {
+     "type": "car",
+     "color": "dark",
+     "count": 1,
+     "description": "car parked on driveway",
+     "position": "middle-right"
+    },
+    {
+     "type": "van",
+     "color": null,
+     "count": 1,
+     "description": "van parked on property or driveway",
+     "position": "left"
+    },
+    {
+     "type": "person",
+     "color": null,
+     "count": 1,
+     "description": "pedestrian near residential grounds",
+     "position": "centre"
+    }
+   ],
+   "tags": [
+    "aerial",
+    "drone",
+    "residential",
+    "neighborhood",
+    "houses",
+    "trees",
+    "suburban",
+    "street",
+    "driveway"
+   ],
+   "risk_level": "none",
+   "risk_reason": "",
+   "detector_counts": {
+    "pedestrian": 1,
+    "car": 10,
+    "van": 1
+   },
+   "model": "google/gemini-3.8-flash"
+  },
+  {
+   "video_id": "vid_86ecfd79e1cd",
+   "frame_index": 12888,
+   "pts_s": 215.0148,
+   "caption": "An aerial nadir view of a residential intersection surrounded by single-family homes and dense tree cover. A couple of vehicles are navigating the streets while others are parked in driveways.",
+   "scene": "residential street",
+   "activity": "light traffic navigating a quiet residential intersection",
+   "objects": [
+    {
+     "type": "car",
+     "color": "red",
+     "count": 1,
+     "description": "Vehicle stopped or travelling southbound at the intersection",
+     "position": "centre"
+    },
+    {
+     "type": "car",
+     "color": "red",
+     "count": 1,
+     "description": "Vehicle travelling or parked along the eastbound lane",
+     "position": "centre-right along main street"
+    },
+    {
+     "type": "car",
+     "color": "black",
+     "count": 1,
+     "description": "Dark vehicle parked in a residential driveway",
+     "position": "bottom-left of intersection"
+    },
+    {
+     "type": "car",
+     "color": "white",
+     "count": 1,
+     "description": "White vehicle parked in a driveway",
+     "position": "bottom-left corner"
+    },
+    {
+     "type": "car",
+     "color": null,
+     "count": 7,
+     "description": "Vehicles parked in private driveways and carports around the neighborhood",
+     "position": "scattered throughout driveways"
+    }
+   ],
+   "tags": [
+    "aerial",
+    "residential",
+    "neighborhood",
+    "intersection",
+    "street",
+    "houses",
+    "driveway"
+   ],
+   "risk_level": "none",
+   "risk_reason": "",
+   "detector_counts": {
+    "car": 10,
+    "van": 1
+   },
+   "model": "google/gemini-3.8-flash"
+  },
+  {
+   "video_id": "vid_86ecfd79e1cd",
+   "frame_index": 13188,
+   "pts_s": 220.01980000000003,
+   "caption": "An aerial view of a heavily wooded residential neighborhood showing houses, driveways, and a street running diagonally across the frame. A reddish SUV travels along the roadway while several parked vehicles sit in driveways.",
+   "scene": "residential street",
+   "activity": "vehicle moving along residential street with other cars parked in driveways",
+   "objects": [
+    {
+     "type": "suv",
+     "color": "red",
+     "count": 1,
+     "description": "SUV traveling or stopped along the two-lane residential street",
+     "position": "centre-right along the road"
+    },
+    {
+     "type": "car",
+     "color": "black",
+     "count": 1,
+     "description": "sedan parked in a driveway next to a brown-roofed house",
+     "position": "bottom-centre"
+    },
+    {
+     "type": "car",
+     "color": null,
+     "count": 8,
+     "description": "vehicles parked in private driveways partially obscured by tree canopies",
+     "position": "scattered across residential properties"
+    },
+    {
+     "type": "bicycle",
+     "color": null,
+     "count": 1,
+     "description": "bicycle near the roadway",
+     "position": "centre"
+    }
+   ],
+   "tags": [
+    "aerial",
+    "drone",
+    "residential",
+    "suburban",
+    "street",
+    "houses",
+    "trees",
+    "driveways",
+    "parked cars"
+   ],
+   "risk_level": "none",
+   "risk_reason": "",
+   "detector_counts": {
+    "bicycle": 1,
+    "car": 10
+   },
+   "model": "google/gemini-3.8-flash"
+  },
+  {
+   "video_id": "vid_86ecfd79e1cd",
+   "frame_index": 13488,
+   "pts_s": 225.02480000000003,
+   "caption": "An aerial nadir view of a leafy residential neighborhood showing houses with varied rooflines and a central street with parked and moving vehicles. Dense tree canopies partially conceal driveways and residential yards.",
+   "scene": "residential street",
+   "activity": "vehicles parked in driveways and travelling along a quiet residential street",
+   "objects": [
+    {
+     "type": "car",
+     "color": "red",
+     "count": 1,
+     "description": "small red car on the central roadway",
+     "position": "centre"
+    },
+    {
+     "type": "pickup",
+     "color": "red",
+     "count": 1,
+     "description": "red pickup or SUV on the roadway",
+     "position": "bottom-centre"
+    },
+    {
+     "type": "car",
+     "color": "white",
+     "count": 1,
+     "description": "white car parked curbside",
+     "position": "top-centre"
+    },
+    {
+     "type": "car",
+     "color": "black",
+     "count": 1,
+     "description": "dark vehicle parked in a residential driveway",
+     "position": "centre-right"
+    },
+    {
+     "type": "car",
+     "color": null,
+     "count": 5,
+     "description": "vehicles parked in driveways or along curbs, partially obscured by trees",
+     "position": "scattered along the road and driveways"
+    },
+    {
+     "type": "van",
+     "color": null,
+     "count": 1,
+     "description": "van parked near residential property",
+     "position": "mid-left"
+    }
+   ],
+   "tags": [
+    "residential",
+    "neighborhood",
+    "aerial",
+    "street",
+    "houses",
+    "trees",
+    "vehicles",
+    "daytime"
+   ],
+   "risk_level": "none",
+   "risk_reason": "",
+   "detector_counts": {
+    "car": 9,
+    "van": 1
+   },
+   "model": "google/gemini-3.8-flash"
+  },
+  {
+   "video_id": "vid_86ecfd79e1cd",
+   "frame_index": 13788,
+   "pts_s": 230.02980000000002,
+   "caption": "Nadir aerial view of a residential neighborhood intersection with a red vehicle driving southbound and multiple cars parked along streets, driveways, and a small lot.",
+   "scene": "residential neighborhood",
+   "activity": "traffic flowing normally on a residential street with parked vehicles present",
+   "objects": [
+    {
+     "type": "car",
+     "color": "red",
+     "count": 1,
+     "description": "car or small SUV driving southbound on the roadway",
+     "position": "centre-bottom"
+    },
+    {
+     "type": "car",
+     "color": "white",
+     "count": 1,
+     "description": "parked car in a paved lot beside a red-roofed building",
+     "position": "centre-left"
+    },
+    {
+     "type": "car",
+     "color": null,
+     "count": 13,
+     "description": "various vehicles parked in driveways, parking spaces, and along street curbs",
+     "position": "scattered throughout"
+    },
+    {
+     "type": "person",
+     "color": null,
+     "count": 3,
+     "description": "pedestrians partially visible or obscured near driveways and walkways",
+     "position": "along sidewalks and properties"
+    }
+   ],
+   "tags": [
+    "residential",
+    "neighborhood",
+    "street",
+    "intersection",
+    "suburban",
+    "parked vehicles",
+    "trees",
+    "aerial"
+   ],
+   "risk_level": "none",
+   "risk_reason": "",
+   "detector_counts": {
+    "pedestrian": 3,
+    "car": 15,
+    "van": 1,
+    "tricycle": 1
+   },
+   "model": "google/gemini-3.8-flash"
+  },
+  {
+   "video_id": "vid_86ecfd79e1cd",
+   "frame_index": 14088,
+   "pts_s": 235.03480000000002,
+   "caption": "High-altitude nadir view of a lush residential neighborhood with detached single-family homes, driveways, and a two-lane road running through the center. A red car and a blue vehicle are visible on the central roadway alongside several parked cars in driveways and curbsides.",
+   "scene": "residential neighborhood",
+   "activity": "light residential traffic and parked vehicles",
+   "objects": [
+    {
+     "type": "car",
+     "color": "red",
+     "count": 1,
+     "description": "sedan driving southbound on the central street",
+     "position": "lower centre"
+    },
+    {
+     "type": "car",
+     "color": "blue",
+     "count": 1,
+     "description": "car stopped or travelling along the central street",
+     "position": "centre"
+    },
+    {
+     "type": "car",
+     "color": "silver",
+     "count": 1,
+     "description": "sedan parked on the street curb",
+     "position": "bottom-left"
+    },
+    {
+     "type": "car",
+     "color": "black",
+     "count": 1,
+     "description": "vehicle parked in a paved curved driveway",
+     "position": "centre-bottom"
+    },
+    {
+     "type": "car",
+     "color": null,
+     "count": 9,
+     "description": "various parked vehicles along roadsides and driveways",
+     "position": "throughout scene"
+    },
+    {
+     "type": "person",
+     "color": null,
+     "count": 2,
+     "description": "pedestrians visible near property boundaries or walkways",
+     "position": "midground"
+    }
+   ],
+   "tags": [
+    "residential",
+    "suburb",
+    "aerial",
+    "drone",
+    "houses",
+    "driveways",
+    "trees",
+    "vehicles"
+   ],
+   "risk_level": "none",
+   "risk_reason": "",
+   "detector_counts": {
+    "pedestrian": 2,
+    "car": 13,
+    "van": 2,
+    "motor": 2
+   },
+   "model": "google/gemini-3.8-flash"
+  },
+  {
+   "video_id": "vid_86ecfd79e1cd",
+   "frame_index": 14388,
+   "pts_s": 240.0398,
+   "caption": "A nadir aerial view of a densely wooded residential neighborhood featuring single-family homes, driveways, and several parked vehicles along the street and on private properties.",
+   "scene": "residential neighborhood",
+   "activity": "vehicles parked in residential driveways and along curbs with minimal movement",
+   "objects": [
+    {
+     "type": "truck",
+     "color": "white",
+     "count": 1,
+     "description": "small box truck or van parked in a driveway",
+     "position": "mid-left"
+    },
+    {
+     "type": "car",
+     "color": "red",
+     "count": 1,
+     "description": "car traveling or stopped on the central roadway",
+     "position": "centre"
+    },
+    {
+     "type": "car",
+     "color": "grey",
+     "count": 2,
+     "description": "vehicles parked along the road near the intersection",
+     "position": "top-centre"
+    },
+    {
+     "type": "car",
+     "color": null,
+     "count": 10,
+     "description": "various sedans and SUVs parked in driveways and curbsides partially obscured by foliage",
+     "position": "scattered throughout"
+    },
+    {
+     "type": "motorcycle",
+     "color": null,
+     "count": 1,
+     "description": "small motorized two-wheeler parked near a residence",
+     "position": "mid-left"
+    }
+   ],
+   "tags": [
+    "residential",
+    "neighborhood",
+    "suburban",
+    "parked vehicles",
+    "overhead",
+    "nadir",
+    "trees",
+    "driveways"
+   ],
+   "risk_level": "none",
+   "risk_reason": "",
+   "detector_counts": {
+    "car": 13,
+    "truck": 1,
+    "motor": 1
+   },
+   "model": "google/gemini-3.8-flash"
+  },
+  {
+   "video_id": "vid_86ecfd79e1cd",
+   "frame_index": 14688,
+   "pts_s": 245.0448,
+   "caption": "Direct overhead view of a residential intersection surrounded by single-family houses, dense trees, and driveways. Multiple vehicles are parked along street curbs and in residential parking areas, with one red car near the intersection.",
+   "scene": "residential intersection",
+   "activity": "vehicles parked along residential curbs and in private driveways",
+   "objects": [
+    {
+     "type": "car",
+     "color": "red",
+     "count": 1,
+     "description": "sedan positioned near the central intersection",
+     "position": "centre"
+    },
+    {
+     "type": "car",
+     "color": "red",
+     "count": 1,
+     "description": "parked car on the eastern curb of the north-south street",
+     "position": "top-centre"
+    },
+    {
+     "type": "car",
+     "color": "grey",
+     "count": 1,
+     "description": "parked sedan along curb north of intersection",
+     "position": "centre"
+    },
+    {
+     "type": "car",
+     "color": null,
+     "count": 4,
+     "description": "cluster of vehicles parked in a private lot or wide driveway",
+     "position": "top-centre"
+    },
+    {
+     "type": "car",
+     "color": "yellow",
+     "count": 1,
+     "description": "small car parked on driveway",
+     "position": "mid-left"
+    },
+    {
+     "type": "car",
+     "color": "white",
+     "count": 1,
+     "description": "car parked in driveway near lower-left edge",
+     "position": "bottom-left"
+    },
+    {
+     "type": "car",
+     "color": null,
+     "count": 12,
+     "description": "various parked vehicles along streets, driveways, and carports",
+     "position": "scattered throughout"
+    }
+   ],
+   "tags": [
+    "residential",
+    "suburban",
+    "aerial",
+    "overhead",
+    "intersection",
+    "parked vehicles",
+    "trees"
+   ],
+   "risk_level": "none",
+   "risk_reason": "",
+   "detector_counts": {
+    "car": 21
+   },
+   "model": "google/gemini-3.8-flash"
+  },
+  {
+   "video_id": "vid_86ecfd79e1cd",
+   "frame_index": 14784,
+   "pts_s": 246.64640000000003,
+   "caption": "A high-altitude aerial view of a wooded residential neighborhood showing a central street lined with houses, private driveways, and small parking areas with several parked vehicles and a red car on the road.",
+   "scene": "residential neighborhood",
+   "activity": "vehicle moving along the residential street while other vehicles remain parked",
+   "objects": [
+    {
+     "type": "car",
+     "color": "red",
+     "count": 1,
+     "description": "sedan or compact car on the central roadway",
+     "position": "centre-bottom"
+    },
+    {
+     "type": "car",
+     "color": null,
+     "count": 5,
+     "description": "assorted vehicles parked in a small private lot",
+     "position": "top-centre"
+    },
+    {
+     "type": "car",
+     "color": null,
+     "count": 19,
+     "description": "various passenger vehicles parked in driveways, curbs, and lots",
+     "position": "dispersed throughout"
+    },
+    {
+     "type": "truck",
+     "color": "white",
+     "count": 1,
+     "description": "light truck or service vehicle parked in a driveway",
+     "position": "bottom-left"
+    },
+    {
+     "type": "person",
+     "color": null,
+     "count": 1,
+     "description": "pedestrian largely obscured by trees or structures",
+     "position": "centre"
+    }
+   ],
+   "tags": [
+    "aerial",
+    "residential",
+    "neighborhood",
+    "street",
+    "trees",
+    "driveway",
+    "parked vehicles"
+   ],
+   "risk_level": "none",
+   "risk_reason": "",
+   "detector_counts": {
+    "pedestrian": 1,
+    "car": 25,
+    "truck": 1
+   },
+   "model": "google/gemini-3.8-flash"
+  },
+  {
+   "video_id": "vid_86ecfd79e1cd",
+   "frame_index": 14796,
+   "pts_s": 246.84660000000002,
+   "caption": "Nadir aerial view of a verdant residential neighborhood with houses, driveways, and scattered parked vehicles along the central street.",
+   "scene": "residential neighborhood",
+   "activity": "minimal movement, predominantly parked vehicles along a quiet suburban road",
+   "objects": [
+    {
+     "type": "pickup",
+     "color": "red",
+     "count": 1,
+     "description": "pickup truck positioned on the central roadway",
+     "position": "centre-bottom"
+    },
+    {
+     "type": "car",
+     "color": null,
+     "count": 23,
+     "description": "passenger vehicles parked in driveways, carports, and parking pads",
+     "position": "scattered across properties"
+    },
+    {
+     "type": "truck",
+     "color": "yellow",
+     "count": 1,
+     "description": "utility or service truck parked along the roadway",
+     "position": "far right"
+    }
+   ],
+   "tags": [
+    "aerial",
+    "residential",
+    "neighborhood",
+    "suburban",
+    "parked vehicles",
+    "driveways",
+    "trees"
+   ],
+   "risk_level": "none",
+   "risk_reason": "",
+   "detector_counts": {
+    "car": 24,
+    "truck": 1
+   },
+   "model": "google/gemini-3.8-flash"
+  },
+  {
+   "video_id": "vid_86ecfd79e1cd",
+   "frame_index": 14988,
+   "pts_s": 250.04980000000003,
+   "caption": "Nadir aerial view of a leafy residential neighborhood with a central street. Numerous vehicles are parked in private driveways, residential parking areas, and along the roadway curbs.",
+   "scene": "residential street",
+   "activity": "quiet residential area with parked vehicles and no active moving traffic",
+   "objects": [
+    {
+     "type": "car",
+     "color": "white",
+     "count": 2,
+     "description": "parked side-by-side in a small residential parking court",
+     "position": "centre"
+    },
+    {
+     "type": "car",
+     "color": "red",
+     "count": 1,
+     "description": "parked on the curb of the central road",
+     "position": "centre, along the road"
+    },
+    {
+     "type": "pickup",
+     "color": "black",
+     "count": 1,
+     "description": "parked along the roadside curb",
+     "position": "top-centre, along the road"
+    },
+    {
+     "type": "truck",
+     "color": "yellow",
+     "count": 1,
+     "description": "utility or construction vehicle on side road",
+     "position": "mid-right edge"
+    },
+    {
+     "type": "car",
+     "color": null,
+     "count": 25,
+     "description": "various vehicles parked in driveways and lots across the neighborhood",
+     "position": "throughout the frame"
+    }
+   ],
+   "tags": [
+    "aerial",
+    "residential",
+    "suburban",
+    "street",
+    "parked cars",
+    "driveways",
+    "trees"
+   ],
+   "risk_level": "none",
+   "risk_reason": "",
+   "detector_counts": {
+    "pedestrian": 1,
+    "car": 30,
+    "van": 1,
+    "truck": 1,
+    "motor": 1
+   },
+   "model": "google/gemini-3.8-flash"
+  },
+  {
+   "video_id": "vid_86ecfd79e1cd",
+   "frame_index": 15288,
+   "pts_s": 255.05480000000003,
+   "caption": "High-altitude aerial view of a residential neighborhood showing multiple houses, lush trees, and streets with parked and moving vehicles. A red vehicle is traveling along the central residential street, while numerous other cars are parked in driveways, curbside, and in a small parking lot.",
+   "scene": "residential neighborhood",
+   "activity": "Vehicle driving along central residential street while others remain parked in driveways and curbside.",
+   "objects": [
+    {
+     "type": "car",
+     "color": "red",
+     "count": 1,
+     "description": "sedan or small vehicle driving on the central street",
+     "position": "center"
+    },
+    {
+     "type": "car",
+     "color": "black",
+     "count": 1,
+     "description": "vehicle parked along the curb of the central street",
+     "position": "lower-center"
+    },
+    {
+     "type": "car",
+     "color": null,
+     "count": 31,
+     "description": "various cars parked along curbs, in driveways, and in a parking lot",
+     "position": "throughout the scene"
+    },
+    {
+     "type": "van",
+     "color": "white",
+     "count": 1,
+     "description": "van parked curbside",
+     "position": "bottom-center"
+    },
+    {
+     "type": "truck",
+     "color": "yellow",
+     "count": 1,
+     "description": "small truck or utility vehicle parked curbside",
+     "position": "bottom-right"
+    },
+    {
+     "type": "person",
+     "color": null,
+     "count": 1,
+     "description": "pedestrian visible on a residential walkway or yard area",
+     "position": "mid-ground residential area"
+    }
+   ],
+   "tags": [
+    "aerial",
+    "drone",
+    "residential",
+    "houses",
+    "driveway",
+    "parking",
+    "street",
+    "trees"
+   ],
+   "risk_level": "none",
+   "risk_reason": "",
+   "detector_counts": {
+    "pedestrian": 1,
+    "car": 33,
+    "van": 1,
+    "truck": 1
+   },
+   "model": "google/gemini-3.8-flash"
+  },
+  {
+   "video_id": "vid_86ecfd79e1cd",
+   "frame_index": 15588,
+   "pts_s": 260.0598,
+   "caption": "A high-altitude nadir view captures a residential neighborhood featuring an apartment building with an adjacent parking lot, single-family homes, and vehicles parked along the streets.",
+   "scene": "residential neighborhood",
+   "activity": "vehicles parked, quiet residential area with no visible movement",
+   "objects": [
+    {
+     "type": "car",
+     "color": null,
+     "count": 14,
+     "description": "vehicles parked in an apartment complex lot",
+     "position": "centre-left"
+    },
+    {
+     "type": "car",
+     "color": null,
+     "count": 10,
+     "description": "vehicles parked along the central north-south street",
+     "position": "centre"
+    },
+    {
+     "type": "car",
+     "color": null,
+     "count": 12,
+     "description": "vehicles parked along the eastern street and driveways",
+     "position": "right"
+    },
+    {
+     "type": "truck",
+     "color": "green",
+     "count": 1,
+     "description": "pickup truck parked along side road",
+     "position": "far left"
+    },
+    {
+     "type": "van",
+     "color": "white",
+     "count": 1,
+     "description": "white van parked curbside",
+     "position": "centre top"
+    }
+   ],
+   "tags": [
+    "aerial",
+    "residential",
+    "apartment",
+    "parking lot",
+    "street parking",
+    "suburban"
+   ],
+   "risk_level": "none",
+   "risk_reason": "",
+   "detector_counts": {
+    "car": 43,
+    "van": 5,
+    "truck": 2
+   },
+   "model": "google/gemini-3.8-flash"
+  },
+  {
+   "video_id": "vid_86ecfd79e1cd",
+   "frame_index": 15888,
+   "pts_s": 265.06480000000005,
+   "caption": "Nadir aerial view of a mixed residential and commercial neighborhood, featuring a two-lane road running through the center with parked cars and a red vehicle in transit.",
+   "scene": "residential neighborhood with parking lots",
+   "activity": "vehicle moving along the street while others remain parked in lots and curbside",
+   "objects": [
+    {
+     "type": "car",
+     "color": "red",
+     "count": 1,
+     "description": "sedan driving southbound on the central street",
+     "position": "centre"
+    },
+    {
+     "type": "car",
+     "color": "white",
+     "count": 1,
+     "description": "vehicle parked curbside along the central street",
+     "position": "bottom-centre"
+    },
+    {
+     "type": "car",
+     "color": null,
+     "count": 34,
+     "description": "assorted vehicles parked in residential lots and curbside stalls",
+     "position": "throughout frame"
+    },
+    {
+     "type": "van",
+     "color": "white",
+     "count": 2,
+     "description": "vans parked along the side streets and lots",
+     "position": "centre-right and right edge"
+    },
+    {
+     "type": "truck",
+     "color": null,
+     "count": 1,
+     "description": "utility pickup or light truck parked curbside",
+     "position": "upper-centre"
+    }
+   ],
+   "tags": [
+    "aerial",
+    "neighborhood",
+    "parking lot",
+    "residential",
+    "street",
+    "vehicles",
+    "daytime"
+   ],
+   "risk_level": "none",
+   "risk_reason": "",
+   "detector_counts": {
+    "car": 36,
+    "van": 2,
+    "truck": 1
+   },
+   "model": "google/gemini-3.8-flash"
+  },
+  {
+   "video_id": "vid_86ecfd79e1cd",
+   "frame_index": 16188,
+   "pts_s": 270.06980000000004,
+   "caption": "Nadir aerial view of an urban road intersection bordered by residential and commercial properties with several parked and moving vehicles.",
+   "scene": "urban intersection and parking lots",
+   "activity": "light vehicular traffic navigating streets with multiple vehicles parked in adjacent lots",
+   "objects": [
+    {
+     "type": "car",
+     "color": "red",
+     "count": 1,
+     "description": "sedan traveling southbound on the central street",
+     "position": "centre"
+    },
+    {
+     "type": "car",
+     "color": "silver",
+     "count": 1,
+     "description": "sedan traveling eastbound on the horizontal road",
+     "position": "centre-left"
+    },
+    {
+     "type": "car",
+     "color": "red",
+     "count": 1,
+     "description": "car parked along the north side of the horizontal street",
+     "position": "top-left"
+    },
+    {
+     "type": "car",
+     "color": "black",
+     "count": 1,
+     "description": "car parked along the north parking lot",
+     "position": "top-left"
+    },
+    {
+     "type": "car",
+     "color": "white",
+     "count": 2,
+     "description": "cars parked in north lot and east driveway",
+     "position": "top-left and centre-right"
+    },
+    {
+     "type": "car",
+     "color": "red",
+     "count": 1,
+     "description": "car parked on the curb near the intersection",
+     "position": "centre-right"
+    },
+    {
+     "type": "car",
+     "color": "black",
+     "count": 3,
+     "description": "cars parked in driveways and lots",
+     "position": "centre-right and bottom-centre"
+    },
+    {
+     "type": "car",
+     "color": "white",
+     "count": 1,
+     "description": "car near the right-hand crosswalk intersection",
+     "position": "mid-right"
+    }
+   ],
+   "tags": [
+    "aerial",
+    "intersection",
+    "parking lot",
+    "residential",
+    "commercial",
+    "vehicles",
+    "daytime"
+   ],
+   "risk_level": "none",
+   "risk_reason": "",
+   "detector_counts": {
+    "car": 17,
+    "van": 3,
+    "bus": 2
+   },
+   "model": "google/gemini-3.8-flash"
+  },
+  {
+   "video_id": "vid_86ecfd79e1cd",
+   "frame_index": 16488,
+   "pts_s": 275.07480000000004,
+   "caption": "An aerial nadir view of a commercial and residential street corner featuring parking lots and moderate foliage. Several parked vehicles are visible in adjacent parking areas while light traffic moves through the intersection.",
+   "scene": "urban street and parking lots",
+   "activity": "light traffic navigating road, several vehicles parked in lots",
+   "objects": [
+    {
+     "type": "car",
+     "color": "red",
+     "count": 1,
+     "description": "red car parked in commercial lot",
+     "position": "left-centre"
+    },
+    {
+     "type": "car",
+     "color": "white",
+     "count": 1,
+     "description": "white car parked beside red car",
+     "position": "left-centre"
+    },
+    {
+     "type": "car",
+     "color": "silver",
+     "count": 1,
+     "description": "silver car parked in angled bay",
+     "position": "centre-left"
+    },
+    {
+     "type": "car",
+     "color": "black",
+     "count": 1,
+     "description": "dark vehicle parked angled in parking lot",
+     "position": "centre-left"
+    },
+    {
+     "type": "car",
+     "color": "white",
+     "count": 1,
+     "description": "white car parked along curb",
+     "position": "top-left"
+    },
+    {
+     "type": "car",
+     "color": "black",
+     "count": 2,
+     "description": "dark vehicles parked in marked spaces",
+     "position": "top-left"
+    },
+    {
+     "type": "pickup",
+     "color": "red",
+     "count": 1,
+     "description": "red pickup truck waiting or turning at intersection",
+     "position": "centre"
+    },
+    {
+     "type": "car",
+     "color": "white",
+     "count": 1,
+     "description": "white car traveling along the main road",
+     "position": "centre-right"
+    },
+    {
+     "type": "car",
+     "color": "red",
+     "count": 1,
+     "description": "dark red car parked curb-side",
+     "position": "centre-right"
+    },
+    {
+     "type": "car",
+     "color": "black",
+     "count": 2,
+     "description": "dark cars parked in small business lot",
+     "position": "bottom-centre"
+    },
+    {
+     "type": "car",
+     "color": "white",
+     "count": 1,
+     "description": "white car parked in small lot",
+     "position": "bottom-centre"
+    },
+    {
+     "type": "van",
+     "color": "white",
+     "count": 1,
+     "description": "white utility van parked in rear yard",
+     "position": "top-right"
+    },
+    {
+     "type": "car",
+     "color": "black",
+     "count": 1,
+     "description": "dark vehicle parked curb-side",
+     "position": "bottom-left"
+    }
+   ],
+   "tags": [
+    "aerial",
+    "nadir",
+    "commercial",
+    "parking lot",
+    "intersection",
+    "vehicles"
+   ],
+   "risk_level": "none",
+   "risk_reason": "",
+   "detector_counts": {
+    "car": 15,
+    "van": 2
+   },
+   "model": "google/gemini-3.8-flash"
+  },
+  {
+   "video_id": "vid_86ecfd79e1cd",
+   "frame_index": 16788,
+   "pts_s": 280.07980000000003,
+   "caption": "High-altitude aerial view of an urban commercial and residential block with multiple parking lots, buildings, and an intersection. Several parked vehicles are visible in lots and driveways, with light traffic navigating the streets.",
+   "scene": "commercial and residential intersection",
+   "activity": "light traffic navigating an intersection, numerous vehicles parked around buildings and lots",
+   "objects": [
+    {
+     "type": "car",
+     "color": "red",
+     "count": 1,
+     "description": "sedan stopped at the intersection approach",
+     "position": "centre"
+    },
+    {
+     "type": "car",
+     "color": "white",
+     "count": 1,
+     "description": "sedan parked in a driveway",
+     "position": "centre-right"
+    },
+    {
+     "type": "car",
+     "color": "black",
+     "count": 2,
+     "description": "vehicles parked in a residential driveway",
+     "position": "centre-right"
+    },
+    {
+     "type": "car",
+     "color": "white",
+     "count": 1,
+     "description": "car parked in commercial lot beside building",
+     "position": "lower-centre-left"
+    },
+    {
+     "type": "car",
+     "color": null,
+     "count": 20,
+     "description": "various vehicles parked in lots, driveways, and curbside",
+     "position": "scattered throughout frame"
+    }
+   ],
+   "tags": [
+    "aerial",
+    "intersection",
+    "parking lot",
+    "commercial",
+    "residential",
+    "cars"
+   ],
+   "risk_level": "none",
+   "risk_reason": "",
+   "detector_counts": {
+    "car": 25
+   },
+   "model": "google/gemini-3.8-flash"
+  },
+  {
+   "video_id": "vid_86ecfd79e1cd",
+   "frame_index": 17088,
+   "pts_s": 285.08480000000003,
+   "caption": "An aerial nadir view of a four-way intersection surrounded by small commercial properties and residential homes, with parked vehicles and light traffic on the roadway.",
+   "scene": "suburban intersection",
+   "activity": "Light traffic navigating roadway and multiple vehicles parked along streets and in private lots",
+   "objects": [
+    {
+     "type": "car",
+     "color": "red",
+     "count": 2,
+     "description": "cars positioned on the north-south street south of the intersection",
+     "position": "centre"
+    },
+    {
+     "type": "van",
+     "color": "white",
+     "count": 1,
+     "description": "van parked in a driveway lot",
+     "position": "mid-left"
+    },
+    {
+     "type": "car",
+     "color": "white",
+     "count": 4,
+     "description": "parked passenger cars in various driveways and parking areas",
+     "position": "top-right and lower-right"
+    },
+    {
+     "type": "car",
+     "color": "black",
+     "count": 6,
+     "description": "dark-coloured cars parked along curbs and in parking lots",
+     "position": "right and centre-right"
+    },
+    {
+     "type": "car",
+     "color": "silver",
+     "count": 4,
+     "description": "silver and grey cars parked along roads and parking stalls",
+     "position": "scattered"
+    }
+   ],
+   "tags": [
+    "aerial",
+    "intersection",
+    "residential",
+    "commercial",
+    "parked vehicles",
+    "crosswalk",
+    "daytime"
+   ],
+   "risk_level": "none",
+   "risk_reason": "",
+   "detector_counts": {
+    "car": 16,
+    "van": 1
+   },
+   "model": "google/gemini-3.8-flash"
+  },
+  {
+   "video_id": "vid_86ecfd79e1cd",
+   "frame_index": 17388,
+   "pts_s": 290.0898,
+   "caption": "A nadir view over an urban street lined with commercial and residential buildings, showing a single red car travelling southbound while numerous other vehicles remain parked in adjacent lots.",
+   "scene": "commercial street",
+   "activity": "vehicle travelling along road, vehicles parked in lots",
+   "objects": [
+    {
+     "type": "car",
+     "color": "red",
+     "count": 1,
+     "description": "car travelling southbound on the main road",
+     "position": "centre"
+    },
+    {
+     "type": "car",
+     "color": null,
+     "count": 27,
+     "description": "parked vehicles of various colours in parking lots and alleys",
+     "position": "scattered across parking areas on both sides of the street"
+    },
+    {
+     "type": "person",
+     "color": null,
+     "count": 1,
+     "description": "pedestrian walking on the sidewalk",
+     "position": "centre-right along the sidewalk"
+    }
+   ],
+   "tags": [
+    "aerial",
+    "nadir",
+    "roadway",
+    "traffic",
+    "parking lot",
+    "commercial",
+    "daytime"
+   ],
+   "risk_level": "none",
+   "risk_reason": "",
+   "detector_counts": {
+    "pedestrian": 1,
+    "car": 28,
+    "tricycle": 1
+   },
+   "model": "google/gemini-3.8-flash"
+  },
+  {
+   "video_id": "vid_86ecfd79e1cd",
+   "frame_index": 17688,
+   "pts_s": 295.0948,
+   "caption": "A nadir aerial view shows an urban street corridor with commercial parking lots, residential lots, and light vehicular presence including a red sedan driving along the central roadway.",
+   "scene": "urban street and parking lots",
+   "activity": "single vehicle transiting on the main road while numerous vehicles remain parked in designated lots and driveways",
+   "objects": [
+    {
+     "type": "car",
+     "color": "red",
+     "count": 1,
+     "description": "sedan driving southbound along the central roadway",
+     "position": "centre"
+    },
+    {
+     "type": "car",
+     "color": null,
+     "count": 58,
+     "description": "various parked sedans, SUVs, and pickups across multiple parking areas and driveways",
+     "position": "throughout the frame"
+    },
+    {
+     "type": "van",
+     "color": "white",
+     "count": 3,
+     "description": "commercial vans parked in a lot adjacent to the intersection",
+     "position": "centre-right"
+    },
+    {
+     "type": "van",
+     "color": null,
+     "count": 5,
+     "description": "parked vans scattered in lots and driveways",
+     "position": "various"
+    }
+   ],
+   "tags": [
+    "aerial",
+    "nadir",
+    "parking lot",
+    "street",
+    "vehicles",
+    "commercial",
+    "residential"
+   ],
+   "risk_level": "none",
+   "risk_reason": "",
+   "detector_counts": {
+    "car": 59,
+    "van": 8
+   },
+   "model": "google/gemini-3.8-flash"
+  },
+  {
+   "video_id": "vid_86ecfd79e1cd",
+   "frame_index": 17988,
+   "pts_s": 300.0998,
+   "caption": "Aerial nadir view of a commercial street corridor featuring multiple parked vehicles in surface lots, a red car driving southbound, and a distinctive pink bus on a cross street.",
+   "scene": "commercial street and parking lots",
+   "activity": "sparse vehicle movement along main street while numerous cars remain stationary in adjacent commercial parking lots",
+   "objects": [
+    {
+     "type": "car",
+     "color": "red",
+     "count": 1,
+     "description": "sedan travelling southbound on the main street",
+     "position": "centre"
+    },
+    {
+     "type": "bus",
+     "color": "pink",
+     "count": 1,
+     "description": "extended pink shuttle or party bus stopped along the cross street",
+     "position": "right of centre"
+    },
+    {
+     "type": "motorcycle",
+     "color": "dark",
+     "count": 1,
+     "description": "motorcycle or scooter travelling on the road near intersection",
+     "position": "top-centre"
+    },
+    {
+     "type": "car",
+     "color": null,
+     "count": 48,
+     "description": "various sedans and SUVs parked in designated lots and along curbs",
+     "position": "scattered across centre, right, and left"
+    },
+    {
+     "type": "van",
+     "color": "white",
+     "count": 2,
+     "description": "utility vans parked in commercial spaces",
+     "position": "centre-left and centre-right"
+    }
+   ],
+   "tags": [
+    "aerial",
+    "nadir",
+    "commercial street",
+    "parking lot",
+    "cars",
+    "pink bus",
+    "traffic",
+    "daytime"
+   ],
+   "risk_level": "none",
+   "risk_reason": "",
+   "detector_counts": {
+    "car": 50,
+    "van": 2,
+    "tricycle": 1,
+    "bus": 1,
+    "motor": 1
+   },
+   "model": "google/gemini-3.8-flash"
+  },
+  {
+   "video_id": "vid_86ecfd79e1cd",
+   "frame_index": 18276,
+   "pts_s": 304.9046,
+   "caption": "An aerial nadir view of a mixed residential and commercial intersection adjacent to a large communications tower, showing light vehicle movement and curbside parking.",
+   "scene": "road intersection near utility compound",
+   "activity": "traffic navigating neighborhood streets with routine curbside parking",
+   "objects": [
+    {
+     "type": "bus",
+     "color": "pink",
+     "count": 1,
+     "description": "bright pink passenger shuttle or bus stopped along the roadway",
+     "position": "bottom-right"
+    },
+    {
+     "type": "car",
+     "color": "red",
+     "count": 1,
+     "description": "vehicle driving north along the central roadway",
+     "position": "centre"
+    },
+    {
+     "type": "car",
+     "color": null,
+     "count": 19,
+     "description": "assorted vehicles parked along streets and in small parking lots",
+     "position": "bottom-right and bottom-centre"
+    },
+    {
+     "type": "other",
+     "color": "red and white",
+     "count": 1,
+     "description": "large steel lattice telecommunications tower",
+     "position": "right"
+    }
+   ],
+   "tags": [
+    "aerial",
+    "intersection",
+    "telecommunications tower",
+    "pink bus",
+    "residential",
+    "curbside parking"
+   ],
+   "risk_level": "none",
+   "risk_reason": "",
+   "detector_counts": {
+    "car": 20,
+    "van": 1,
+    "truck": 2,
+    "awning-tricycle": 1,
+    "bus": 1,
+    "motor": 1
+   },
+   "model": "google/gemini-3.8-flash"
+  },
+  {
+   "video_id": "vid_86ecfd79e1cd",
+   "frame_index": 18576,
+   "pts_s": 309.9096,
+   "caption": "A nadir aerial view of a four-way intersection between residential properties and an institutional area with a large communications tower compound. A red car is traveling southbound near the crosswalk, with a few parked vehicles nearby.",
+   "scene": "residential intersection",
+   "activity": "vehicle navigating intersection, normal residential activity",
+   "objects": [
+    {
+     "type": "car",
+     "color": "red",
+     "count": 1,
+     "description": "car traveling southbound approaching intersection",
+     "position": "centre"
+    },
+    {
+     "type": "car",
+     "color": "silver",
+     "count": 1,
+     "description": "sedan parked along the bottom curb",
+     "position": "bottom-centre"
+    },
+    {
+     "type": "car",
+     "color": "white",
+     "count": 1,
+     "description": "vehicle parked in a residential driveway",
+     "position": "centre-left"
+    },
+    {
+     "type": "van",
+     "color": "white",
+     "count": 1,
+     "description": "service or utility van parked beside the communications tower compound",
+     "position": "bottom-right"
+    },
+    {
+     "type": "person",
+     "color": null,
+     "count": 1,
+     "description": "pedestrian walking on sidewalk near the northeast corner of intersection",
+     "position": "centre-right"
+    }
+   ],
+   "tags": [
+    "intersection",
+    "residential",
+    "communications tower",
+    "crosswalk",
+    "aerial view"
+   ],
+   "risk_level": "none",
+   "risk_reason": "",
+   "detector_counts": {
+    "pedestrian": 1,
+    "car": 4,
+    "van": 1
+   },
+   "model": "google/gemini-3.8-flash"
+  },
+  {
+   "video_id": "vid_86ecfd79e1cd",
+   "frame_index": 18876,
+   "pts_s": 314.9146,
+   "caption": "A red vehicle travels along a two-lane residential street between houses and an institutional building. Several other vehicles are parked in private driveways nearby.",
+   "scene": "residential street",
+   "activity": "vehicle travelling along roadway",
+   "objects": [
+    {
+     "type": "car",
+     "color": "red",
+     "count": 1,
+     "description": "travelling along the two-lane street",
+     "position": "centre"
+    },
+    {
+     "type": "car",
+     "color": "white",
+     "count": 1,
+     "description": "parked in a driveway under tree cover",
+     "position": "bottom-centre"
+    },
+    {
+     "type": "car",
+     "color": "black",
+     "count": 1,
+     "description": "parked in a residential driveway",
+     "position": "bottom-left"
+    }
+   ],
+   "tags": [
+    "aerial",
+    "suburban",
+    "roadway",
+    "school",
+    "residential",
+    "driveway",
+    "trees"
+   ],
+   "risk_level": "none",
+   "risk_reason": "",
+   "detector_counts": {
+    "car": 3
+   },
+   "model": "google/gemini-3.8-flash"
+  },
+  {
+   "video_id": "vid_86ecfd79e1cd",
+   "frame_index": 19116,
+   "pts_s": 318.9186,
+   "caption": "A nadir aerial view over a neighborhood intersection, showing light traffic along a two-lane street and numerous vehicles parked in a northern parking lot and residential driveways.",
+   "scene": "residential neighborhood with commercial parking lot",
+   "activity": "traffic flowing southbound on the central roadway, other vehicles parked",
+   "objects": [
+    {
+     "type": "car",
+     "color": "red",
+     "count": 1,
+     "description": "sedan driving south on the main vertical street",
+     "position": "centre-right along the road"
+    },
+    {
+     "type": "car",
+     "color": "white",
+     "count": 1,
+     "description": "car traveling southbound behind the red sedan",
+     "position": "centre-right along the road"
+    },
+    {
+     "type": "car",
+     "color": "red",
+     "count": 1,
+     "description": "car parked along the north east-west street",
+     "position": "top-centre"
+    },
+    {
+     "type": "car",
+     "color": "black",
+     "count": 1,
+     "description": "sedan parked on the north east-west street",
+     "position": "top-left on street"
+    },
+    {
+     "type": "car",
+     "color": null,
+     "count": 16,
+     "description": "assorted parked cars in designated stalls and private driveways",
+     "position": "top-centre parking lot and scattered driveways"
+    },
+    {
+     "type": "van",
+     "color": null,
+     "count": 4,
+     "description": "parked passenger or cargo vans",
+     "position": "top parking lot and residential properties"
+    },
+    {
+     "type": "truck",
+     "color": null,
+     "count": 1,
+     "description": "pickup truck parked in upper parking area",
+     "position": "top-centre"
+    },
+    {
+     "type": "motorcycle",
+     "color": null,
+     "count": 1,
+     "description": "motorcycle parked near parking lot stalls",
+     "position": "top edge"
+    }
+   ],
+   "tags": [
+    "aerial",
+    "nadir",
+    "neighborhood",
+    "intersection",
+    "parking lot",
+    "traffic",
+    "residential",
+    "trees"
+   ],
+   "risk_level": "none",
+   "risk_reason": "",
+   "detector_counts": {
+    "car": 20,
+    "van": 4,
+    "truck": 1,
+    "motor": 1
+   },
+   "model": "google/gemini-3.8-flash"
+  },
+  {
+   "video_id": "vid_86ecfd79e1cd",
+   "frame_index": 19128,
+   "pts_s": 319.1188,
+   "caption": "An overhead view of a street intersection bordering residential homes and a commercial parking lot. Several vehicles are parked in the lot at the top, while a few cars navigate the vertical two-lane roadway.",
+   "scene": "residential intersection",
+   "activity": "traffic moving through a neighbourhood intersection with vehicles parked curbside and in a parking lot",
+   "objects": [
+    {
+     "type": "car",
+     "color": "white",
+     "count": 1,
+     "description": "car driving southbound on the main street",
+     "position": "lower-centre"
+    },
+    {
+     "type": "car",
+     "color": "red",
+     "count": 1,
+     "description": "car stopped or driving along the main street",
+     "position": "centre-right"
+    },
+    {
+     "type": "car",
+     "color": "red",
+     "count": 1,
+     "description": "sedan parked along the curb of the cross street",
+     "position": "upper-centre"
+    },
+    {
+     "type": "car",
+     "color": "black",
+     "count": 1,
+     "description": "vehicle parked curbside",
+     "position": "upper-left"
+    },
+    {
+     "type": "car",
+     "color": null,
+     "count": 17,
+     "description": "multiple parked cars of various colours in an off-street lot and driveways",
+     "position": "top edge"
+    },
+    {
+     "type": "van",
+     "color": null,
+     "count": 3,
+     "description": "parked vans in the lot",
+     "position": "top edge"
+    },
+    {
+     "type": "truck",
+     "color": null,
+     "count": 2,
+     "description": "pickup trucks parked in the lot",
+     "position": "top-left"
+    }
+   ],
+   "tags": [
+    "aerial",
+    "daytime",
+    "intersection",
+    "parking lot",
+    "residential",
+    "suburban",
+    "traffic",
+    "trees"
+   ],
+   "risk_level": "none",
+   "risk_reason": "",
+   "detector_counts": {
+    "car": 21,
+    "van": 3,
+    "truck": 2,
+    "awning-tricycle": 1
+   },
+   "model": "google/gemini-3.8-flash"
+  },
+  {
+   "video_id": "vid_86ecfd79e1cd",
+   "frame_index": 19176,
+   "pts_s": 319.9196,
+   "caption": "Nadir aerial view of an intersection in a mixed residential area featuring mature trees, residential houses, and a commercial parking lot with multiple parked vehicles.",
+   "scene": "residential intersection",
+   "activity": "light traffic moving through an intersection with several vehicles parked along curbs and in parking lots",
+   "objects": [
+    {
+     "type": "car",
+     "color": "white",
+     "count": 1,
+     "description": "sedan traveling on the north-south street",
+     "position": "bottom-centre"
+    },
+    {
+     "type": "car",
+     "color": "red",
+     "count": 1,
+     "description": "car stopped or parked along the east-west street",
+     "position": "centre"
+    },
+    {
+     "type": "car",
+     "color": "red",
+     "count": 1,
+     "description": "car stopped near the intersection crosswalk",
+     "position": "centre-right"
+    },
+    {
+     "type": "car",
+     "color": null,
+     "count": 12,
+     "description": "row of parked cars of various colors in a commercial parking lot",
+     "position": "top-centre"
+    },
+    {
+     "type": "truck",
+     "color": "white",
+     "count": 2,
+     "description": "pickups parked in the lot and near residential properties",
+     "position": "top-left"
+    },
+    {
+     "type": "van",
+     "color": "dark",
+     "count": 2,
+     "description": "vans parked in parking stalls",
+     "position": "top-centre"
+    }
+   ],
+   "tags": [
+    "aerial",
+    "residential",
+    "intersection",
+    "parking lot",
+    "daytime",
+    "suburban"
+   ],
+   "risk_level": "none",
+   "risk_reason": "",
+   "detector_counts": {
+    "car": 23,
+    "van": 3,
+    "truck": 2,
+    "motor": 1
+   },
+   "model": "google/gemini-3.8-flash"
+  },
+  {
+   "video_id": "vid_86ecfd79e1cd",
+   "frame_index": 19476,
+   "pts_s": 324.92460000000005,
+   "caption": "An aerial nadir view shows an apartment complex with an inner courtyard and pool, flanked by a street and surface parking lots with parked vehicles.",
+   "scene": "residential apartment complex",
+   "activity": "all vehicles stationary and parked",
+   "objects": [
+    {
+     "type": "car",
+     "color": null,
+     "count": 18,
+     "description": "parked sedans and small vehicles in the apartment lot and along adjacent driveways",
+     "position": "bottom parking area and east driveways"
+    },
+    {
+     "type": "van",
+     "color": null,
+     "count": 4,
+     "description": "larger vans or SUVs parked in designated stalls",
+     "position": "bottom parking lot"
+    },
+    {
+     "type": "motorcycle",
+     "color": null,
+     "count": 2,
+     "description": "small two-wheeled vehicles or compact items parked near car stalls",
+     "position": "bottom parking lot"
+    }
+   ],
+   "tags": [
+    "aerial",
+    "apartment",
+    "courtyard",
+    "swimming pool",
+    "parking lot",
+    "residential",
+    "vehicles"
+   ],
+   "risk_level": "none",
+   "risk_reason": "",
+   "detector_counts": {
+    "car": 18,
+    "van": 4,
+    "motor": 2
+   },
+   "model": "google/gemini-3.8-flash"
+  },
+  {
+   "video_id": "vid_86ecfd79e1cd",
+   "frame_index": 19776,
+   "pts_s": 329.92960000000005,
+   "caption": "An aerial nadir view of a residential and apartment neighborhood showing a two-lane road with a red car traveling south, surrounded by parked vehicles in driveways and parking lots.",
+   "scene": "residential neighborhood",
+   "activity": "traffic moving normally along the street with parked vehicles in surrounding residential areas",
+   "objects": [
+    {
+     "type": "car",
+     "color": "red",
+     "count": 1,
+     "description": "sedan driving southbound on the central street",
+     "position": "centre-right, on the road"
+    },
+    {
+     "type": "van",
+     "color": "white",
+     "count": 1,
+     "description": "white service van parked in a lot",
+     "position": "upper-centre parking lot"
+    },
+    {
+     "type": "other",
+     "color": "yellow",
+     "count": 1,
+     "description": "small utility equipment or awning-tricycle parked near white van",
+     "position": "upper-centre parking lot"
+    },
+    {
+     "type": "car",
+     "color": "white",
+     "count": 4,
+     "description": "parked cars and pickups in driveways and lots",
+     "position": "scattered across driveways and lots"
+    },
+    {
+     "type": "car",
+     "color": null,
+     "count": 6,
+     "description": "various parked vehicles across residential properties",
+     "position": "parked in driveways and along properties"
+    }
+   ],
+   "tags": [
+    "aerial",
+    "nadir",
+    "residential",
+    "street",
+    "parked vehicles",
+    "apartment complex",
+    "swimming pool"
+   ],
+   "risk_level": "none",
+   "risk_reason": "",
+   "detector_counts": {
+    "car": 11,
+    "van": 1,
+    "truck": 1,
+    "awning-tricycle": 1
+   },
+   "model": "google/gemini-3.8-flash"
+  },
+  {
+   "video_id": "vid_86ecfd79e1cd",
+   "frame_index": 20076,
+   "pts_s": 334.93460000000005,
+   "caption": "An overhead view of a residential neighbourhood with a two-lane road running vertically through the frame. Several vehicles are parked in driveways and small parking areas alongside the road, with light vehicle activity visible on the street.",
+   "scene": "residential street",
+   "activity": "light traffic moving or stopped on residential street, other vehicles parked",
+   "objects": [
+    {
+     "type": "car",
+     "color": "red",
+     "count": 1,
+     "description": "red car on the road",
+     "position": "lower centre-right along the road"
+    },
+    {
+     "type": "car",
+     "color": "white",
+     "count": 1,
+     "description": "white sedan or hatchback on the road",
+     "position": "lower centre-right along the road"
+    },
+    {
+     "type": "van",
+     "color": "white",
+     "count": 2,
+     "description": "white vans parked in a small paved lot",
+     "position": "lower centre"
+    },
+    {
+     "type": "truck",
+     "color": "dark",
+     "count": 1,
+     "description": "dark pickup truck parked beside a house",
+     "position": "lower right"
+    },
+    {
+     "type": "other",
+     "color": "yellow",
+     "count": 1,
+     "description": "small utility equipment or awning-tricycle beside a parked van",
+     "position": "lower centre in parking lot"
+    },
+    {
+     "type": "car",
+     "color": null,
+     "count": 13,
+     "description": "various parked passenger vehicles in driveways and parking bays",
+     "position": "scattered across residential properties and lots"
+    }
+   ],
+   "tags": [
+    "residential",
+    "street",
+    "overhead",
+    "parked vehicles",
+    "houses",
+    "trees",
+    "suburban"
+   ],
+   "risk_level": "none",
+   "risk_reason": "",
+   "detector_counts": {
+    "car": 15,
+    "van": 2,
+    "truck": 2,
+    "awning-tricycle": 1
+   },
+   "model": "google/gemini-3.8-flash"
+  },
+  {
+   "video_id": "vid_86ecfd79e1cd",
+   "frame_index": 20376,
+   "pts_s": 339.93960000000004,
+   "caption": "An aerial nadir view of a residential neighborhood divided by a two-lane asphalt road. A red vehicle is traveling along the street while other vehicles are parked in residential driveways.",
+   "scene": "residential street",
+   "activity": "vehicle moving along residential street; other vehicles parked",
+   "objects": [
+    {
+     "type": "car",
+     "color": "red",
+     "count": 1,
+     "description": "car traveling northbound on the street",
+     "position": "centre"
+    },
+    {
+     "type": "car",
+     "color": "white",
+     "count": 1,
+     "description": "sedan parked in a driveway/parking area",
+     "position": "lower right"
+    },
+    {
+     "type": "suv",
+     "color": "black",
+     "count": 1,
+     "description": "dark SUV/truck parked in a driveway",
+     "position": "centre right"
+    },
+    {
+     "type": "car",
+     "color": "black",
+     "count": 2,
+     "description": "dark vehicles parked in private residential driveways",
+     "position": "top-left and bottom-left"
+    },
+    {
+     "type": "van",
+     "color": "white",
+     "count": 1,
+     "description": "van parked near residential property",
+     "position": "along roadside or driveway"
+    }
+   ],
+   "tags": [
+    "residential",
+    "aerial",
+    "houses",
+    "driveway",
+    "street",
+    "trees",
+    "parked vehicles"
+   ],
+   "risk_level": "none",
+   "risk_reason": "",
+   "detector_counts": {
+    "car": 7,
+    "van": 1
+   },
+   "model": "google/gemini-3.8-flash"
+  },
+  {
+   "video_id": "vid_86ecfd79e1cd",
+   "frame_index": 20676,
+   "pts_s": 344.94460000000004,
+   "caption": "An aerial nadir view shows a residential street with a single red car driving southbound and several vehicles parked in adjacent driveways and side lanes.",
+   "scene": "residential street",
+   "activity": "vehicle driving on residential street, others parked",
+   "objects": [
+    {
+     "type": "car",
+     "color": "red",
+     "count": 1,
+     "description": "sedan traveling southbound along the central road",
+     "position": "centre-right along the road"
+    },
+    {
+     "type": "car",
+     "color": "white",
+     "count": 1,
+     "description": "sedan parked in a driveway",
+     "position": "mid-right"
+    },
+    {
+     "type": "suv",
+     "color": "black",
+     "count": 1,
+     "description": "vehicle parked in a residential driveway near the white car",
+     "position": "mid-right"
+    },
+    {
+     "type": "car",
+     "color": "white",
+     "count": 1,
+     "description": "car parked in a driveway",
+     "position": "mid-left"
+    },
+    {
+     "type": "car",
+     "color": "dark",
+     "count": 1,
+     "description": "car parked off the driveway near trees",
+     "position": "lower-left"
+    }
+   ],
+   "tags": [
+    "residential",
+    "aerial",
+    "suburban",
+    "houses",
+    "road",
+    "driveway"
+   ],
+   "risk_level": "none",
+   "risk_reason": "",
+   "detector_counts": {
+    "car": 8
+   },
+   "model": "google/gemini-3.8-flash"
+  },
+  {
+   "video_id": "vid_86ecfd79e1cd",
+   "frame_index": 20976,
+   "pts_s": 349.94960000000003,
+   "caption": "A vertical aerial view of a residential street bordered by apartment complexes and houses, with a red vehicle travelling along the roadway.",
+   "scene": "residential street",
+   "activity": "single vehicle driving along the street, other vehicles parked",
+   "objects": [
+    {
+     "type": "car",
+     "color": "red",
+     "count": 1,
+     "description": "sedan or small SUV travelling southbound on the main road",
+     "position": "lower-centre"
+    },
+    {
+     "type": "car",
+     "color": "black",
+     "count": 1,
+     "description": "vehicle parked angled in an apartment parking lot",
+     "position": "centre"
+    },
+    {
+     "type": "car",
+     "color": null,
+     "count": 10,
+     "description": "various parked vehicles in parking bays beside red-roofed buildings",
+     "position": "top-centre"
+    },
+    {
+     "type": "car",
+     "color": "black",
+     "count": 3,
+     "description": "vehicles parked in stalls alongside residential complex",
+     "position": "centre-right"
+    },
+    {
+     "type": "pickup",
+     "color": "white",
+     "count": 1,
+     "description": "pickup truck parked in a driveway",
+     "position": "mid-left"
+    },
+    {
+     "type": "car",
+     "color": null,
+     "count": 5,
+     "description": "additional parked cars dispersed in driveways and lots",
+     "position": "top and left periphery"
+    }
+   ],
+   "tags": [
+    "aerial",
+    "residential",
+    "street",
+    "parking",
+    "solar panels",
+    "houses",
+    "traffic"
+   ],
+   "risk_level": "none",
+   "risk_reason": "",
+   "detector_counts": {
+    "car": 21
+   },
+   "model": "google/gemini-3.8-flash"
+  },
+  {
+   "video_id": "vid_86ecfd79e1cd",
+   "frame_index": 21276,
+   "pts_s": 354.9546,
+   "caption": "High-altitude aerial view of an urban intersection showing sparse roadway traffic and parked vehicles in adjacent apartment and residential lots.",
+   "scene": "intersection",
+   "activity": "light traffic moving through intersection, vehicles parked in designated lots and driveways",
+   "objects": [
+    {
+     "type": "car",
+     "color": "red",
+     "count": 1,
+     "description": "sedan moving eastbound on main road",
+     "position": "centre-left along roadway"
+    },
+    {
+     "type": "car",
+     "color": "white",
+     "count": 2,
+     "description": "sedans approaching or stopped near the crosswalk",
+     "position": "centre near intersection"
+    },
+    {
+     "type": "car",
+     "color": "red",
+     "count": 1,
+     "description": "sedan or small SUV driving southbound on cross street",
+     "position": "centre-right along side street"
+    },
+    {
+     "type": "car",
+     "color": null,
+     "count": 26,
+     "description": "various vehicles parked in lots, driveways, and curbside",
+     "position": "throughout parking bays and residential drives"
+    },
+    {
+     "type": "truck",
+     "color": "dark",
+     "count": 1,
+     "description": "pickup truck parked in lot adjacent to red-roofed buildings",
+     "position": "bottom-centre in parking lot"
+    }
+   ],
+   "tags": [
+    "aerial",
+    "intersection",
+    "crosswalk",
+    "parking lot",
+    "residential",
+    "traffic",
+    "daytime"
+   ],
+   "risk_level": "none",
+   "risk_reason": "",
+   "detector_counts": {
+    "car": 30,
+    "truck": 1
+   },
+   "model": "google/gemini-3.8-flash"
+  },
+  {
+   "video_id": "vid_86ecfd79e1cd",
+   "frame_index": 21576,
+   "pts_s": 359.9596,
+   "caption": "Aerial view of an urban residential intersection showing moderate vehicle traffic queued and passing through, with numerous cars parked in adjacent driveways and small surface lots.",
+   "scene": "suburban intersection",
+   "activity": "traffic navigating an intersection with multiple vehicles parked in adjacent residential lots",
+   "objects": [
+    {
+     "type": "car",
+     "color": "red",
+     "count": 1,
+     "description": "sedan queued at the intersection westbound",
+     "position": "centre-left"
+    },
+    {
+     "type": "car",
+     "color": "white",
+     "count": 3,
+     "description": "cars traveling and queued along the main road",
+     "position": "centre and bottom-left"
+    },
+    {
+     "type": "car",
+     "color": "black",
+     "count": 2,
+     "description": "vehicles moving along the main street",
+     "position": "centre-left"
+    },
+    {
+     "type": "van",
+     "color": "white",
+     "count": 1,
+     "description": "van queued near the crosswalk",
+     "position": "centre"
+    },
+    {
+     "type": "car",
+     "color": null,
+     "count": 29,
+     "description": "various cars parked in residential driveways and surface parking stalls",
+     "position": "scattered throughout perimeter parking areas"
+    },
+    {
+     "type": "van",
+     "color": null,
+     "count": 1,
+     "description": "parked van in residential lot",
+     "position": "top-left"
+    }
+   ],
+   "tags": [
+    "aerial",
+    "intersection",
+    "residential",
+    "traffic",
+    "parking lot",
+    "suburban"
+   ],
+   "risk_level": "none",
+   "risk_reason": "",
+   "detector_counts": {
+    "car": 35,
+    "van": 2
+   },
+   "model": "google/gemini-3.8-flash"
+  },
+  {
+   "video_id": "vid_86ecfd79e1cd",
+   "frame_index": 21876,
+   "pts_s": 364.9646,
+   "caption": "An aerial view of a suburban intersection with active traffic queuing at a crosswalk and multiple vehicles parked around surrounding buildings and parking lots.",
+   "scene": "road intersection",
+   "activity": "traffic flowing and queuing at an intersection with vehicles parked in adjacent lots",
+   "objects": [
+    {
+     "type": "car",
+     "color": "white",
+     "count": 6,
+     "description": "sedans and SUVs parked and queued at the intersection",
+     "position": "lower-centre and parking lots"
+    },
+    {
+     "type": "car",
+     "color": "black",
+     "count": 8,
+     "description": "dark sedans and SUVs parked and in transit along the road",
+     "position": "along main road and parking bays"
+    },
+    {
+     "type": "car",
+     "color": "red",
+     "count": 1,
+     "description": "red sedan waiting in the approach lane",
+     "position": "bottom-centre"
+    },
+    {
+     "type": "car",
+     "color": null,
+     "count": 14,
+     "description": "assorted parked and moving vehicles",
+     "position": "throughout scene"
+    },
+    {
+     "type": "van",
+     "color": "blue",
+     "count": 1,
+     "description": "van parked adjacent to a paved lot",
+     "position": "mid-left"
+    },
+    {
+     "type": "person",
+     "color": null,
+     "count": 1,
+     "description": "pedestrian walking on the sidewalk near the intersection",
+     "position": "near centre intersection"
+    }
+   ],
+   "tags": [
+    "aerial",
+    "drone",
+    "intersection",
+    "traffic",
+    "crosswalk",
+    "parking",
+    "suburban",
+    "daytime"
+   ],
+   "risk_level": "none",
+   "risk_reason": "",
+   "detector_counts": {
+    "pedestrian": 1,
+    "car": 29,
+    "van": 1
+   },
+   "model": "google/gemini-3.8-flash"
+  },
+  {
+   "video_id": "vid_86ecfd79e1cd",
+   "frame_index": 22176,
+   "pts_s": 369.9696,
+   "caption": "A vertical two-lane roadway carries light vehicle traffic between residential and commercial properties with multiple parked cars visible in adjacent lots.",
+   "scene": "urban street and parking lots",
+   "activity": "light traffic flowing along roadway with vehicles parked in designated areas",
+   "objects": [
+    {
+     "type": "car",
+     "color": "black",
+     "count": 1,
+     "description": "sedan driving southbound on roadway",
+     "position": "centre"
+    },
+    {
+     "type": "car",
+     "color": "silver",
+     "count": 1,
+     "description": "passenger car driving on roadway",
+     "position": "centre, north of black sedan"
+    },
+    {
+     "type": "car",
+     "color": "red",
+     "count": 1,
+     "description": "passenger car driving on roadway",
+     "position": "upper-centre"
+    },
+    {
+     "type": "car",
+     "color": null,
+     "count": 22,
+     "description": "various parked vehicles in designated lots and driveways",
+     "position": "top-right, top-left, and upper-centre parking lots"
+    }
+   ],
+   "tags": [
+    "aerial",
+    "street",
+    "traffic",
+    "parking lot",
+    "vehicles",
+    "suburban",
+    "nadir"
+   ],
+   "risk_level": "none",
+   "risk_reason": "",
+   "detector_counts": {
+    "car": 25
+   },
+   "model": "google/gemini-3.8-flash"
+  },
+  {
+   "video_id": "vid_86ecfd79e1cd",
+   "frame_index": 22476,
+   "pts_s": 374.9746,
+   "caption": "An aerial nadir view captures light traffic traveling along a two-lane road flanked by residential and commercial properties, parking areas, and an outdoor swimming pool.",
+   "scene": "residential street",
+   "activity": "light traffic moving along the roadway while numerous vehicles remain parked in adjacent lots",
+   "objects": [
+    {
+     "type": "car",
+     "color": "red",
+     "count": 1,
+     "description": "sedan traveling northbound",
+     "position": "top-centre along the road"
+    },
+    {
+     "type": "car",
+     "color": "white",
+     "count": 1,
+     "description": "sedan traveling southbound",
+     "position": "centre along the road"
+    },
+    {
+     "type": "car",
+     "color": "black",
+     "count": 1,
+     "description": "sedan traveling southbound",
+     "position": "centre along the road"
+    },
+    {
+     "type": "van",
+     "color": "white",
+     "count": 1,
+     "description": "van parked in a side lot",
+     "position": "mid-left"
+    },
+    {
+     "type": "car",
+     "color": null,
+     "count": 27,
+     "description": "various vehicles parked in driveways and lots",
+     "position": "left and right parking areas"
+    }
+   ],
+   "tags": [
+    "aerial",
+    "suburban",
+    "roadway",
+    "traffic",
+    "parking lot",
+    "swimming pool",
+    "residential"
+   ],
+   "risk_level": "none",
+   "risk_reason": "",
+   "detector_counts": {
+    "car": 30,
+    "van": 1
+   },
+   "model": "google/gemini-3.8-flash"
+  },
+  {
+   "video_id": "vid_86ecfd79e1cd",
+   "frame_index": 22776,
+   "pts_s": 379.9796,
+   "caption": "An aerial view of a four-way intersection adjacent to a commercial office building and green space. Several vehicles are travelling southbound along the multi-lane roadway while others are parked in adjacent lots.",
+   "scene": "intersection",
+   "activity": "traffic moving southbound through the intersection, vehicles parked along curbs and lots",
+   "objects": [
+    {
+     "type": "car",
+     "color": "red",
+     "count": 1,
+     "description": "sedan moving southbound through intersection",
+     "position": "lower centre"
+    },
+    {
+     "type": "car",
+     "color": "black",
+     "count": 1,
+     "description": "sedan or SUV moving southbound",
+     "position": "lower centre"
+    },
+    {
+     "type": "car",
+     "color": "white",
+     "count": 1,
+     "description": "sedan travelling southbound",
+     "position": "lower centre"
+    },
+    {
+     "type": "van",
+     "color": "white",
+     "count": 1,
+     "description": "van parked along the westbound roadway curb",
+     "position": "lower-left"
+    },
+    {
+     "type": "car",
+     "color": "black",
+     "count": 1,
+     "description": "car parked adjacent to white van",
+     "position": "lower-left"
+    },
+    {
+     "type": "car",
+     "color": "silver",
+     "count": 1,
+     "description": "car parked in small dirt lot",
+     "position": "bottom-left"
+    },
+    {
+     "type": "car",
+     "color": "black",
+     "count": 2,
+     "description": "vehicles parked in dirt lot",
+     "position": "bottom-left"
+    },
+    {
+     "type": "car",
+     "color": "white",
+     "count": 1,
+     "description": "partially visible vehicle at the left edge",
+     "position": "far left"
+    },
+    {
+     "type": "person",
+     "color": null,
+     "count": 2,
+     "description": "pedestrians walking on sidewalks near the intersection corners",
+     "position": "centre-left"
+    }
+   ],
+   "tags": [
+    "intersection",
+    "roadway",
+    "traffic",
+    "office building",
+    "crosswalk",
+    "pedestrians"
+   ],
+   "risk_level": "none",
+   "risk_reason": "",
+   "detector_counts": {
+    "pedestrian": 2,
+    "car": 8,
+    "van": 1
+   },
+   "model": "google/gemini-3.8-flash"
+  },
+  {
+   "video_id": "vid_86ecfd79e1cd",
+   "frame_index": 23076,
+   "pts_s": 384.98460000000006,
+   "caption": "A high-altitude aerial view of an intersection with vehicles stopped and moving through crosswalks near commercial property and green space.",
+   "scene": "road intersection",
+   "activity": "traffic navigating a roadway intersection",
+   "objects": [
+    {
+     "type": "van",
+     "color": "red",
+     "count": 1,
+     "description": "red vehicle stopped at the intersection stop line",
+     "position": "centre-right"
+    },
+    {
+     "type": "car",
+     "color": "white",
+     "count": 1,
+     "description": "white sedan travelling along the lower section of the road",
+     "position": "lower centre"
+    },
+    {
+     "type": "car",
+     "color": "black",
+     "count": 2,
+     "description": "two dark vehicles trailing behind the white car",
+     "position": "lower centre"
+    },
+    {
+     "type": "person",
+     "color": null,
+     "count": 1,
+     "description": "pedestrian near the crosswalk corner",
+     "position": "centre"
+    }
+   ],
+   "tags": [
+    "intersection",
+    "aerial",
+    "drone",
+    "traffic",
+    "crosswalk",
+    "road",
+    "vehicles"
+   ],
+   "risk_level": "none",
+   "risk_reason": "",
+   "detector_counts": {
+    "pedestrian": 1,
+    "car": 3,
+    "van": 1
+   },
+   "model": "google/gemini-3.8-flash"
+  }
+ ],
+ "insights": [
+  {
+   "video_id": "vid_86ecfd79e1cd",
+   "scope": "segment",
+   "start_s": 0.0,
+   "end_s": 60.0,
+   "summary": "From t=0s to t=60s, the drone conducts aerial surveillance over a suburban area, beginning above a recreational park facility with tennis courts and parking areas. The view transitions across multi-lane roads, four-way intersections, and commercial zones before moving over a heavily wooded residential neighborhood. Traffic throughout the segment remains light and orderly, with no security rule violations or anomalous events detected.",
+   "data": {
+    "summary": "From t=0s to t=60s, the drone conducts aerial surveillance over a suburban area, beginning above a recreational park facility with tennis courts and parking areas. The view transitions across multi-lane roads, four-way intersections, and commercial zones before moving over a heavily wooded residential neighborhood. Traffic throughout the segment remains light and orderly, with no security rule violations or anomalous events detected.",
+    "notable": [
+     "t=5s: A red car navigates a park access road near parked cars, a pedestrian, and a bicycle.",
+     "t=15s-25s: Light vehicle traffic, including a red car, traverses suburban four-way intersections connecting commercial and residential areas.",
+     "t=45s-55s: Coverage moves over a heavily wooded residential neighborhood with vehicles parked in driveways and routine local activity."
+    ],
+    "running_context": "The drone begins surveillance over a suburban area featuring a recreational park with tennis courts, where a red car and pedestrian activity are initially noted. It proceeds along multi-lane thoroughfares and intersections flanked by commercial buildings and residential housing, observing smooth and light traffic flow. By t=45s to t=60s, the camera overlooks a dense, wooded residential neighborhood with parked cars and minimal movement. No suspicious behaviors or security alerts have occurred.",
+    "frames": [
+     0,
+     300,
+     600,
+     900,
+     1200,
+     1500,
+     1800,
+     2100,
+     2400,
+     2700,
+     3000,
+     3300
+    ],
+    "event_ids": []
+   },
+   "model": "google/gemini-3.8-flash"
+  },
+  {
+   "video_id": "vid_86ecfd79e1cd",
+   "scope": "segment",
+   "start_s": 60.0,
+   "end_s": 120.0,
+   "summary": "The drone continues monitoring the densely wooded residential neighborhood where vehicles are parked along streets and driveways. Activity escalates at t=83.9s when a target red car enters a restricted 'property_perimeter' geofence and navigates the local roads. Between t=104.9s and t=109.5s, this vehicle triggers a high-severity dwell alert by stopping or moving under 1.0 m/s at an 'access_gate' before continuing along the residential street through t=120s.",
+   "data": {
+    "summary": "The drone continues monitoring the densely wooded residential neighborhood where vehicles are parked along streets and driveways. Activity escalates at t=83.9s when a target red car enters a restricted 'property_perimeter' geofence and navigates the local roads. Between t=104.9s and t=109.5s, this vehicle triggers a high-severity dwell alert by stopping or moving under 1.0 m/s at an 'access_gate' before continuing along the residential street through t=120s.",
+    "notable": [
+     "t=83.9s: Target red car enters restricted geofence 'property_perimeter' (medium severity).",
+     "t=104.9s\u2013109.5s: Target vehicle dwells inside 'access_gate' geofence for over 3 seconds below 1.0 m/s (high severity).",
+     "t=120s: Red vehicle remains on the narrow residential street inside the property perimeter."
+    ],
+    "running_context": "The drone initiated surveillance over a suburban park and commercial thoroughfares before focusing on a quiet, wooded residential area around t=45s. Operations remained routine until t=83.9s, when a red vehicle breached a 'property_perimeter' restricted geofence. The vehicle then triggered a high-severity dwell alert at an 'access_gate' between t=104.9s and t=109.5s and continues moving through the residential neighborhood as of t=120s.",
+    "frames": [
+     3600,
+     3900,
+     4200,
+     4500,
+     4800,
+     5028,
+     5100,
+     5400,
+     5700,
+     6000,
+     6288,
+     6468,
+     6588,
+     6888,
+     7188
+    ],
+    "event_ids": [
+     1,
+     2
+    ]
+   },
+   "model": "google/gemini-3.8-flash"
+  },
+  {
+   "video_id": "vid_86ecfd79e1cd",
+   "scope": "segment",
+   "start_s": 120.0,
+   "end_s": 180.0,
+   "summary": "The red target vehicle concluded its 'property_perimeter' geofence breach at t=130.5s as it transitioned toward a highway ramp and adjoining roadways. Between t=135s and t=180s, the vehicle continued navigating through local residential streets and intersections, heading northbound by t=175s. No new rule-engine violations were triggered during this period, and surrounding neighborhood activity remained standard.",
+   "data": {
+    "summary": "The red target vehicle concluded its 'property_perimeter' geofence breach at t=130.5s as it transitioned toward a highway ramp and adjoining roadways. Between t=135s and t=180s, the vehicle continued navigating through local residential streets and intersections, heading northbound by t=175s. No new rule-engine violations were triggered during this period, and surrounding neighborhood activity remained standard.",
+    "notable": [
+     "t=130.5s: Target vehicle exits 'property_perimeter' restricted zone, closing the event started at t=83.9s.",
+     "t=130s-140s: Red vehicle travels past a highway ramp and along residential perimeter roads.",
+     "t=175s-180s: Red vehicle continues moving northbound through a wooded residential intersection."
+    ],
+    "running_context": "Drone surveillance began over a park and commercial thoroughfare before shifting to a wooded residential area at t=45s. At t=83.9s, a red vehicle entered a restricted 'property_perimeter' geofence, subsequently triggering a high-severity dwell alert at an 'access_gate' from t=104.9s to t=109.5s. The perimeter violation concluded at t=130.5s near a highway overpass. Through t=180s, the drone continues to monitor the red vehicle as it travels northbound along suburban residential streets without further incident.",
+    "frames": [
+     7488,
+     7788,
+     8088,
+     8388,
+     8688,
+     8988,
+     9288,
+     9588,
+     9888,
+     10188,
+     10488,
+     10788
+    ],
+    "event_ids": [
+     1
+    ]
+   },
+   "model": "google/gemini-3.8-flash"
+  },
+  {
+   "video_id": "vid_86ecfd79e1cd",
+   "scope": "segment",
+   "start_s": 180.0,
+   "end_s": 240.0,
+   "summary": "Between t=180s and t=240s, the drone continues steady visual tracking of the red vehicle as it maneuvers through wooded suburban neighborhoods and quiet intersections. The target encounters typical residential conditions, including parked cars and light local traffic, without displaying suspicious behavior. No security alerts or geofence violations were recorded during this period.",
+   "data": {
+    "summary": "Between t=180s and t=240s, the drone continues steady visual tracking of the red vehicle as it maneuvers through wooded suburban neighborhoods and quiet intersections. The target encounters typical residential conditions, including parked cars and light local traffic, without displaying suspicious behavior. No security alerts or geofence violations were recorded during this period.",
+    "notable": [
+     "t=195s: Red vehicle navigates a residential intersection northbound amidst roadside parked cars.",
+     "t=230s-235s: Red vehicle continues traversing residential roadways alongside light local traffic with no security incidents."
+    ],
+    "running_context": "Following initial surveillance over a park and commercial district, the drone transitioned to a wooded residential area at t=45s. A red vehicle breached a restricted 'property_perimeter' at t=83.9s and triggered a high-severity dwell alert at an 'access_gate' between t=104.9s and t=109.5s before exiting the perimeter at t=130.5s. From t=130.5s through t=240s, aerial surveillance has tracked the red vehicle continuing through suburban neighborhoods and intersections under normal driving conditions without further security events.",
+    "frames": [
+     11088,
+     11388,
+     11688,
+     11988,
+     12288,
+     12588,
+     12888,
+     13188,
+     13488,
+     13788,
+     14088
+    ],
+    "event_ids": []
+   },
+   "model": "google/gemini-3.8-flash"
+  },
+  {
+   "video_id": "vid_86ecfd79e1cd",
+   "scope": "segment",
+   "start_s": 240.0,
+   "end_s": 300.0,
+   "summary": "From t=240s to t=300s, the drone continued aerial tracking of the red vehicle as it navigated from a wooded residential area into a mixed residential and commercial district. A brief low-severity whole-frame vehicle occupancy threshold alert was triggered between t=246.6s and t=247.2s due to 26 total vehicles detected in view. The red vehicle continued steady transit southbound along the main roadway without any security violations or anomalous stops.",
+   "data": {
+    "summary": "From t=240s to t=300s, the drone continued aerial tracking of the red vehicle as it navigated from a wooded residential area into a mixed residential and commercial district. A brief low-severity whole-frame vehicle occupancy threshold alert was triggered between t=246.6s and t=247.2s due to 26 total vehicles detected in view. The red vehicle continued steady transit southbound along the main roadway without any security violations or anomalous stops.",
+    "notable": [
+     "t=246.6s - 247.2s: Low-severity frame occupancy threshold exceeded with 26 vehicles detected across the frame.",
+     "t=265s - t=295s: Red vehicle transitions smoothly into a mixed residential/commercial sector and maintains transit along central roads."
+    ],
+    "running_context": "Surveillance began over a park and commercial district before transitioning to a residential sector at t=45s. A red vehicle breached a restricted property perimeter at t=83.9s and triggered a high-severity dwell alert at an access gate between t=104.9s and t=109.5s before departing the property at t=130.5s. From t=130.5s through t=300s, aerial tracking has followed the red vehicle as it transited suburban neighborhoods into a commercial area under normal driving behavior, registering only a minor whole-frame occupancy alert at t=246.6s.",
+    "frames": [
+     14388,
+     14688,
+     14784,
+     14796,
+     14988,
+     15288,
+     15588,
+     15888,
+     16188,
+     16488,
+     16788,
+     17088,
+     17388,
+     17688
+    ],
+    "event_ids": [
+     3
+    ]
+   },
+   "model": "google/gemini-3.8-flash"
+  },
+  {
+   "video_id": "vid_86ecfd79e1cd",
+   "scope": "segment",
+   "start_s": 300.0,
+   "end_s": 360.0,
+   "summary": "Between t=300s and t=360s, aerial tracking followed the red vehicle as it continued its southward journey through mixed commercial, institutional, and residential areas, passing a communications tower compound and several apartment complexes. At t=318.9s\u2013319.5s, a brief low-severity whole-frame occupancy alert was triggered by surrounding parked and moving vehicles. The target vehicle maintained standard driving behavior throughout the segment with no further security violations.",
+   "data": {
+    "summary": "Between t=300s and t=360s, aerial tracking followed the red vehicle as it continued its southward journey through mixed commercial, institutional, and residential areas, passing a communications tower compound and several apartment complexes. At t=318.9s\u2013319.5s, a brief low-severity whole-frame occupancy alert was triggered by surrounding parked and moving vehicles. The target vehicle maintained standard driving behavior throughout the segment with no further security violations.",
+    "notable": [
+     "t=300s: Red vehicle tracks southbound near a distinctive pink bus along a commercial corridor.",
+     "t=305s-315s: Target transits a four-way intersection past a communications tower compound into a residential area.",
+     "t=318.9s-319.5s: Low-severity whole-frame occupancy alert triggered with a peak of 27 detected vehicles.",
+     "t=330s-360s: Red vehicle continues uninterrupted southbound travel along a two-lane residential road toward an urban intersection."
+    ],
+    "running_context": "Surveillance initiated over a park and commercial zone before shifting to a residential sector at t=45s, where a red vehicle breached a restricted perimeter (t=83.9s), lingered at an access gate (t=104.9s\u2013109.5s), and departed the site at t=130.5s. Since egress, the drone has continuously monitored the red vehicle as it traveled southbound through suburban, commercial, and residential corridors under normal driving conditions. Non-critical whole-frame occupancy threshold alerts were logged at t=246.6s and t=318.9s, but no further geofence breaches or hostile indicators have occurred through t=360s.",
+    "frames": [
+     17988,
+     18276,
+     18576,
+     18876,
+     19116,
+     19128,
+     19176,
+     19476,
+     19776,
+     20076,
+     20376,
+     20676,
+     20976,
+     21276,
+     21576
+    ],
+    "event_ids": [
+     4
+    ]
+   },
+   "model": "google/gemini-3.8-flash"
+  },
+  {
+   "video_id": "vid_86ecfd79e1cd",
+   "scope": "segment",
+   "start_s": 360.0,
+   "end_s": 389.922867,
+   "summary": "Between t=360s and t=390s, the drone maintained continuous tracking over light traffic moving through mixed suburban and commercial corridors. Vehicles navigated standard two-lane roads and four-way intersections near commercial buildings, parking facilities, and residential areas. No security alerts, erratic driving patterns, or secondary geofence violations occurred.",
+   "data": {
+    "summary": "Between t=360s and t=390s, the drone maintained continuous tracking over light traffic moving through mixed suburban and commercial corridors. Vehicles navigated standard two-lane roads and four-way intersections near commercial buildings, parking facilities, and residential areas. No security alerts, erratic driving patterns, or secondary geofence violations occurred.",
+    "notable": [
+     "t=365s\u2013385s: Normal traffic progression and queuing maintained across intersections without incident",
+     "t=380s: Southbound vehicle flow observed continuing past a commercial office building and green space"
+    ],
+    "running_context": "Surveillance began over a park and commercial sector before shifting at t=45s to a residential zone, where a red vehicle breached a restricted perimeter (t=83.9s), lingered near a gate (t=104.9s\u2013109.5s), and departed at t=130.5s. The drone has maintained continuous tracking of the southbound vehicle corridor through commercial and residential neighborhoods under normal driving conditions. Non-critical occupancy threshold alerts were noted at t=246.6s and t=318.9s, but transit through t=390s has remained routine and free of security breaches.",
+    "frames": [
+     21876,
+     22176,
+     22476,
+     22776,
+     23076
+    ],
+    "event_ids": []
+   },
+   "model": "google/gemini-3.8-flash"
+  },
+  {
+   "video_id": "vid_86ecfd79e1cd",
+   "scope": "video",
+   "start_s": 0.0,
+   "end_s": 389.922867,
+   "summary": "A red target vehicle breached the restricted property perimeter and dwelled at an access gate before departing and navigating southbound through surrounding suburban neighborhoods under aerial surveillance.",
+   "data": {
+    "one_sentence": "A red target vehicle breached the restricted property perimeter and dwelled at an access gate before departing and navigating southbound through surrounding suburban neighborhoods under aerial surveillance.",
+    "overview": "During the 390-second drone surveillance mission, a red target car breached the restricted 'property_perimeter' at t=83.9s and remained within the zone until t=130.5s (Event 1). While inside, the vehicle triggered a high-severity alert by coming to a near-complete stop at the 'access_gate' between t=104.9s and t=109.5s (Event 2). Following this dwell, the vehicle exited toward local roads and a highway ramp, maintaining steady transit through residential and commercial zones. Two minor whole-frame traffic density alerts occurred later at t=246.6s (Event 3) and t=318.9s (Event 4), but the target vehicle engaged in no further security violations.",
+    "key_observations": [
+     "At t=83.9s, the target red vehicle entered the 'property_perimeter' geofence, remaining until t=130.5s (Event 1).",
+     "Between t=104.9s and t=109.5s, the red car dwelled at the 'access_gate' for over 3 seconds moving under 1.0 m/s, triggering a high-severity alert (Event 2).",
+     "Target vacated the perimeter at t=130.5s and continued driving through residential corridors, heading northbound by t=175s and then southward through mixed commercial districts.",
+     "Low-severity whole-frame vehicle occupancy limits were briefly exceeded at t=246.6s\u2013247.2s with 26 vehicles (Event 3) and t=318.9s\u2013319.5s with 27 vehicles (Event 4) due to ambient road traffic."
+    ],
+    "security_assessment": "The incident represents a moderate security risk due to an unauthorized perimeter breach and lingering at the access gate, though the vehicle vacated the area without forced entry or sustained loitering.",
+    "recommendations": [
+     "Cross-reference access gate surveillance and ALPR camera feeds around t=104.9s\u2013109.5s to identify the red vehicle's license plate and occupants.",
+     "Inspect the physical integrity of the access gate and verify that electronic gate-locking mechanisms functioned properly during the intrusion.",
+     "Maintain an alert profile for the red vehicle in property perimeter monitoring systems to flag any potential return."
+    ],
+    "objects_seen": [
+     "red car (target vehicle)",
+     "car",
+     "van",
+     "truck",
+     "bus",
+     "motorcycle",
+     "bicycle",
+     "tricycle",
+     "awning-tricycle",
+     "pedestrian"
+    ]
+   },
+   "model": "google/gemini-3.8-flash"
+  }
+ ],
+ "patrol_summary": {
+  "summary": "Greenfield Logistics Yard experienced a critical security breach and multiple suspicious reconnaissance incidents outside operating hours, alongside an extinguished dumpster fire during the day.",
+  "summary_data": {
+   "one_sentence": "Greenfield Logistics Yard experienced a critical security breach and multiple suspicious reconnaissance incidents outside operating hours, alongside an extinguished dumpster fire during the day.",
+   "overview": "The property was targeted by multiple after-hours security intrusions between midnight and dawn, beginning with a subject casing the main gate keypad at 00:01 before departing. At 02:30, an intruder scaled the north fence near the transformer and approached the warehouse with a flashlight, coinciding with an unidentified black sedan idling with lights off in the parking lot that fled through the main gate at 02:40. Daytime operations saw an unattended backpack at the office entrance from 11:15 to 11:30 and an active dumpster fire at the loading dock at 15:40 that workers successfully extinguished. Security concerns resumed post-closing when an unmarked white van loitered outside the main gate at 21:45 with headlights off while an occupant photographed the entrance at 21:58.",
+   "key_events": [
+    "00:01 - A person in a dark hoodie loitered outside the main gate for over 10 minutes observing the access keypad before leaving at 00:12, indicating potential pre-breach surveillance.",
+    "02:30 - An intruder scaled the north fence near the transformer and was spotted at 02:31 with a flashlight at the warehouse door, constituting an active perimeter breach.",
+    "02:34 - An unidentified black sedan waited in the parking lot with lights off and engine running, subsequently speeding out the main gate at 02:40.",
+    "11:15 - A black backpack was left unattended on a bench at the office entrance for at least 15 minutes, raising unattended property concerns.",
+    "15:40 - Smoke detected from a dumpster behind the loading dock required two staff members to extinguish it with a fire extinguisher by 15:45.",
+    "21:45 - An unmarked white van parked outside the main gate with headlights off after hours, and an occupant was recorded photographing the gate at 21:58."
+   ],
+   "patterns": [
+    "The individual inspecting the keypad at the main gate between 00:01 and 00:12 likely conducted reconnaissance prior to the 02:30 perimeter breach at the north fence (inference).",
+    "The fence climber at 02:30, the individual with a flashlight at the warehouse door at 02:31, and the black sedan waiting with its engine running at 02:34 that fled at 02:40 represent a coordinated intrusion and getaway (inference).",
+    "The unmarked white van conducting surveillance and taking photographs at the main gate at 21:45 matches the visual description of the delivery van seen at the loading dock at 09:10, suggesting possible exploitation of legitimate daytime access for nighttime casing (inference)."
+   ],
+   "recommendations": [
+    "Inspect the warehouse door and perimeter fence near the transformer immediately for physical tampering, forced entry, or stolen inventory.",
+    "Pull and preserve external CCTV footage covering the main gate and street at 02:40 and 21:45 to capture license plates for the black sedan and unmarked white van.",
+    "Review delivery manifests and driver identity for the 09:10 white delivery van to determine if it is connected to the vehicle photographing the gate at 21:58.",
+    "Recode the main gate access keypad immediately following the after-hours tampering observed at 00:04.",
+    "Inspect the loading dock dumpster area to determine the ignition source of the 15:40 fire and ensure all hazardous/flammable waste is disposed of properly."
+   ],
+   "risk_level": "critical",
+   "provider": "google/gemini-3.8-flash"
+  }
+ }
+}

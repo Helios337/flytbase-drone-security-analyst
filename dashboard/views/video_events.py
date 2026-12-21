@@ -13,7 +13,6 @@ import streamlit as st
 
 from lib import api_get, api_post, api_url, hhmmss, pick_video, videos_or_warn
 
-st.set_page_config(page_title="Events and alerts", layout="wide")
 st.title("Events and alerts")
 
 videos = videos_or_warn()

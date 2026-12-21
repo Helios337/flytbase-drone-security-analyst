@@ -7,7 +7,7 @@ detector and found nothing" from "I never ran a detector on this frame".
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 
 from app.ingestion.synchronizer import FrameAlignment
 from app.ingestion.telemetry_reader import Provenance, TelemetrySample

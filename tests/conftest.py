@@ -9,10 +9,15 @@ from __future__ import annotations
 import subprocess
 from pathlib import Path
 
+import os
+
 import pytest
 
-from app.config import get_settings
-from app.ingestion.video_reader import VideoMetadata, probe_video
+# Tests must never call a paid model, even when a developer's .env holds a key.
+os.environ["AGENT_PROVIDER"] = "deterministic"
+
+from app.config import get_settings  # noqa: E402
+from app.ingestion.video_reader import VideoMetadata, probe_video  # noqa: E402
 
 
 @pytest.fixture(scope="session")

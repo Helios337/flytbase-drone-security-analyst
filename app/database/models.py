@@ -409,6 +409,155 @@ class Alert(Base):
     event: Mapped[Event] = relationship(back_populates="alerts")
 
 
+
+# ---------------------------------------------------------------------------
+# Video intelligence: vision-language captions and rolling context summaries.
+# These sit on top of the detector index. A caption is a model description of
+# one keyframe; it is stored with the model name so it is never mistaken for a
+# rule-engine fact.
+# ---------------------------------------------------------------------------
+class FrameCaption(Base):
+    __tablename__ = "frame_captions"
+    __table_args__ = (
+        UniqueConstraint("video_id", "frame_index", name="uq_captions_video_frame"),
+        Index("ix_captions_video_pts", "video_id", "pts_s"),
+    )
+
+    id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)
+    video_id: Mapped[str] = mapped_column(ForeignKey("video_assets.id", ondelete="CASCADE"), index=True)
+    frame_index: Mapped[int] = mapped_column(Integer)
+    pts_s: Mapped[float] = mapped_column(Float)
+    caption: Mapped[str] = mapped_column(Text, default="")
+    scene: Mapped[str] = mapped_column(String(64), default="")
+    activity: Mapped[str] = mapped_column(Text, default="")
+    # List of {"type", "color", "count", "description", "position"} from the model.
+    objects: Mapped[dict[str, Any]] = mapped_column(JSON, default=list)
+    tags: Mapped[dict[str, Any]] = mapped_column(JSON, default=list)
+    risk_level: Mapped[str] = mapped_column(String(16), default="none")
+    risk_reason: Mapped[str] = mapped_column(Text, default="")
+    detector_counts: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict)
+    model: Mapped[str] = mapped_column(String(128), default="")
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class VideoInsight(Base):
+    """A rolling segment summary or the whole-video summary, produced by the agent."""
+
+    __tablename__ = "video_insights"
+    __table_args__ = (
+        UniqueConstraint("video_id", "scope", "start_s", name="uq_insights_video_scope_start"),
+    )
+
+    id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)
+    video_id: Mapped[str] = mapped_column(ForeignKey("video_assets.id", ondelete="CASCADE"), index=True)
+    # segment | video
+    scope: Mapped[str] = mapped_column(String(16))
+    start_s: Mapped[float] = mapped_column(Float, default=0.0)
+    end_s: Mapped[float] = mapped_column(Float, default=0.0)
+    summary: Mapped[str] = mapped_column(Text, default="")
+    data: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict)
+    model: Mapped[str] = mapped_column(String(128), default="")
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+# ---------------------------------------------------------------------------
+# Property-patrol scenarios: simulated frames given as text descriptions plus
+# telemetry, exactly the input format the assignment describes. A run is one
+# patrol day (or one live session); its frames, detections and alerts are
+# indexed so they can be queried by time, object, colour or location.
+# ---------------------------------------------------------------------------
+class ScenarioRun(Base):
+    __tablename__ = "scenario_runs"
+
+    id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    name: Mapped[str] = mapped_column(String(128))
+    property_name: Mapped[str] = mapped_column(String(128), default="")
+    source: Mapped[str] = mapped_column(String(32), default="template")  # template | live
+    status: Mapped[str] = mapped_column(String(16), default="ready")
+    summary: Mapped[str] = mapped_column(Text, default="")
+    summary_data: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+    frames: Mapped[list["ScenarioFrame"]] = relationship(
+        back_populates="run", cascade="all, delete-orphan"
+    )
+
+
+class ScenarioFrame(Base):
+    __tablename__ = "scenario_frames"
+    __table_args__ = (
+        UniqueConstraint("run_id", "frame_no", name="uq_scenario_frames_run_no"),
+        Index("ix_scenario_frames_run_ts", "run_id", "ts"),
+        Index("ix_scenario_frames_run_location", "run_id", "location"),
+    )
+
+    id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)
+    run_id: Mapped[str] = mapped_column(ForeignKey("scenario_runs.id", ondelete="CASCADE"), index=True)
+    frame_no: Mapped[int] = mapped_column(Integer)
+    ts: Mapped[datetime] = mapped_column(DateTime(timezone=False))
+    location: Mapped[str] = mapped_column(String(64), default="")
+    description: Mapped[str] = mapped_column(Text, default="")
+    telemetry: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict)
+    # Analyst-facing description written after perception and memory, e.g.
+    # "Blue Ford F150 entering at main gate (2nd visit today)".
+    analysis: Mapped[str] = mapped_column(Text, default="")
+    perception_source: Mapped[str] = mapped_column(String(16), default="parser")
+
+    run: Mapped[ScenarioRun] = relationship(back_populates="frames")
+    detections: Mapped[list["ScenarioDetection"]] = relationship(
+        back_populates="frame", cascade="all, delete-orphan"
+    )
+
+
+class ScenarioDetection(Base):
+    __tablename__ = "scenario_detections"
+    __table_args__ = (
+        Index("ix_scenario_det_run_type", "run_id", "object_type"),
+        Index("ix_scenario_det_run_entity", "run_id", "entity_key"),
+        Index("ix_scenario_det_run_ts", "run_id", "ts"),
+    )
+
+    id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)
+    run_id: Mapped[str] = mapped_column(ForeignKey("scenario_runs.id", ondelete="CASCADE"), index=True)
+    frame_id: Mapped[int] = mapped_column(ForeignKey("scenario_frames.id", ondelete="CASCADE"), index=True)
+    ts: Mapped[datetime] = mapped_column(DateTime(timezone=False))
+    location: Mapped[str] = mapped_column(String(64), default="")
+    category: Mapped[str] = mapped_column(String(16), default="object")  # person | vehicle | object | hazard
+    object_type: Mapped[str] = mapped_column(String(32))
+    color: Mapped[str | None] = mapped_column(String(32), nullable=True)
+    make: Mapped[str | None] = mapped_column(String(32), nullable=True)
+    model_name: Mapped[str | None] = mapped_column(String(32), nullable=True)
+    action: Mapped[str | None] = mapped_column(String(32), nullable=True)
+    attributes: Mapped[dict[str, Any]] = mapped_column(JSON, default=list)
+    label: Mapped[str] = mapped_column(String(128), default="")
+    entity_key: Mapped[str] = mapped_column(String(128), default="")
+    visit_no: Mapped[int | None] = mapped_column(Integer, nullable=True)
+
+    frame: Mapped[ScenarioFrame] = relationship(back_populates="detections")
+
+
+class ScenarioAlert(Base):
+    __tablename__ = "scenario_alerts"
+    __table_args__ = (
+        Index("ix_scenario_alerts_run_ts", "run_id", "ts"),
+        Index("ix_scenario_alerts_run_severity", "run_id", "severity"),
+    )
+
+    id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)
+    run_id: Mapped[str] = mapped_column(ForeignKey("scenario_runs.id", ondelete="CASCADE"), index=True)
+    frame_id: Mapped[int] = mapped_column(ForeignKey("scenario_frames.id", ondelete="CASCADE"), index=True)
+    ts: Mapped[datetime] = mapped_column(DateTime(timezone=False))
+    rule_key: Mapped[str] = mapped_column(String(64))
+    category: Mapped[str] = mapped_column(String(16), default="security")  # security | safety
+    severity: Mapped[str] = mapped_column(String(16), default="medium")
+    location: Mapped[str] = mapped_column(String(64), default="")
+    entity_key: Mapped[str] = mapped_column(String(128), default="")
+    message: Mapped[str] = mapped_column(Text, default="")
+    reason: Mapped[str] = mapped_column(Text, default="")
+    recommendation: Mapped[str] = mapped_column(Text, default="")
+    status: Mapped[str] = mapped_column(String(16), default="open")
+
+
 __all__ = [
     "Alert",
     "Base",
@@ -416,12 +565,18 @@ __all__ = [
     "Event",
     "EventEvidence",
     "Frame",
+    "FrameCaption",
+    "ScenarioAlert",
+    "ScenarioDetection",
+    "ScenarioFrame",
+    "ScenarioRun",
     "ProcessingJob",
     "Rule",
     "TelemetrySample",
     "Track",
     "TrackObservation",
     "VideoAsset",
+    "VideoInsight",
     "Zone",
     "func",
     "utcnow",

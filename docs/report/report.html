@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Drone Security Analyst Agent - Report</title>
+<style>
+  @page { size: A4; margin: 16mm 15mm 16mm 15mm; }
+  :root { --ink:#0f172a; --muted:#475569; --line:#e2e8f0; --accent:#0e7490; --soft:#f1f5f9; }
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, "Helvetica Neue", Inter, Arial, sans-serif; color: var(--ink); font-size: 10.2pt; line-height: 1.5; margin: 0; }
+  h1 { font-size: 24pt; margin: 0 0 4px; letter-spacing: -0.5px; }
+  h2 { font-size: 14pt; margin: 22px 0 8px; padding-bottom: 4px; border-bottom: 2px solid var(--accent); break-after: avoid; }
+  h3 { font-size: 11pt; margin: 14px 0 4px; color: var(--accent); break-after: avoid; }
+  p { margin: 0 0 8px; }
+  ul, ol { margin: 0 0 8px; padding-left: 18px; }
+  li { margin-bottom: 3px; }
+  code { font-family: "SF Mono", Menlo, monospace; font-size: 8.8pt; background: var(--soft); padding: 1px 4px; border-radius: 3px; }
+  table { width: 100%; border-collapse: collapse; margin: 6px 0 10px; font-size: 9pt; break-inside: avoid; }
+  th, td { text-align: left; padding: 4px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: var(--soft); font-weight: 600; }
+  .sub { color: var(--muted); font-size: 11pt; margin-bottom: 14px; }
+  .links { background: var(--soft); border-left: 4px solid var(--accent); padding: 8px 12px; margin: 10px 0 14px; font-size: 9.6pt; }
+  .links b { display: inline-block; width: 92px; }
+  .kpis { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 10px 0 14px; }
+  .kpi { border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; }
+  .kpi .v { font-size: 16pt; font-weight: 700; }
+  .kpi .l { font-size: 8pt; color: var(--muted); text-transform: uppercase; letter-spacing: .4px; }
+  .callout { border: 1px solid #bae6fd; background: #f0f9ff; border-radius: 6px; padding: 8px 12px; margin: 8px 0 10px; break-inside: avoid; }
+  .quote { border-left: 3px solid var(--accent); padding: 4px 10px; color: #1e293b; background: #f8fafc; margin: 6px 0 10px; font-size: 9.4pt; break-inside: avoid; }
+  figure { margin: 8px 0 12px; break-inside: avoid; }
+  figure img { width: 100%; border: 1px solid var(--line); border-radius: 6px; display: block; }
+  figcaption { font-size: 8.6pt; color: var(--muted); margin-top: 4px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .sev { display: inline-block; padding: 0 6px; border-radius: 8px; font-size: 7.8pt; font-weight: 700; color: #fff; }
+  .critical { background: #dc2626; } .high { background: #ea580c; } .medium { background: #ca8a04; }
+  .pb { break-before: page; }
+  svg text { font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; }
+</style>
+</head>
+<body>
+
+<h1>Drone Security Analyst Agent</h1>
+<div class="sub">FlytBase AI Engineer assignment, second submission. An agent that watches one property through a docked drone, remembers what it saw, raises alerts and answers questions.</div>
+
+<div class="links">
+  <div><b>Live app</b> https://dashboard-production-e1eea9ba.up.railway.app</div>
+  <div><b>API</b> https://app-production-ad63d3d1.up.railway.app/docs</div>
+  <div><b>Code</b> https://github.com/Helios337/flytbase-drone-security-analyst</div>
+</div>
+
+<div class="kpis">
+  <div class="kpi"><div class="v">2</div><div class="l">Input sources</div></div>
+  <div class="kpi"><div class="v">23,372</div><div class="l">Real video frames indexed</div></div>
+  <div class="kpi"><div class="v">84</div><div class="l">VLM captions (Gemini)</div></div>
+  <div class="kpi"><div class="v">13</div><div class="l">Patrol alerts, 9 rule types</div></div>
+  <div class="kpi"><div class="v">137</div><div class="l">Automated tests passing</div></div>
+</div>
+
+<h2>1. What I built and why</h2>
+<p>The assignment asks for an agent that turns drone telemetry and video frames into logged objects, alerts, a searchable index, and answers.
+My first submission processed a real drone video well (detection, tracking, deterministic rules) but its assistant was a templated responder, there was no video summary, and the security story stopped at four rule events on a public road.
+This version keeps that measured pipeline and adds the agentic layer that was missing.</p>
+
+<ul>
+  <li><b>Two inputs, on purpose.</b> The assignment simulates frames as text ("Frame 1: blue truck at gate"). I implemented exactly that as a <b>property patrol</b> feed: one day at a fictional logistics yard, 32 text frames with telemetry, streamed live and also injectable by hand. Separately, a <b>real drone video</b> (AirLock+ DJI_1002, 6.5 min, 59.94 fps) proves the same ideas on real pixels.</li>
+  <li><b>Vision language model.</b> Gemini 3.8 Flash (through OpenRouter) captions keyframes of the real video, grounded in detector counts and telemetry, and writes a rolling segment summary plus a one-sentence brief.</li>
+  <li><b>Memory and context.</b> The patrol analyzer remembers every vehicle and person across the day: visits, dwell time, whether it is still on site. That is what makes "Blue Ford F150 entered twice today (07:45, 16:30)" and "person loitering at the gate for 6 min" possible.</li>
+  <li><b>Rules stay deterministic.</b> Every alert comes from a rule with a stated reason and a recommended action. The model describes, links observations and recommends; it never decides whether an alarm fires.</li>
+  <li><b>Tool-calling agent.</b> 17 read-only tools over both indexes, multi-turn memory, citations, and a deterministic fallback when no key is configured.</li>
+</ul>
+
+<h3>Feature specification (value to the property owner)</h3>
+<table>
+  <tr><th>Requirement</th><th>How it is met</th><th>Evidence</th></tr>
+  <tr><td>Log objects and events with context</td><td>Parser (or LLM extraction) turns each frame into typed detections with colour, make, action, location and an entity key</td><td><code>Blue Ford F150 spotted at Garage, 12:00.</code> (test <code>test_truck_logged_correctly</code>)</td></tr>
+  <tr><td>Rule-based alerts</td><td>9 rules with cooldowns: loitering, after-hours person or vehicle, perimeter breach, tampering, repeat vehicle, vehicle loitering, unattended object, fire or smoke, drone battery and wind</td><td><code>Person in dark hoodie loitering at Main gate, 00:01 (6 min so far).</code> (test <code>test_alert_raised_at_midnight</code>)</td></tr>
+  <tr><td>Frame index by time or object</td><td>Postgres with B-tree indexes on time and type, plus GIN full-text indexes on frame text and captions</td><td>"show all truck events" returns 07:45, 07:50, 12:00, 14:05, 16:30</td></tr>
+  <tr><td>Video summary (bonus)</td><td>Rolling 60 s segment summaries feeding a whole-video brief</td><td>One-sentence summary in section 6</td></tr>
+  <tr><td>Follow-up Q&amp;A (bonus)</td><td>LLM agent with tools and conversation history</td><td>Example in section 7</td></tr>
+  <tr><td>Dashboard (bonus)</td><td>Streamlit command centre, live feed, index, video intelligence, assistant</td><td>Screenshots below</td></tr>
+</table>
+
+<h2>2. Architecture</h2>
+<svg viewBox="0 0 760 300" width="100%" xmlns="http://www.w3.org/2000/svg">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker></defs>
+  <g font-size="11">
+    <rect x="10" y="20" width="160" height="50" rx="6" fill="#ecfeff" stroke="#0e7490"/>
+    <text x="90" y="41" text-anchor="middle" font-weight="600">Patrol text frames</text>
+    <text x="90" y="57" text-anchor="middle" fill="#475569">+ simulated telemetry</text>
+    <rect x="10" y="200" width="160" height="50" rx="6" fill="#ecfeff" stroke="#0e7490"/>
+    <text x="90" y="221" text-anchor="middle" font-weight="600">Real drone video</text>
+    <text x="90" y="237" text-anchor="middle" fill="#475569">+ flight telemetry (SRT)</text>
+
+    <rect x="210" y="10" width="170" height="70" rx="6" fill="#fff" stroke="#94a3b8"/>
+    <text x="295" y="32" text-anchor="middle" font-weight="600">Perception</text>
+    <text x="295" y="48" text-anchor="middle" fill="#475569">rule parser, or Gemini</text>
+    <text x="295" y="63" text-anchor="middle" fill="#475569">JSON extraction + fallback</text>
+    <rect x="210" y="105" width="170" height="70" rx="6" fill="#fff" stroke="#94a3b8"/>
+    <text x="295" y="127" text-anchor="middle" font-weight="600">Memory + rules</text>
+    <text x="295" y="143" text-anchor="middle" fill="#475569">entity visits, dwell, on-site</text>
+    <text x="295" y="158" text-anchor="middle" fill="#475569">9 deterministic rules</text>
+    <rect x="210" y="190" width="170" height="70" rx="6" fill="#fff" stroke="#94a3b8"/>
+    <text x="295" y="212" text-anchor="middle" font-weight="600">Vision pipeline</text>
+    <text x="295" y="228" text-anchor="middle" fill="#475569">YOLO11s VisDrone, ByteTrack</text>
+    <text x="295" y="243" text-anchor="middle" fill="#475569">zones, dwell, occupancy rules</text>
+    <rect x="210" y="270" width="170" height="26" rx="6" fill="#fefce8" stroke="#ca8a04"/>
+    <text x="295" y="287" text-anchor="middle">Gemini keyframe captions</text>
+
+    <rect x="420" y="90" width="150" height="120" rx="6" fill="#f8fafc" stroke="#0f172a"/>
+    <text x="495" y="115" text-anchor="middle" font-weight="700">PostgreSQL 16</text>
+    <text x="495" y="134" text-anchor="middle" fill="#475569">frames, detections</text>
+    <text x="495" y="150" text-anchor="middle" fill="#475569">tracks, events, alerts</text>
+    <text x="495" y="166" text-anchor="middle" fill="#475569">captions, summaries</text>
+    <text x="495" y="182" text-anchor="middle" fill="#475569">GIN full-text indexes</text>
+
+    <rect x="610" y="40" width="140" height="70" rx="6" fill="#fefce8" stroke="#ca8a04"/>
+    <text x="680" y="62" text-anchor="middle" font-weight="600">Agent</text>
+    <text x="680" y="78" text-anchor="middle" fill="#475569">Gemini + 17 tools</text>
+    <text x="680" y="94" text-anchor="middle" fill="#475569">history, citations</text>
+    <rect x="610" y="190" width="140" height="70" rx="6" fill="#ecfeff" stroke="#0e7490"/>
+    <text x="680" y="212" text-anchor="middle" font-weight="600">FastAPI + Streamlit</text>
+    <text x="680" y="228" text-anchor="middle" fill="#475569">REST API</text>
+    <text x="680" y="244" text-anchor="middle" fill="#475569">dashboard</text>
+  </g>
+  <g stroke="#64748b" stroke-width="1.4" fill="none" marker-end="url(#a)">
+    <path d="M170,45 L208,45"/><path d="M295,80 L295,103"/><path d="M170,225 L208,225"/>
+    <path d="M380,140 L418,140"/><path d="M380,225 L418,180"/><path d="M380,283 L430,212"/>
+    <path d="M570,120 L608,85"/><path d="M570,175 L608,215"/><path d="M680,110 L680,188"/>
+  </g>
+</svg>
+<p>One FastAPI service owns the database and the agent; a worker runs the video pipeline; Streamlit talks only to the API.
+Everything the dashboard shows can be fetched from a documented endpoint, so a second client (mobile, a FlytBase plugin) could be added without touching the core.
+On first boot the app migrates the schema, seeds the patrol day, and imports a reviewed AI seed so a deployment shows real captions without spending tokens again.</p>
+
+<h2>3. Design decisions and the alternatives I rejected</h2>
+<table>
+  <tr><th>Decision</th><th>Why</th><th>Rejected alternative</th></tr>
+  <tr><td>Rules decide alerts, the LLM does not</td><td>Alerts must be reproducible, testable and explainable to a guard. A rule gives the same answer twice and carries its own reason.</td><td>Asking the model "is this suspicious?" per frame: non-deterministic, untestable, costly at scale.</td></tr>
+  <tr><td>Gemini 3.8 Flash via OpenRouter for vision and text</td><td>One cheap multimodal model for captions, extraction, summaries and tool calling; OpenRouter lets the model be swapped with one variable.</td><td>CLIP or BLIP captions: no reasoning, weak on aerial scenes. Gemini 2.5 Flash: retired on OpenRouter (returned 404 during testing).</td></tr>
+  <tr><td>Ground captions in detector counts and telemetry</td><td>The VLM is told what YOLO counted and the drone altitude, which reduces invented objects and keeps numbers consistent across sources.</td><td>Ungrounded captions: nothing ties their counts to the detector, so the two sources can contradict each other.</td></tr>
+  <tr><td>Keyframes every 5 s plus every event frame</td><td>84 captions cover 390 s of video and every rule event, instead of 23,372 calls.</td><td>Captioning every analysed frame: 23x the cost for near-duplicate text.</td></tr>
+  <tr><td>Rolling summaries with carried context</td><td>Each 60 s segment receives the running story so far, so the final brief can say "the same red car" across segments.</td><td>One giant prompt: hits context limits on long flights and loses detail.</td></tr>
+  <tr><td>VisDrone YOLO11s, not COCO</td><td>Measured on real frames: COCO found 0 to 2 vehicles where VisDrone found 9 to 56. Resolution and tiling did not fix the domain gap.</td><td>COCO YOLO11s with tiling: more cost, still missed most cars.</td></tr>
+  <tr><td>Postgres full-text search for the index</td><td>Text frames and captions are short; stemming plus GIN indexes answer "trucks near the gate" in milliseconds with no extra service.</td><td>A vector database: unnecessary at this size; pgvector is the planned upgrade path (section 9).</td></tr>
+</table>
+
+<h2>4. Property patrol: memory, context and rules</h2>
+<p>Each frame is a timestamp, a location, a free-text description and telemetry (battery, altitude, wind).
+Perception turns the text into observations: <code>Blue Ford F150</code> (category vehicle, colour blue, make Ford, model F150, action entering) with an entity key <code>vehicle:blue-ford-f150</code>.
+The deterministic parser handles the assignment's phrasing and traps such as "loading dock" (a place, not an action) and "fire extinguisher" (not a fire).
+When a key is configured, Gemini extracts the same JSON schema for free-form input, and the parser is the fallback if the model fails.</p>
+<p>The analyzer keeps a memory of every entity: first and last seen, visits, dwell time at the current spot, and whether it is still on site.
+A new visit starts only after the entity has left, so a parked truck seen three times is one visit, but an F150 that exits at 14:05 and returns at 16:30 is two.
+It also adds context notes that link observations, always labelled as inference, such as a person at the warehouse at 02:31 being "possibly the intruder from North fence at 02:30".</p>
+
+<h3>Rules (each alert carries a reason and a recommendation)</h3>
+<table>
+  <tr><th>Rule</th><th>Fires when</th><th>Severity</th></tr>
+  <tr><td>loitering</td><td>Same person at one spot at least 5 min</td><td>high, critical after hours</td></tr>
+  <tr><td>after_hours_person</td><td>Person on site outside 06:00 to 20:00</td><td>medium, high at restricted zones or hostile action</td></tr>
+  <tr><td>perimeter_breach / tampering</td><td>Climbing a fence, or tampering at a restricted place</td><td>critical</td></tr>
+  <tr><td>repeat_vehicle</td><td>Unknown vehicle on a second separate visit (the site manager's Camry is whitelisted)</td><td>medium, high after hours</td></tr>
+  <tr><td>vehicle_loitering / after_hours_vehicle</td><td>Vehicle idling 10 min, or present after hours</td><td>high</td></tr>
+  <tr><td>unattended_object</td><td>Bag or package alone for 10 min</td><td>medium</td></tr>
+  <tr><td>fire_smoke</td><td>Smoke or fire reported</td><td>critical (safety)</td></tr>
+  <tr><td>drone_low_battery / drone_high_wind</td><td>Battery under 20%, wind over 12 m/s</td><td>high / medium (operations)</td></tr>
+</table>
+<p>The scripted day produces 13 alerts (3 critical, 6 high, 4 medium) covering all nine rule types, and quiet frames such as "Main gate closed, street outside empty" produce none.</p>
+<table>
+  <tr><th>Time</th><th>Severity</th><th>Alert as logged</th></tr>
+  <tr><td>00:07</td><td><span class="sev critical">CRITICAL</span></td><td>Person in dark hoodie loitering at Main gate, 00:01 (6 min so far).</td></tr>
+  <tr><td>02:30</td><td><span class="sev critical">CRITICAL</span></td><td>Person breaching the perimeter at North fence, 02:30.</td></tr>
+  <tr><td>02:34</td><td><span class="sev high">HIGH</span></td><td>Black sedan waiting at Parking lot after hours, 02:34 (engine running, lights off).</td></tr>
+  <tr><td>11:30</td><td><span class="sev medium">MEDIUM</span></td><td>Black backpack unattended at Office entrance since 11:15 (15 min).</td></tr>
+  <tr><td>15:40</td><td><span class="sev critical">CRITICAL</span></td><td>Smoke detected at Loading dock, 15:40.</td></tr>
+  <tr><td>16:30</td><td><span class="sev medium">MEDIUM</span></td><td>Blue Ford F150 entered twice today (07:45, 16:30).</td></tr>
+  <tr><td>21:45</td><td><span class="sev high">HIGH</span></td><td>White van back at the site: 2nd separate visit today (09:10, 21:45).</td></tr>
+</table>
+
+<figure class="pb"><img src="img/command_center.jpg"><figcaption>Command centre: the AI day brief, live counts, critical alerts with their reason and recommended action, and the agent's recommendations.</figcaption></figure>
+<div class="two">
+  <figure><img src="img/patrol_alerts.jpg"><figcaption>Alert timeline across the day, coloured by severity.</figcaption></figure>
+  <figure><img src="img/patrol_index.jpg"><figcaption>Frame index: search by text, object, colour, location and time window.</figcaption></figure>
+</div>
+
+<h2>5. Indexing and queries</h2>
+<p>Every patrol frame and every real video frame is stored with its timestamp; detections are stored per frame with type, colour and entity key.
+Captions and frame descriptions have GIN full-text indexes using Postgres <code>websearch_to_tsquery</code>, so "trucks" matches "truck" and phrases work.
+Object search uses aliases, so "truck" also finds pickups and F150s.</p>
+<table>
+  <tr><th>Query</th><th>Answer</th></tr>
+  <tr><td>Object = truck</td><td>5 frames: 07:45 enter, 07:50 loading dock, 12:00 garage, 14:05 exit, 16:30 return</td></tr>
+  <tr><td>Text "hoodie", 00:00 to 01:00</td><td>The midnight loitering sequence at the main gate</td></tr>
+  <tr><td>Only frames with alerts</td><td>The 13 alerting frames, each linked to its alert</td></tr>
+  <tr><td>Captions "red car", risk at least medium</td><td>Keyframes around the perimeter breach at t=84 to 130 s</td></tr>
+</table>
+<p>The same filters are exposed as REST endpoints (<code>GET /api/scenarios/{id}/frames?object=truck</code>) and as agent tools.</p>
+
+<h2>6. Real drone video intelligence</h2>
+<p>The real pipeline is unchanged from my first submission and its numbers are measured: 23,372 frames aligned to telemetry (maximum deviation 0.0156 s), 1,948 frames analysed at 5 fps, 32,822 detections, 885 tracks, and 4 rule events (a red car crossing the property perimeter, dwelling at the access gate, and two traffic-density events).
+On top of it, Gemini captions 84 keyframes and writes 7 segment summaries and a brief.</p>
+<div class="callout"><b>One-sentence summary (generated):</b> A red target vehicle breached the restricted property perimeter and dwelled at an access gate before departing and navigating southbound through surrounding suburban neighborhoods under aerial surveillance.</div>
+<p>The brief also contains key observations with timestamps, a security assessment and recommendations, for example cross-referencing gate cameras between t=104.9 s and 109.5 s to identify the vehicle.
+Each caption stores the scene, activity, objects, tags and a risk level, so the captions are searchable like the patrol frames.</p>
+<figure><img src="img/video_intel.jpg"><figcaption>Video intelligence: segment summaries and searchable keyframe captions with thumbnails from the real footage.</figcaption></figure>
+
+<h2>7. The agent</h2>
+<p>The agent is Gemini with function calling over 17 read-only tools: patrol frames, alerts, entities and summary; real video events, alerts, tracks, captions, telemetry and evidence.
+It keeps the conversation history, so "and did it come back?" resolves to the vehicle from the previous answer.
+It decides which source a question is about, can be pinned to one source, cites the frames and times it used, marks any link between observations as inference, and cannot create, change or delete alerts.
+Without a key, a deterministic router answers the common questions from the same tools, so the app never shows a blank assistant.</p>
+<div class="quote"><b>Q:</b> Show all truck events and tell me if any of them look suspicious.<br>
+<b>A (abridged):</b> A Blue Ford F150 visited twice during operating hours: entered 07:45, unloaded at the loading dock 07:50, seen at the garage 12:00, exited 14:05, re-entered 16:30, which raised a medium repeat-vehicle alert. Not inherently suspicious, as both visits were in working hours with normal unloading. In the real video, truck tracks appear only as ordinary road traffic. Recommendation: check the F150 against the day's delivery manifests and mark it as expected if confirmed.</div>
+<div class="quote"><b>Q:</b> Is the person at 02:31 likely the one who climbed the fence?<br>
+<b>A (abridged):</b> Likely, marked as an inference: the climb at the north fence at 02:30 and the person with a flashlight at the warehouse door at 02:31 are one minute apart, and the black sedan waiting with lights off at 02:34 and leaving at 02:40 fits a getaway. Recommendation: preserve gate and street footage around 02:40 to read the plate.</div>
+<figure><img src="img/assistant.jpg"><figcaption>The assistant answering across both sources with tool names and citations.</figcaption></figure>
+
+<h2>8. Testing and results</h2>
+<p>137 automated tests pass against a real Postgres database (105 from the first submission plus 32 new).</p>
+<ul>
+  <li><b>Assignment cases:</b> <code>test_truck_logged_correctly</code> asserts the exact log line; <code>test_alert_raised_at_midnight</code> asserts a loitering alert at the gate after midnight.</li>
+  <li><b>Every rule</b> has a positive and a negative test (the whitelisted Camry does not raise repeat_vehicle; a parked truck is one visit, not three).</li>
+  <li><b>Full day:</b> the 32-frame script produces all nine rule types and nothing on quiet frames.</li>
+  <li><b>Dynamic input:</b> frames injected live through the API are parsed, remembered and alerted; out-of-order timestamps are rejected.</li>
+  <li><b>LLM paths:</b> extraction, captions and summaries are tested with a fake client, including malformed JSON and fallback to the parser.</li>
+  <li><b>Video intelligence:</b> keyframe selection, caption normalisation, full-text search with stemming and filters, and context carried between segment summaries.</li>
+</ul>
+<table>
+  <tr><th>Measure</th><th>Value</th></tr>
+  <tr><td>Agent answer time (two sources, 8 tool calls)</td><td>about 13 to 15 s</td></tr>
+  <tr><td>Total OpenRouter spend for all development and enrichment runs</td><td>under US$0.50</td></tr>
+  <tr><td>Detector inference on Apple MPS</td><td>median about 50 ms per frame</td></tr>
+</table>
+
+<h2>9. Scaling to a real fleet</h2>
+<ul>
+  <li><b>Cost control:</b> captions are gated by keyframe interval and by events, so cost grows with activity, not with frame rate. At roughly a quarter of a cent per caption, a 1 hour patrol at one keyframe per 5 s is about US$2; raising the interval or captioning only on detector change cuts that by an order of magnitude.</li>
+  <li><b>Hierarchical memory:</b> segment summaries roll up into flight summaries and then day summaries, so the agent reads a few hundred tokens instead of every frame.</li>
+  <li><b>Many drones:</b> each dock publishes frames to a queue (Redis Streams or Kafka) keyed by site; stateless analyzer workers keep entity memory per site in Redis; Postgres tables partition by site and day.</li>
+  <li><b>Search:</b> add pgvector embeddings next to the full-text index for "find frames that look like this one" across sites.</li>
+  <li><b>Edge first:</b> run YOLO on the dock and send only keyframes and detections upstream, which also helps privacy.</li>
+</ul>
+
+<h2>10. Limitations and next steps</h2>
+<ul>
+  <li>The patrol day is scripted text; real deployment would feed the same analyzer from detector output on live video, which the real-video pipeline already produces.</li>
+  <li>Identity across frames uses descriptive keys (colour, make, clothing); a real system would add plate reading and re-identification embeddings.</li>
+  <li>Zones on the real video are drawn by hand as assumptions, since the dataset has no site map.</li>
+  <li>VLM captions can still be wrong on small distant objects; the risk level is advisory and never raises an alert by itself.</li>
+  <li>The VisDrone weights use the AGPL Ultralytics framework; commercial use has not been reviewed.</li>
+</ul>
+
+<h2>11. Process and AI tool usage</h2>
+<p>I reviewed why the first submission fell short (a static assistant, no summary, no memory across frames, and no direct answer to the assignment's text-frame examples), then rebuilt the agentic layer around those gaps while keeping the measured pipeline.
+I used Claude Code as a pair programmer for implementation, test writing and refactoring, and Gemini 3.8 Flash inside the product.
+Every claim in this report was checked against a test, a database query or the running app; model choices were made by measurement, for example switching models when Gemini 2.5 Flash returned errors and raising the summary token limit after outputs were cut short.</p>
+
+</body>
+</html>

@@ -12,8 +12,7 @@ import streamlit as st
 
 from lib import api_get, draw_overlay, hhmmss, pick_video, read_frame, videos_or_warn
 
-st.set_page_config(page_title="Video explorer", layout="wide")
-st.title("Video explorer")
+st.title("Frame explorer")
 
 videos = videos_or_warn()
 video_id = pick_video(videos)

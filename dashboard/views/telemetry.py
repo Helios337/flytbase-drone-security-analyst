@@ -12,7 +12,6 @@ import streamlit as st
 
 from lib import api_get, pick_video, videos_or_warn
 
-st.set_page_config(page_title="Telemetry", layout="wide")
 st.title("Telemetry")
 
 videos = videos_or_warn()

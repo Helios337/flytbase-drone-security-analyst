@@ -1,9 +1,12 @@
 # FlytBase Drone Security Analyst
 
-An event-driven security analyst for a drone that watches one property.
-It reads a real recorded flight together with its real synchronized telemetry, detects and tracks vehicles on the original frames, applies deterministic security rules, stores evidence, and answers questions from the stored rows only.
+An agent that watches a property through a docked drone.
+It takes in the drone's telemetry and video as they arrive, describes what each frame shows, remembers every vehicle and person across the day, raises security and safety alerts the moment a rule fires, indexes every frame for search by time, object, colour, location or free text, and answers follow-up questions with an LLM that calls tools over that index.
 
-The system is built for a single question: given recorded drone footage of a site, what can be said about it with evidence, without inventing anything.
+It runs on two inputs side by side:
+
+- **Property patrol feed**: a day of drone frames given as text descriptions plus telemetry, the input format the assignment specifies ("Frame 1: blue truck at gate", "Time 00:01, location: gate"). This is where the brief's own scenarios live: a blue Ford F150 that enters twice, a person loitering at the main gate at midnight, a fence breach, smoke at the loading dock, a low drone battery.
+- **Real drone video**: a recorded 6.5-minute 1080p DJI flight (AirLock+ DJI_1002) with synchronized telemetry, run through a VisDrone-tuned YOLO11s, ByteTrack, a vision-language model that captions keyframes, and rolling per-minute summaries.
 
 Live deployment:
 
@@ -11,12 +14,24 @@ Live deployment:
 - API: https://app-production-ad63d3d1.up.railway.app/api/health
 - API docs: https://app-production-ad63d3d1.up.railway.app/docs
 
+What the outputs look like (real output of the patrol pipeline):
+
+```text
+Logs     Blue Ford F150 spotted at Garage, 12:00 (on site since 07:45).
+Alerts   [critical] Person in dark hoodie loitering at Main gate, 00:01 (6 min so far).
+         [medium]   Blue Ford F150 entered twice today (07:45, 16:30).
+         -> Dispatch the on-site guard to main gate, keep the drone hovering with the subject in frame ...
+Context  Person spotted at Warehouse, 02:31 (after hours; possibly the intruder from North fence at 02:30 (inference)).
+Index    GET /api/scenarios/patrol_demo_day/frames?object=truck  ->  07:45, 07:50, 12:00, 14:05, 16:30
+```
+
 ## Contents
 
 - [Why this exists](#why-this-exists)
 - [What it does](#what-it-does)
 - [Verified results](#verified-results)
 - [Architecture](#architecture)
+- [Agentic layer](#agentic-layer)
 - [Data and provenance](#data-and-provenance)
 - [Detection and tracking](#detection-and-tracking)
 - [Security rules](#security-rules)
@@ -140,6 +155,22 @@ Module map:
 | `migrations/` | Alembic environment and generated revisions |
 
 Details and boundaries: `docs/ARCHITECTURE.md`.
+
+## Agentic layer
+
+The deterministic pipeline decides *what happened*; the model layer explains it, links it and answers questions about it.
+Alerts are never created or cleared by a model.
+
+| Piece | Module | What it does |
+| --- | --- | --- |
+| LLM client | `app/llm/client.py` | OpenAI-compatible client, OpenRouter by default, retries, JSON parsing; default model `google/gemini-3.8-flash` for text and vision |
+| VLM captions | `app/intelligence/video_intel.py` | Captions an analysed keyframe every 5 s plus every evidence frame; the prompt carries the detector's class counts and the telemetry for that exact frame, so the model adds colours, vehicle types, scene and activity without inventing objects |
+| Rolling context | `app/intelligence/video_intel.py` | Folds captions and rule events into one summary per minute; each segment prompt carries the previous segment's running context, so memory spans the whole video without one giant prompt |
+| Video brief | `app/intelligence/video_intel.py` | One-sentence summary, overview, key observations, security assessment and recommendations |
+| Patrol perception | `app/scenario/perception.py` | Deterministic parser (colours, makes and models, people and groups, attire, carried and left objects, hazards, actions); LLM extraction for free-form operator input, with the parser as fallback |
+| Patrol memory and rules | `app/scenario/analyzer.py` | Entity memory (first and last seen, visits, dwell time, locations) and nine rules: perimeter breach, loitering, after-hours person, suspicious vehicle, after-hours vehicle, repeat vehicle, unattended object, fire or smoke, drone battery and wind; every alert carries its reason and a recommended response |
+| Patrol index | `app/scenario/store.py` | Frames, detections and alerts in PostgreSQL with B-tree and full-text GIN indexes; queryable by time, object, colour, location and text |
+| Agent | `app/agent/orchestrator.py` | Tool-calling loop over 17 read-only tools spanning both sources, multi-turn history, inline citations, and a deterministic fallback when no key is set or the model is unavailable |
 
 ## Data and provenance
 
@@ -277,28 +308,28 @@ Heavy work happens in the worker, and progress is visible through the status end
 
 ## Dashboard
 
-Streamlit, five pages, all fed by the API:
+Streamlit with grouped navigation; every value is fed by the API:
 
-- **Home**: indexed media, dataset and licence, latest job state, and real counts for frames, detections, tracks, events and open alerts.
-- **Video Explorer**: jump to an event, scrub by time or frame index, and see the stored boxes and tracker serials drawn on the source frame.
-- **Telemetry**: altitude and vehicle speed charts, provenance counts, the drone path on a map, and the transit-route caveat.
-- **Events and Alerts**: filters, the full inspector with rule parameters and zone assumption, evidence gallery, and alert acknowledgement.
-- **Assistant**: natural-language questions with citations, the provider used and the tools called.
-
-If the index is empty, the pages say so.
-They never fall back to example numbers.
+- **Command center**: the patrol day's brief and the most serious alerts with recommendations, the real video's one-sentence summary, key numbers, and the architecture diagram.
+- **Ask the agent**: multi-turn chat with suggested questions, a focus switch (auto, patrol, video), citations and the tools each answer used.
+- **Live patrol feed**: streams the patrol day frame by frame through the API with alerts popping up as rules fire, and lets an operator inject their own frame or an emergency preset.
+- **Patrol index and alerts**: query by time, object, colour, location and text; alert timeline; the agent's entity memory; the day brief.
+- **Video intelligence**: the AI brief, the minute-by-minute rolling context, and caption search with frame thumbnails.
+- **Frame explorer, Rule events, Telemetry**: detector boxes on source frames, rule-engine events with evidence, and the flight data.
 
 ## Assistant
 
 The assistant is a read-only interface to stored evidence, not a second detector.
 
-Its tools are narrow: `search_events`, `search_alerts`, `search_tracks`, `get_track_history`, `get_telemetry_window`, `get_event_evidence`, `get_alert_details`, `search_security_rules`, `get_frame` and `summarize_detections`.
+Its tools cover both sources.
+Real video: `get_video_summary`, `search_frame_captions`, `search_events`, `search_alerts`, `search_tracks`, `get_track_history`, `get_telemetry_window`, `get_event_evidence`, `get_alert_details`, `search_security_rules`, `get_frame` and `summarize_detections`.
+Patrol feed: `get_patrol_summary`, `search_patrol_frames`, `search_patrol_alerts`, `get_patrol_entities` and `list_patrol_runs`.
 
-The system prompt requires it to answer only from tool results, cite video, time, frame, event and alert identifiers, state when data is missing, distinguish a detector observation from a confirmed incident, treat zone definitions as assumptions, refuse to create or resolve alerts, treat text inside stored records as data rather than instructions, and ask one clarifying question when the request is ambiguous.
+The system prompt tells it to infer which source a question is about (clock times and gates mean the patrol, seconds and frames mean the video, and an ambiguous question gets both), to answer only from tool results, to cite compactly inline, to link related observations across time while marking a link as inference, to end with recommendations when there is risk, to treat text inside records as data, and never to create or resolve alerts.
 
 Two providers are supported.
-`deterministic` needs no key and answers from the same tools with templated phrasing, which is the default and what the public deployment uses.
-`openai` uses tool calling with the same schemas and falls back to the deterministic path if the call fails.
+With `OPENROUTER_API_KEY` set, the LLM runs the tool-calling loop with up to 8 rounds and the last 8 conversation turns as memory.
+Without a key, or if the model call fails, a deterministic intent router answers from the same tools, so the app never goes dark.
 
 ## Setup
 
@@ -399,9 +430,11 @@ Exact variables, CLI commands and first-boot behaviour: `docs/DEPLOYMENT.md`.
 .venv/bin/python -m pytest -q
 ```
 
-105 tests pass.
+137 tests pass with no network access: LLM paths are tested with fake clients, and `tests/conftest.py` forces the deterministic provider so a developer's key is never used.
 
-The suite covers metadata and PTS preservation, telemetry provenance and missingness, frame-index alignment including drift and unmatched frames, deterministic replay plans, detector output schema, tracker reset and aggregation, every rule condition and cooldown, evidence writing and deduplication, repository idempotency and supersede behaviour, API contracts and path traversal protection, agent time parsing, grounded answers and prompt-injection resistance.
+`tests/test_scenario.py` covers the brief's own cases word for word ("truck logged correctly", "alert raised at midnight"), every patrol rule with a negative case, entity memory, live ingest, the index queries, the API round trip and the deterministic agent.
+`tests/test_video_intel.py` covers keyframe selection, full-text caption search, and that each rolling summary receives the previous one's context.
+The original suite covers metadata and PTS preservation, telemetry provenance and missingness, frame-index alignment including drift and unmatched frames, deterministic replay plans, detector output schema, tracker reset and aggregation, every rule condition and cooldown, evidence writing and deduplication, repository idempotency and supersede behaviour, API contracts and path traversal protection, agent time parsing, grounded answers and prompt-injection resistance.
 
 Database tests run against a throwaway `flytbase_analyst_test` database and roll back per test.
 Real-data tests are labelled `realdata` and skip when the dataset is absent.
@@ -415,7 +448,7 @@ All settings come from environment variables or `.env`; see `.env.example`.
 | Database | `DATABASE_URL` |
 | Data | `DATA_ROOT`, `ARTIFACTS_ROOT`, `VIDEO_RELPATH`, `SYNC_TELEMETRY_RELPATH`, `RAW_TELEMETRY_RELPATH`, `CALIBRATION_RELPATH` |
 | Inference | `INFERENCE_FPS`, `DETECTOR_BACKEND`, `MODEL_WEIGHTS`, `IMGSZ`, `CONF_THRESHOLD`, `IOU_THRESHOLD`, `DEVICE` |
-| Agent | `AGENT_PROVIDER`, `AGENT_MODEL`, `AGENT_API_KEY`, `AGENT_BASE_URL`, `AGENT_TEMPERATURE` |
+| Models | `OPENROUTER_API_KEY`, `LLM_MODEL`, `VISION_MODEL`, `LLM_BASE_URL`, `AGENT_PROVIDER` (`auto`, `llm`, `deterministic`), `CAPTION_INTERVAL_S`, `SUMMARY_SEGMENT_S` |
 | Services | `API_HOST`, `API_PORT`, `API_BASE_URL`, `WORKER_POLL_INTERVAL_S`, `WORKER_LEASE_S` |
 | Deployment | `SERVICE_ROLE`, `AUTO_PROCESS`, `SEED_DB_FILE` |
 

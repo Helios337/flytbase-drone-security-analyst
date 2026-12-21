@@ -27,6 +27,7 @@ COPY dashboard ./dashboard
 COPY migrations ./migrations
 COPY alembic.ini ./
 COPY scripts ./scripts
+COPY seeds ./seeds
 
 # The recorded clip is 659 MB, larger than Railway's smallest volume. Bake the
 # immutable dataset and weights into the image; the volume holds evidence only.

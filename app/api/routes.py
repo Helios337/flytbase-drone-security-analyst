@@ -226,14 +226,19 @@ def frame_image(
     video_id: str,
     frame_index: int,
     session: Annotated[Session, Depends(get_session)],
+    settings: Annotated[Settings, Depends(get_settings)],
+    width: int | None = Query(default=None, ge=64, le=1920, description="Resize for thumbnails"),
 ) -> Response:
     video = repository.get_video(session, video_id)
     if video is None:
         raise HTTPException(status_code=404, detail="video not found")
     source = Path(video.source_path)
     if not source.is_file():
+        # A database seeded on another machine stores that machine's path.
+        source = settings.video_path
+    if not source.is_file():
         raise HTTPException(status_code=404, detail=f"source video not found: {source}")
-    data = frame_image_cache().frame_jpeg(video_id, source, frame_index)
+    data = frame_image_cache().frame_jpeg(video_id, source, frame_index, width)
     if data is None:
         raise HTTPException(status_code=404, detail=f"frame {frame_index} could not be decoded")
     return Response(

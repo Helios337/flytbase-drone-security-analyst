@@ -7,10 +7,8 @@ upsert conflict targets rather than a mock.
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
 from fractions import Fraction
 
-import pytest
 from sqlalchemy import func, select
 
 from app.context.entity_manager import FrameContext
@@ -21,7 +19,6 @@ from app.database.models import (
     Event,
     Frame,
     ProcessingJob,
-    TelemetrySample,
     Track,
     VideoAsset,
 )
@@ -44,7 +41,7 @@ from app.database.repository import (
 from app.ingestion.manifest import AssetManifest
 from app.ingestion.synchronizer import SyncReport
 from app.ingestion.video_reader import VideoMetadata
-from app.perception.detector import DetectionResult, DetectorInfo, FrameDetections
+from app.perception.detector import DetectionResult, DetectorInfo
 from app.perception.tracker import TrackerConfig, TrackedObject
 from app.security.rule_engine import RuleHit
 

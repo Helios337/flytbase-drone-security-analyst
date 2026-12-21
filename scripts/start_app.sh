@@ -14,6 +14,11 @@ fi
 
 alembic upgrade head
 
+# Seed the patrol scenario and, when OPENROUTER_API_KEY is set, generate any
+# missing VLM captions and summaries. Runs in the background so the API is up
+# immediately; every step is idempotent.
+python -m app.intelligence.bootstrap &
+
 # AUTO_PROCESS=0 keeps the worker off, for a deployment that only serves the
 # results already stored in PostgreSQL.
 if [ "${AUTO_PROCESS:-1}" = "1" ]; then

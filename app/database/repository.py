@@ -15,10 +15,10 @@ from __future__ import annotations
 
 import logging
 from dataclasses import dataclass
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timedelta
 from typing import Any, Iterable, Sequence
 
-from sqlalchemy import delete, func, insert, or_, select, text, update
+from sqlalchemy import delete, func, insert, select, text, update
 from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.orm import Session
 
@@ -776,7 +776,8 @@ def telemetry_stats(session: Session, video_id: str) -> dict[str, Any] | None:
     }
 
 
-def telemetry_at(session: Session, video_id: str, frame_index: int) -> TelemetrySample | None:    return session.scalar(
+def telemetry_at(session: Session, video_id: str, frame_index: int) -> TelemetrySample | None:
+    return session.scalar(
         select(TelemetrySample).where(
             TelemetrySample.video_id == video_id, TelemetrySample.frame_index == frame_index
         )

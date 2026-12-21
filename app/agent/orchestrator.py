@@ -16,6 +16,7 @@ from typing import Any
 
 from sqlalchemy.orm import Session
 
+import app.agent.intel_tools  # noqa: F401 - registers caption and patrol tools
 from app.agent.prompts import SYSTEM_PROMPT
 from app.agent.tools import (
     TOOL_SCHEMAS,
@@ -30,6 +31,7 @@ from app.agent.tools import (
 )
 from app.config import Settings
 from app.database import repository
+from app.scenario.site import DEFAULT_SITE
 
 logger = logging.getLogger(__name__)
 
@@ -359,6 +361,19 @@ def _answer_summary(session: Session) -> Answer:
         if job
         else "No processing job has been queued for this video."
     )
+    from app.intelligence.video_intel import video_brief
+
+    brief = video_brief(session, video.id)
+    if brief is not None:
+        data = brief["brief"] or {}
+        lines = [f"**{brief['one_sentence']}**", "", data.get("overview", "")]
+        recs = data.get("recommendations") or []
+        if recs:
+            lines.append("")
+            lines.append("Recommendations:")
+            lines += [f"- {r}" for r in recs]
+        return Answer("\n".join(lines), [f"video {video.id}, summary by {brief['model']}"],
+                      ["get_video_summary"])
     text = (
         f"Video {video.id} ({video.width}x{video.height}, {video.fps:.3f} fps, "
         f"{video.frame_count} frames, {video.duration_s:.2f}s) is registered along with "
@@ -372,9 +387,134 @@ def _answer_summary(session: Session) -> Answer:
     return Answer(text, [f"video {video.id}"], ["dashboard_counts"])
 
 
-def answer_deterministic(session: Session, message: str) -> Answer:
+_PATROL_CUES = (
+    "patrol", "gate", "loiter", "f150", "f-150", "ford", "garage", "loading dock", "warehouse",
+    "fence", "office", "backpack", "midnight", "tonight", "today", "parking lot", "intruder",
+    "smoke", "fire", "breach", "battery", "wind", "honda", "toyota", "camry", "civic",
+)
+_CLOCK = re.compile(r"\b([01]?\d|2[0-3]):([0-5]\d)\b")
+
+
+def _is_patrol_question(text: str, scope: str | None) -> bool:
+    if scope == "patrol":
+        return True
+    if scope == "video":
+        return False
+    return bool(_CLOCK.search(text)) or any(cue in text for cue in _PATROL_CUES)
+
+
+def _answer_patrol(session: Session, message: str) -> Answer:
+    from app.agent import intel_tools as it
+
+    text = message.lower()
+    try:
+        run = it._run(session, None)
+    except ToolArgumentError as exc:
+        return Answer(f"No patrol data is available: {exc}", [], [])
+
+    times = _CLOCK.findall(text)
+    start = f"{times[0][0]}:{times[0][1]}" if times else None
+    end = f"{times[1][0]}:{times[1][1]}" if len(times) > 1 else None
+
+    if any(w in text for w in ("summary", "summarise", "summarize", "overview", "what happened today", "brief")):
+        result = it.get_patrol_summary(session, run_id=run)
+        summary = result.data["summary"]
+        lines = [summary.get("one_sentence", "")]
+        lines += [f"- {e}" for e in summary.get("key_events", [])[:12]]
+        recs = summary.get("recommendations", [])
+        if recs:
+            lines.append("Recommendations:")
+            lines += [f"- {r}" for r in recs[:5]]
+        return Answer("\n".join(lines), result.citations, [result.tool])
+
+    if "alert" in text or "incident" in text or "emergenc" in text or "critical" in text:
+        severity = "critical" if "critical" in text else ("high" if "serious" in text or "high" in text else None)
+        category = "safety" if "safety" in text else None
+        result = it.search_patrol_alerts(session, run_id=run, min_severity=severity, category=category,
+                                         start=start, end=end)
+        if result.empty:
+            return Answer("No patrol alerts match that.", [], [result.tool])
+        lines = [f"{len(result.data)} alert(s):"]
+        for a in result.data:
+            lines.append(f"- {a['time']} [{a['severity']}] {a['message']} Recommended: {a['recommendation']}")
+        return Answer("\n".join(lines), result.citations, [result.tool])
+
+    if any(w in text for w in ("what objects", "which objects", "what vehicles", "who was", "entities", "what did you see", "remember")):
+        result = it.get_patrol_entities(session, run_id=run)
+        lines = [f"{len(result.data)} distinct entities in memory:"]
+        for e in result.data:
+            visits = f", {e['visits']} visit(s) at {', '.join(e['visit_times'])}" if e["visits"] else ""
+            lines.append(f"- {e['label']} ({e['category']}): {e['sightings']} sighting(s){visits}; "
+                         f"seen at {', '.join(e['locations'])}")
+        return Answer("\n".join(lines), result.citations, [result.tool])
+
+    object_word = next(
+        (w for w in ("truck", "pickup", "f150", "van", "sedan", "car", "vehicle", "person", "people",
+                     "backpack", "bag", "smoke", "fire") if w in text),
+        None,
+    )
+    location = next((place.name for place in DEFAULT_SITE.locations if place.name.lower() in text), None)
+    color = next((c for c in ("black", "white", "grey", "blue", "red", "green", "silver") if c in text), None)
+    result = it.search_patrol_frames(
+        session, run_id=run, object_type=object_word, color=color, location=location,
+        start=start, end=end,
+        query=None if (object_word or location or color or start) else message,
+    )
+    if result.empty:
+        return Answer("No patrol frames match that query.", [], [result.tool])
+    lines = [f"{len(result.data)} matching frame(s):"]
+    for f in result.data[:25]:
+        lines.append(f"- {f['time']} {f['location_name']}: {f['analysis']}")
+    return Answer("\n".join(lines), result.citations, [result.tool])
+
+
+_VIDEO_CUES = ("video", "second", "frame", "track", "t=", "telemetry", "altitude", "detector", "clip")
+_OBJECT_WORDS = ("truck", "pickup", "van", "car", "vehicle", "bus", "person", "people", "pedestrian")
+
+
+def _is_ambiguous_object_question(text: str) -> bool:
+    return any(w in text for w in _OBJECT_WORDS) and not any(c in text for c in _VIDEO_CUES)
+
+
+def _answer_both_sources(session: Session, message: str) -> Answer:
+    """An object question that names no source: answer from the patrol feed, then the video."""
+    patrol = _answer_patrol(session, message)
+    lines = ["**Property patrol feed**", patrol.answer]
+    citations = list(patrol.citations)
+    tools = list(patrol.tools_used)
+    videos = repository.list_videos(session)
+    if videos:
+        text = message.lower()
+        aliases = {"truck": ("truck",), "pickup": ("truck",), "van": ("van",), "bus": ("bus",),
+                   "car": ("car",), "vehicle": ("car", "van", "truck", "bus"),
+                   "person": ("pedestrian", "people"), "people": ("pedestrian", "people"),
+                   "pedestrian": ("pedestrian", "people")}
+        word = next(w for w in _OBJECT_WORDS if w in text)
+        wanted = aliases.get(word, (word,))
+        counts = [c for c in repository.detection_class_counts(session, videos[0].id)
+                  if c["class_name"] in wanted]
+        if counts:
+            lines.append("")
+            lines.append("**Real drone video**")
+            for c in counts:
+                lines.append(
+                    f"- {c['class_name']}: {c['detections']} detector observations, frames "
+                    f"{c['first_frame_index']}-{c['last_frame_index']} (mean confidence "
+                    f"{c['mean_confidence']:.2f}). Ask about 'the video' for times and tracks."
+                )
+                citations.append(f"video {videos[0].id}, {c['class_name']} count {c['detections']}")
+            tools.append("summarize_detections")
+    return Answer("\n".join(lines), citations, tools)
+
+
+def answer_deterministic(session: Session, message: str, scope: str | None = None) -> Answer:
     text = message.lower()
     window = parse_time_window(message)
+
+    if _is_patrol_question(text, scope) and "video" not in text:
+        return _answer_patrol(session, message)
+    if scope is None and _is_ambiguous_object_question(text):
+        return _answer_both_sources(session, message)
 
     video_id, problem = _require_single_video(session, message)
     if problem:
@@ -491,77 +631,103 @@ def answer_deterministic(session: Session, message: str) -> Answer:
     return _answer_summary(session)
 
 
-def _answer_openai(session: Session, settings: Settings, message: str) -> Answer:
-    from openai import OpenAI
+MAX_HISTORY_TURNS = 8
 
-    client = OpenAI(
-        api_key=settings.agent_api_key, base_url=settings.agent_base_url or None
-    )
-    messages: list[dict[str, Any]] = [
-        {"role": "system", "content": SYSTEM_PROMPT},
-        {"role": "user", "content": message},
-    ]
+
+def _clean_history(history: list[dict[str, Any]] | None) -> list[dict[str, str]]:
+    """Keep the last few user/assistant turns; drop anything else a client sends."""
+    cleaned: list[dict[str, str]] = []
+    for turn in (history or [])[-2 * MAX_HISTORY_TURNS :]:
+        role = turn.get("role") if isinstance(turn, dict) else None
+        content = turn.get("content") if isinstance(turn, dict) else None
+        if role in ("user", "assistant") and isinstance(content, str) and content.strip():
+            cleaned.append({"role": role, "content": content[:4000]})
+    return cleaned
+
+
+def _answer_llm(
+    session: Session,
+    settings: Settings,
+    message: str,
+    history: list[dict[str, Any]] | None = None,
+    scope: str | None = None,
+) -> Answer:
+    from app.llm.client import LLMClient
+
+    client = LLMClient(settings)
+    system = SYSTEM_PROMPT
+    if scope in ("video", "patrol"):
+        system += f"\nThe user is currently looking at the {scope} view; prefer that source."
+    messages: list[dict[str, Any]] = [{"role": "system", "content": system}]
+    messages.extend(_clean_history(history))
+    messages.append({"role": "user", "content": message})
     citations: list[str] = []
     tools_used: list[str] = []
     for _ in range(settings.agent_max_tool_rounds):
-        response = client.chat.completions.create(
-            model=settings.agent_model,
-            messages=messages,
-            tools=TOOL_SCHEMAS,
-            temperature=settings.agent_temperature,
-        )
-        choice = response.choices[0].message
+        choice = client.chat(messages, tools=TOOL_SCHEMAS)
         if not choice.tool_calls:
-            text = choice.content or "The model returned no answer."
-            if citations:
-                text += "\n\nCitations:\n" + "\n".join(f"- {c}" for c in citations)
-            return Answer(text, citations, tools_used, provider="openai")
+            text = (choice.content or "").strip() or "The model returned no answer."
+            return Answer(text, list(dict.fromkeys(citations))[:40], tools_used, provider=client.model)
         messages.append(
             {
                 "role": "assistant",
-                "content": choice.content,
-                "tool_calls": [call.model_dump() for call in choice.tool_calls],
+                "content": choice.content or "",
+                "tool_calls": [
+                    {
+                        "id": call.id,
+                        "type": "function",
+                        "function": {"name": call.function.name, "arguments": call.function.arguments},
+                    }
+                    for call in choice.tool_calls
+                ],
             }
         )
         for call in choice.tool_calls:
             try:
                 arguments = json.loads(call.function.arguments or "{}")
+                if not isinstance(arguments, dict):
+                    raise ToolArgumentError("tool arguments must be a JSON object")
                 result: ToolResult = run_tool(session, call.function.name, arguments)
                 tools_used.append(call.function.name)
                 citations.extend(result.citations)
                 payload: Any = result.as_dict()
-            except (ToolArgumentError, json.JSONDecodeError) as exc:
+            except (ToolArgumentError, json.JSONDecodeError, TypeError) as exc:
                 payload = {"error": str(exc)}
             messages.append(
                 {
                     "role": "tool",
                     "tool_call_id": call.id,
-                    "content": json.dumps(payload, default=str)[:20000],
+                    "content": json.dumps(payload, default=str)[:24000],
                 }
             )
     return Answer(
-        "The assistant hit its tool-call limit without a final answer. Stored records were not "
-        "fully consulted, so no conclusion is offered.",
+        "I hit my tool-call limit before reaching a conclusion, so I will not guess. "
+        "Try a narrower question, for example a time window or one object type.",
         citations,
         tools_used,
-        provider="openai",
+        provider=client.model,
     )
 
 
-def answer_question(session: Session, settings: Settings, message: str) -> Answer:
+def answer_question(
+    session: Session,
+    settings: Settings,
+    message: str,
+    history: list[dict[str, Any]] | None = None,
+    scope: str | None = None,
+) -> Answer:
     if not message.strip():
         raise ValueError("message must not be empty")
-    if settings.agent_provider == "openai" and settings.agent_api_key:
+    if settings.llm_enabled:
         try:
-            return _answer_openai(session, settings, message)
+            return _answer_llm(session, settings, message, history, scope)
         except Exception:  # noqa: BLE001 - never lose the deterministic path to an LLM outage
-            logger.exception("OpenAI provider failed; falling back to deterministic answers")
-            answer = answer_deterministic(session, message)
+            logger.exception("LLM provider failed; falling back to deterministic answers")
+            session.rollback()
+            answer = answer_deterministic(session, message, scope=scope)
             answer.answer += (
-                "\n\n(The configured language model was unavailable, so this answer comes from "
-                "the deterministic retrieval path.)"
+                "\n\n(The language model was unavailable, so this answer comes from the "
+                "deterministic retrieval path.)"
             )
             return answer
-    if settings.agent_provider == "openai":
-        logger.warning("agent_provider=openai but no agent_api_key; using deterministic answers")
-    return answer_deterministic(session, message)
+    return answer_deterministic(session, message, scope=scope)
