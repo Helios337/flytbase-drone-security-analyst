@@ -97,52 +97,59 @@ rows.append({"Metric": "Latency per frame, p50 / p95",
              "Parser": f"{seconds(parser['latency_ms']['p50'])} / {seconds(parser['latency_ms']['p95'])}",
              "Language model": (f"{seconds(llm['latency_ms']['p50'])} / {seconds(llm['latency_ms']['p95'])}"
                                 if llm else "not measured")})
-left, right = st.columns([3, 2], gap="large")
-with left:
-    st.dataframe(
-        pd.DataFrame(rows),
-        hide_index=True,
-        use_container_width=True,
-        column_config={
-            "Metric": st.column_config.TextColumn(width=250),
-            "Parser": st.column_config.TextColumn(width=95),
-            "Language model": st.column_config.TextColumn(width=112),
-        },
+st.dataframe(
+    pd.DataFrame(rows),
+    hide_index=True,
+    use_container_width=True,
+    column_config={
+        "Metric": st.column_config.TextColumn(width=320),
+        "Parser": st.column_config.TextColumn(width=150),
+        "Language model": st.column_config.TextColumn(width=150),
+    },
+)
+if llm and llm.get("spread"):
+    spread = llm["spread"]
+    st.caption(
+        f"Model numbers are the median of {llm['repeats']} runs at temperature 0. Recall across runs: "
+        + ", ".join(pct(v) for v in spread["recall"])
+        + "; p95 latency: " + ", ".join(seconds(v) for v in spread["latency_p95_ms"]) + "."
     )
-    if llm and llm.get("spread"):
-        spread = llm["spread"]
-        st.caption(
-            f"Model numbers are the median of {llm['repeats']} runs at temperature 0. Recall across runs: "
-            + ", ".join(pct(v) for v in spread["recall"])
-            + "; p95 latency: " + ", ".join(seconds(v) for v in spread["latency_p95_ms"]) + "."
+groups = []
+for mode, data in (("parser", parser), ("language model", llm)):
+    if not data:
+        continue
+    for group, counts in data["by_group"].items():
+        if counts["recall"] is not None:
+            groups.append({"group": group, "mode": mode, "recall": counts["recall"],
+                           "row": f"{group.capitalize()} · {mode}"})
+if groups:
+    order = [f"{g.capitalize()} · {m}" for g in ("assignment", "scripted", "paraphrase")
+             for m in ("parser", "language model")]
+    chart = (
+        alt.Chart(pd.DataFrame(groups))
+        .mark_bar(cornerRadiusEnd=4, height=16)
+        .encode(
+            y=alt.Y("row:N", title=None, sort=order, axis=alt.Axis(labelLimit=220)),
+            x=alt.X("recall:Q", title="Recall", scale=alt.Scale(domain=[0, 1]), axis=alt.Axis(format="%")),
+            color=alt.Color(
+                "mode:N", title=None,
+                scale=alt.Scale(domain=["parser", "language model"], range=["#E76624", "#338CED"]),
+                legend=alt.Legend(orient="top", direction="horizontal"),
+            ),
+            tooltip=[alt.Tooltip("group:N", title="Group"), alt.Tooltip("mode:N", title="Read by"),
+                     alt.Tooltip("recall:Q", title="Recall", format=".0%")],
         )
-with right:
-    groups = []
-    for mode, data in (("parser", parser), ("language model", llm)):
-        if not data:
-            continue
-        for group, counts in data["by_group"].items():
-            if counts["recall"] is not None:
-                groups.append({"group": group, "mode": mode, "recall": counts["recall"]})
-    if groups:
-        chart = (
-            alt.Chart(pd.DataFrame(groups))
-            .mark_bar(cornerRadiusEnd=4, size=13, stroke="#0E1116", strokeWidth=2)
-            .encode(
-                y=alt.Y("group:N", title=None, sort=["assignment", "scripted", "paraphrase"]),
-                yOffset="mode:N",
-                x=alt.X("recall:Q", title="Recall", scale=alt.Scale(domain=[0, 1]), axis=alt.Axis(format="%")),
-                color=alt.Color(
-                    "mode:N", title=None,
-                    scale=alt.Scale(domain=["parser", "language model"], range=["#E76624", "#338CED"]),
-                    legend=alt.Legend(orient="top", direction="horizontal"),
-                ),
-                tooltip=[alt.Tooltip("group:N", title="Group"), alt.Tooltip("mode:N", title="Read by"),
-                         alt.Tooltip("recall:Q", title="Recall", format=".0%")],
-            )
-            .properties(height=230)
-        )
+        .properties(height=300)
+    )
+    chart_col, note_col = st.columns([3, 2], gap="large", vertical_alignment="center")
+    with chart_col:
+        st.markdown("**Recall by group**")
         st.altair_chart(chart, use_container_width=True)
+    note_col.caption(
+        "Assignment: the brief's own examples. Scripted: the demo day's wording. Paraphrase: the same "
+        "events in wording the parser was never written for, which is where the language model earns its "
+        "latency. Benign patrols have nothing to catch, so they count only towards false alarms."
+    )
 
 st.subheader("Case by case")
 cases = []

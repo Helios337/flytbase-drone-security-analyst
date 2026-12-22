@@ -175,7 +175,7 @@ h2, h3 {letter-spacing: -0.01em;}
 
 /* Hairlines come from each cell's right and bottom shadow, clipped at the frame, so an odd
    last row leaves plain panel instead of a grey hole. */
-.stats {display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+.stats {display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
   background: #161B22; border: 1px solid #262D37; border-radius: 10px; overflow: hidden;
   margin: 0 0 1.6rem;}
 .stat {padding: 12px 16px 13px; box-shadow: 1px 0 0 #262D37, 0 1px 0 #262D37;}

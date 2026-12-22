@@ -276,7 +276,7 @@ The same cases run with the rule parser and with Gemini as the perception step, 
 <p>Six questions about the patrol day, each with the times a correct answer must mention, are asked to the agent; every HH:MM in the answer is checked against the frame index.
 Both the deterministic agent and the Gemini agent mentioned every required time (recall 100%) and cited only real frame times in the stored run, with a mean of 11.5 s per Gemini answer.
 In an earlier run the Gemini agent once cited 03:00, a time with no frame, in a loitering answer (96% grounded); I report it because the check exists to catch exactly that.</p>
-<figure><img src="img/evaluation.jpg"><figcaption>Evaluation page: headline metrics, parser against model per group, case-by-case results and every miss spelled out.</figcaption></figure>
+<figure><img src="img/evaluation.jpg"><figcaption>Evaluation page: headline metrics against their targets, and the parser compared with the language model metric by metric. The recall-by-group chart, case-by-case results and every miss follow below.</figcaption></figure>
 
 <h2>10. Testing and results</h2>
 <p>158 automated tests pass against a real Postgres database (105 from the first submission plus 53 new).</p>
