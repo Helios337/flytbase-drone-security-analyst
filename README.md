@@ -537,13 +537,10 @@ artifacts/           manifests, overlays and evidence JPEGs, gitignored
 
 ## Documentation
 
-- `docs/ASSIGNMENT_REQUIREMENTS.md`: the assignment requirements, the documented conflict with the implementation brief, and a requirement traceability table.
-- `docs/IMPLEMENTATION_PLAN.md`: phases, what shipped, what was deliberately deferred.
 - `docs/DATASET_AUDIT.md`: measured dataset facts, schema, alignment validation, provenance and suitability per rule.
 - `docs/ARCHITECTURE.md`: modules, data flow, storage decisions and boundaries.
 - `docs/EXPERIMENTS.md`: detector comparison, sampling rate, threshold experiments and full-run metrics.
 - `docs/LIMITATIONS.md`: twelve measured or structural limits and what each one rules out.
-- `docs/REPORT_OUTLINE.md`: the written report and walkthrough video checklist.
 - `docs/DEPLOYMENT.md`: Railway services, volumes, variables, seeding and first-boot behaviour.
 
 ## Limitations
