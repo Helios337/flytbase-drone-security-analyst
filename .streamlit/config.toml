@@ -1,13 +1,48 @@
 [theme]
 base = "dark"
-primaryColor = "#22D3EE"
-backgroundColor = "#0B1220"
-secondaryBackgroundColor = "#111A2E"
-textColor = "#E2E8F0"
-font = "sans serif"
+# Graphite console: neutral surfaces, one calm signal blue, status colours kept for severity.
+primaryColor = "#5B9BF8"
+backgroundColor = "#0E1116"
+secondaryBackgroundColor = "#161B22"
+textColor = "#E6EAF0"
+linkColor = "#5B9BF8"
+linkUnderline = false
+borderColor = "#262D37"
+dataframeBorderColor = "#232A33"
+dataframeHeaderBackgroundColor = "#11151B"
+dataframeHeaderTextColor = "#A7B0BD"
+showWidgetBorder = true
+baseRadius = "8px"
+buttonRadius = "8px"
+baseFontSize = 15
+font = "Instrument Sans, system-ui, sans-serif"
+headingFont = "Instrument Sans, system-ui, sans-serif"
+headingFontWeights = [600, 600, 600, 560, 560, 560]
+headingFontSizes = ["1.9rem", "1.4rem", "1.15rem", "1rem", "0.92rem", "0.85rem"]
+codeFont = "ui-monospace, SFMono-Regular, Menlo, monospace"
+codeBackgroundColor = "#1B2129"
+codeTextColor = "#D5DCE5"
+redColor = "#DC3C3D"
+orangeColor = "#F18A59"
+yellowColor = "#FBB315"
+greenColor = "#0AAC23"
+blueColor = "#5B9BF8"
+chartCategoricalColors = ["#338CED", "#E76624", "#00A888", "#D28E05", "#E24D8B", "#0AAC23", "#9887EF", "#EB6263"]
+chartSequentialColors = ["#0F4A96", "#1757AC", "#1B64BE", "#2370CD", "#257DE0", "#338CED", "#519CED", "#6AABF1", "#84B9F3", "#9DC8F7"]
+
+[[theme.fontFaces]]
+family = "Instrument Sans"
+url = "app/static/InstrumentSans.woff2"
+weight = "400 700"
+
+[theme.sidebar]
+backgroundColor = "#11151B"
+secondaryBackgroundColor = "#161B22"
+borderColor = "#1E242C"
 
 [server]
 headless = true
+enableStaticServing = true
 
 [browser]
 gatherUsageStats = false

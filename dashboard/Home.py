@@ -12,7 +12,7 @@ import streamlit as st
 
 st.set_page_config(page_title="Drone Security Analyst", page_icon="🛰️", layout="wide")
 
-from lib import ai_status, inject_css  # noqa: E402
+from lib import ai_status, ai_status_box, inject_css  # noqa: E402
 
 inject_css()
 
@@ -20,6 +20,7 @@ pages = {
     "": [
         st.Page("views/overview.py", title="Command center", icon=":material/space_dashboard:", default=True),
         st.Page("views/assistant.py", title="Ask the agent", icon=":material/forum:"),
+        st.Page("views/evaluation.py", title="Evaluation", icon=":material/fact_check:"),
     ],
     "Property patrol": [
         st.Page("views/live_patrol.py", title="Live patrol feed", icon=":material/radar:"),
@@ -34,11 +35,7 @@ pages = {
 }
 
 with st.sidebar:
-    status = ai_status()
-    if status.get("llm_enabled"):
-        st.success(f"AI online: {status.get('agent_model')}", icon=":material/bolt:")
-    else:
-        st.warning("AI offline: deterministic mode", icon=":material/bolt:")
-    st.caption("Alerts always come from deterministic rules. The model describes, links and recommends.")
+    ai_status_box(ai_status())
+    st.caption("Rules raise every alert. The model describes, links and recommends; an operator approves actions.")
 
 st.navigation(pages).run()

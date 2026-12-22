@@ -5659,32 +5659,34 @@
   }
  ],
  "patrol_summary": {
-  "summary": "Greenfield Logistics Yard experienced a critical security breach and multiple suspicious reconnaissance incidents outside operating hours, alongside an extinguished dumpster fire during the day.",
+  "summary": "Greenfield Logistics Yard experienced severe after-hours security incidents, including an overnight perimeter breach and warehouse intrusion followed by late-night reconnaissance and an unsecured facility door.",
   "summary_data": {
-   "one_sentence": "Greenfield Logistics Yard experienced a critical security breach and multiple suspicious reconnaissance incidents outside operating hours, alongside an extinguished dumpster fire during the day.",
-   "overview": "The property was targeted by multiple after-hours security intrusions between midnight and dawn, beginning with a subject casing the main gate keypad at 00:01 before departing. At 02:30, an intruder scaled the north fence near the transformer and approached the warehouse with a flashlight, coinciding with an unidentified black sedan idling with lights off in the parking lot that fled through the main gate at 02:40. Daytime operations saw an unattended backpack at the office entrance from 11:15 to 11:30 and an active dumpster fire at the loading dock at 15:40 that workers successfully extinguished. Security concerns resumed post-closing when an unmarked white van loitered outside the main gate at 21:45 with headlights off while an occupant photographed the entrance at 21:58.",
+   "one_sentence": "Greenfield Logistics Yard experienced severe after-hours security incidents, including an overnight perimeter breach and warehouse intrusion followed by late-night reconnaissance and an unsecured facility door.",
+   "overview": "The site was subjected to multiple security violations during non-operational hours, starting with an individual casing the main gate between 00:01 and 00:12. At 02:30, a critical breach occurred when a trespasser scaled the north fence and was spotted inspecting warehouse doors before a suspicious black sedan fled the property at 02:40. Operational hours saw minor safety disruptions, including a brief dumpster fire at the loading dock at 15:40 that was quickly extinguished by staff. Security posture deteriorated again after closing, with a warehouse side door found unsecured at 20:40. The day concluded with an unmarked white van staging outside the main gate at 21:45 while an occupant photographed the entrance at 21:58.",
    "key_events": [
-    "00:01 - A person in a dark hoodie loitered outside the main gate for over 10 minutes observing the access keypad before leaving at 00:12, indicating potential pre-breach surveillance.",
-    "02:30 - An intruder scaled the north fence near the transformer and was spotted at 02:31 with a flashlight at the warehouse door, constituting an active perimeter breach.",
-    "02:34 - An unidentified black sedan waited in the parking lot with lights off and engine running, subsequently speeding out the main gate at 02:40.",
-    "11:15 - A black backpack was left unattended on a bench at the office entrance for at least 15 minutes, raising unattended property concerns.",
-    "15:40 - Smoke detected from a dumpster behind the loading dock required two staff members to extinguish it with a fire extinguisher by 15:45.",
-    "21:45 - An unmarked white van parked outside the main gate with headlights off after hours, and an occupant was recorded photographing the gate at 21:58."
+    "00:01-00:12 - Main gate: A person in a dark hoodie loitered outside and inspected the keypad before departing, indicating potential early reconnaissance.",
+    "02:30 - North fence: An intruder climbed over the perimeter fence near the transformer, breaching facility security after hours.",
+    "02:31-02:40 - Warehouse & Parking lot: An intruder with a flashlight targeted warehouse doors at 02:31, coinciding with a black sedan waiting with engine running at 02:34 that fled through the main gate at high speed at 02:40.",
+    "11:15-11:30 - Office entrance: An unattended black backpack was left stationary on a bench for 15 minutes before being cleared.",
+    "15:40-15:45 - Loading dock: Smoke was detected rising from a dumpster, which was promptly extinguished by two workers using on-site fire equipment.",
+    "20:40 - Warehouse: A side door was discovered left ajar after operating hours, exposing the facility to unauthorized entry.",
+    "21:45-21:58 - Main gate: An unmarked white van parked with lights extinguished, and an individual photographed the main gate, signaling active hostile surveillance."
    ],
    "patterns": [
-    "The individual inspecting the keypad at the main gate between 00:01 and 00:12 likely conducted reconnaissance prior to the 02:30 perimeter breach at the north fence (inference).",
-    "The fence climber at 02:30, the individual with a flashlight at the warehouse door at 02:31, and the black sedan waiting with its engine running at 02:34 that fled at 02:40 represent a coordinated intrusion and getaway (inference).",
-    "The unmarked white van conducting surveillance and taking photographs at the main gate at 21:45 matches the visual description of the delivery van seen at the loading dock at 09:10, suggesting possible exploitation of legitimate daytime access for nighttime casing (inference)."
+    "Perimeter breach coordination (inference): The individual climbing the north fence at 02:30, the flashlight-bearing intruder at the warehouse at 02:31, and the blackout black sedan idling at 02:34 strongly suggest a coordinated infiltration and getaway operation.",
+    "Pre-breach reconnaissance link (inference): The person in the dark hoodie examining the keypad at 00:04 may have been gathering intelligence to facilitate the 02:30 perimeter entry.",
+    "Vehicle match and daylight reconnaissance (inference): The white delivery van logged at the loading dock at 09:10 shares physical characteristics with the unmarked white van conducting surveillance and photography outside the main gate at 21:45-21:58, suggesting daytime delivery access may have been used to scout the facility."
    ],
    "recommendations": [
-    "Inspect the warehouse door and perimeter fence near the transformer immediately for physical tampering, forced entry, or stolen inventory.",
-    "Pull and preserve external CCTV footage covering the main gate and street at 02:40 and 21:45 to capture license plates for the black sedan and unmarked white van.",
-    "Review delivery manifests and driver identity for the 09:10 white delivery van to determine if it is connected to the vehicle photographing the gate at 21:58.",
-    "Recode the main gate access keypad immediately following the after-hours tampering observed at 00:04.",
-    "Inspect the loading dock dumpster area to determine the ignition source of the 15:40 fire and ensure all hazardous/flammable waste is disposed of properly."
+    "Immediately conduct an inventory audit of the warehouse to confirm whether any assets were compromised during the 02:31 intrusion and 20:40 open-door incident.",
+    "Dispatch patrol guards or law enforcement to investigate the main gate and perimeter following the photographic surveillance recorded at 21:58.",
+    "Inspect and secure the north fence line near the transformer, reinforcing physical anti-climb measures and sensor coverage.",
+    "Establish strict end-of-shift lockup checklists to ensure warehouse doors are fully latched and locked at 20:00 closing.",
+    "Cross-reference the 09:10 delivery manifest and driver identification against footage of the white van and individual photographed at 21:45-21:58."
    ],
    "risk_level": "critical",
    "provider": "google/gemini-3.8-flash"
-  }
+  },
+  "template_version": "2a55ebf4a252"
  }
 }

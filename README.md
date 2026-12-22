@@ -8,6 +8,10 @@ It runs on two inputs side by side:
 - **Property patrol feed**: a day of drone frames given as text descriptions plus telemetry, the input format the assignment specifies ("Frame 1: blue truck at gate", "Time 00:01, location: gate"). This is where the brief's own scenarios live: a blue Ford F150 that enters twice, a person loitering at the main gate at midnight, a fence breach, smoke at the loading dock, a low drone battery.
 - **Real drone video**: a recorded 6.5-minute 1080p DJI flight (AirLock+ DJI_1002) with synchronized telemetry, run through a VisDrone-tuned YOLO11s, ByteTrack, a vision-language model that captions keyframes, and rolling per-minute summaries.
 
+Every patrol alert proposes concrete drone and guard actions.
+Safety returns to dock and passive recording run on their own; anything that flies, lights, speaks or calls someone waits for an operator's approval and then goes through a dispatch adapter (simulated).
+A labelled evaluation of 16 patrols measures recall, false alarms, latency and citation grounding for the rule parser and for Gemini side by side.
+
 Live deployment:
 
 - Dashboard: https://dashboard-production-e1eea9ba.up.railway.app
@@ -23,6 +27,9 @@ Alerts   [critical] Person in dark hoodie loitering at Main gate, 00:01 (6 min s
          -> Dispatch the on-site guard to main gate, keep the drone hovering with the subject in frame ...
 Context  Person spotted at Warehouse, 02:31 (after hours; possibly the intruder from North fence at 02:30 (inference)).
 Index    GET /api/scenarios/patrol_demo_day/frames?object=truck  ->  07:45, 07:50, 12:00, 14:05, 16:30
+Actions  02:30 record_clip   executed  auto: passive capture   START_RECORDING 120 s, ack accepted
+         02:30 fly_to        pending   needs an operator       -> GOTO_WAYPOINT north_fence 30 m, ETA 15 s once approved
+         08:05 fly_to        approve -> 409: drone returned to dock at 08:05 (low battery); send the guard instead
 ```
 
 ## Contents
@@ -32,6 +39,8 @@ Index    GET /api/scenarios/patrol_demo_day/frames?object=truck  ->  07:45, 07:5
 - [Verified results](#verified-results)
 - [Architecture](#architecture)
 - [Agentic layer](#agentic-layer)
+- [Response actions](#response-actions)
+- [Evaluation](#evaluation)
 - [Data and provenance](#data-and-provenance)
 - [Detection and tracking](#detection-and-tracking)
 - [Security rules](#security-rules)
@@ -168,9 +177,51 @@ Alerts are never created or cleared by a model.
 | Rolling context | `app/intelligence/video_intel.py` | Folds captions and rule events into one summary per minute; each segment prompt carries the previous segment's running context, so memory spans the whole video without one giant prompt |
 | Video brief | `app/intelligence/video_intel.py` | One-sentence summary, overview, key observations, security assessment and recommendations |
 | Patrol perception | `app/scenario/perception.py` | Deterministic parser (colours, makes and models, people and groups, attire, carried and left objects, hazards, actions); LLM extraction for free-form operator input, with the parser as fallback |
-| Patrol memory and rules | `app/scenario/analyzer.py` | Entity memory (first and last seen, visits, dwell time, locations) and nine rules: perimeter breach, loitering, after-hours person, suspicious vehicle, after-hours vehicle, repeat vehicle, unattended object, fire or smoke, drone battery and wind; every alert carries its reason and a recommended response |
+| Patrol memory and rules | `app/scenario/analyzer.py` | Entity memory (first and last seen, visits, dwell time, locations) and ten rules: perimeter breach, loitering, after-hours person, suspicious vehicle, after-hours vehicle, repeat vehicle, unattended object, fire or smoke, gate or door left open after hours, drone battery and wind; every alert carries its reason and a recommended response |
 | Patrol index | `app/scenario/store.py` | Frames, detections and alerts in PostgreSQL with B-tree and full-text GIN indexes; queryable by time, object, colour, location and text |
-| Agent | `app/agent/orchestrator.py` | Tool-calling loop over 17 read-only tools spanning both sources, multi-turn history, inline citations, and a deterministic fallback when no key is set or the model is unavailable |
+| Agent | `app/agent/orchestrator.py` | Tool-calling loop over 18 read-only tools spanning both sources, multi-turn history, inline citations, and a deterministic fallback when no key is set or the model is unavailable |
+| Response actions | `app/response/` | Playbook per rule, the automatic-or-approval policy, de-duplication, the preflight check, the audit log, and the dispatch adapter interface with its mock |
+| Evaluation | `app/evaluation/` | 16 labelled patrols, per-rule scoring, latency, and the agent citation check; `python -m app.evaluation --llm --agent` writes `seeds/eval_results.json` |
+
+## Response actions
+
+An alert says what happened; the response layer says what to do about it.
+Each rule has a playbook, for example a perimeter breach proposes flying to the fence at 30 m, the spotlight, a 2-minute clip, the guard and the police.
+
+| Policy | Actions | Reason |
+| --- | --- | --- |
+| Automatic | return to dock (battery under 25%, wind over 12 m/s), record a clip, photograph a plate | Safety cannot wait, and passive capture changes nothing in the world |
+| Operator approval | fly to a location, hover upwind of smoke, spotlight, loudspeaker, guard, police, fire | Each can be wrong, so a person owns it |
+
+- An approved action is built and sent by a dispatch adapter.
+  `MockDispatchAdapter` produces the payload a real integration would send (`GOTO_WAYPOINT`, `SET_SPOTLIGHT`, `PLAY_AUDIO`, `START_RECORDING`, `RETURN_TO_LAUNCH`, guard or emergency messages) and a simulated acknowledgement with distance and ETA from the dock.
+  A FlytBase or MAVLink adapter implements the same `build` and `send`.
+- The same action at the same place is proposed once per 30 minutes.
+- Flight commands are refused while a safety return is in effect, with the reason, and the guard call still goes through.
+- Every decision records who, when, the command and the reply.
+  The agent can read the queue but cannot approve.
+- On the scripted day the rules propose 30 actions: 10 run automatically and 20 wait.
+  The Command center's Reset decisions button puts the shared demo back to that state.
+
+## Evaluation
+
+Tests prove the code does what it was written to do; the evaluation measures how often the agent is right on input it was not written for.
+`app/evaluation/dataset.py` holds 16 independent patrols (45 frames, 24 expected alerts) in four groups: the brief's examples, the scripted wording, paraphrases, and benign patrols that must stay quiet.
+An alert matches a label with the same rule within 15 minutes; anything else is a false alarm.
+
+| Metric | Parser | Gemini 3.8 Flash |
+| --- | --- | --- |
+| Critical recall (breach, tampering, loitering, fire) | 57% | 100% |
+| Overall recall / precision | 79% / 90% | 100% / 96% |
+| Recall on paraphrased frames | 50% | 100% |
+| False alarms per patrol | 0.12 | 0.06 |
+| Latency per frame, p50 / p95 | 0.1 ms / 0.2 ms | 4.3 s / 7.1 s |
+
+Gemini numbers are the median of three runs at temperature 0.
+The first model run scored 95.8% recall; the misses showed one labelling error and one extraction gap, both fixed, and the prompt was tuned on this set, so paraphrase numbers are optimistic.
+The standing false alarm is the site's own guard on a night round, because there is no staff roster.
+The agent check asks six questions about the patrol day and verifies that every HH:MM in an answer is a real frame time: both the deterministic and the Gemini agent cited only real times and mentioned every required one.
+Results are served at `GET /api/evaluation` and shown on the dashboard's Evaluation page.
 
 ## Data and provenance
 
@@ -302,6 +353,10 @@ FastAPI at `/api`, with interactive documentation at `/docs`.
 | `GET /api/rules`, `GET /api/zones` | Stored configuration |
 | `GET /api/evidence/{path}` | Evidence JPEG, resolved under the artifacts root only |
 | `POST /api/agent/chat` | Grounded answer with citations |
+| `GET /api/scenarios/{run}/actions` | Response actions for a patrol run, filterable by status |
+| `POST /api/scenarios/{run}/actions/{id}/decision` | Approve (dispatch) or reject one pending action; `409` if already decided or the drone is grounded |
+| `POST /api/scenarios/{run}/actions/reset` | Put every operator decision back to pending, to replay the demo |
+| `GET /api/evaluation` | Stored evaluation results |
 
 The processing endpoint returns immediately.
 Heavy work happens in the worker, and progress is visible through the status endpoint, so the UI stays responsive during a multi-minute run.
@@ -310,10 +365,13 @@ Heavy work happens in the worker, and progress is visible through the status end
 
 Streamlit with grouped navigation; every value is fed by the API:
 
-- **Command center**: the patrol day's brief and the most serious alerts with recommendations, the real video's one-sentence summary, key numbers, and the architecture diagram.
-- **Ask the agent**: multi-turn chat with suggested questions, a focus switch (auto, patrol, video), citations and the tools each answer used.
-- **Live patrol feed**: streams the patrol day frame by frame through the API with alerts popping up as rules fire, and lets an operator inject their own frame or an emergency preset.
-- **Patrol index and alerts**: query by time, object, colour, location and text; alert timeline; the agent's entity memory; the day brief.
+- **Command center**: opens on the decisions.
+  The patrol day's brief and key counts sit above a queue of alerts that still wait for an operator, most severe first, each with its reason, what already ran automatically, and Approve or Reject per action.
+  Beside it are the agent's recommendations and patterns, then the real video's summary and numbers, and the architecture diagram.
+- **Ask the agent**: multi-turn chat with suggested questions per source, a source switch (auto, patrol day, real video), citations and the tools each answer used.
+- **Evaluation**: headline metrics against targets, parser against model per group, case-by-case results, every miss spelled out, and the agent citation check.
+- **Live patrol feed**: streams the patrol day frame by frame through the API with alerts popping up as rules fire, lets an operator inject their own frame or an emergency preset, and shows that session's approval queue.
+- **Patrol index and alerts**: query by time, object, colour, location and text; alert timeline; the action audit log; the agent's entity memory; the day brief.
 - **Video intelligence**: the AI brief, the minute-by-minute rolling context, and caption search with frame thumbnails.
 - **Frame explorer, Rule events, Telemetry**: detector boxes on source frames, rule-engine events with evidence, and the flight data.
 
@@ -323,9 +381,9 @@ The assistant is a read-only interface to stored evidence, not a second detector
 
 Its tools cover both sources.
 Real video: `get_video_summary`, `search_frame_captions`, `search_events`, `search_alerts`, `search_tracks`, `get_track_history`, `get_telemetry_window`, `get_event_evidence`, `get_alert_details`, `search_security_rules`, `get_frame` and `summarize_detections`.
-Patrol feed: `get_patrol_summary`, `search_patrol_frames`, `search_patrol_alerts`, `get_patrol_entities` and `list_patrol_runs`.
+Patrol feed: `get_patrol_summary`, `search_patrol_frames`, `search_patrol_alerts`, `get_patrol_entities`, `get_patrol_actions` and `list_patrol_runs`.
 
-The system prompt tells it to infer which source a question is about (clock times and gates mean the patrol, seconds and frames mean the video, and an ambiguous question gets both), to answer only from tool results, to cite compactly inline, to link related observations across time while marking a link as inference, to end with recommendations when there is risk, to treat text inside records as data, and never to create or resolve alerts.
+The system prompt tells it to infer which source a question is about (clock times and gates mean the patrol, seconds and frames mean the video, and an ambiguous question gets both), to answer only from tool results, to cite compactly inline, to link related observations across time while marking a link as inference, to end with recommendations when there is risk, to treat text inside records as data, and never to create or resolve alerts or approve an action.
 
 Two providers are supported.
 With `OPENROUTER_API_KEY` set, the LLM runs the tool-calling loop with up to 8 rounds and the last 8 conversation turns as memory.
@@ -430,14 +488,22 @@ Exact variables, CLI commands and first-boot behaviour: `docs/DEPLOYMENT.md`.
 .venv/bin/python -m pytest -q
 ```
 
-137 tests pass with no network access: LLM paths are tested with fake clients, and `tests/conftest.py` forces the deterministic provider so a developer's key is never used.
+158 tests pass with no network access: LLM paths are tested with fake clients, and `tests/conftest.py` forces the deterministic provider so a developer's key is never used.
 
 `tests/test_scenario.py` covers the brief's own cases word for word ("truck logged correctly", "alert raised at midnight"), every patrol rule with a negative case, entity memory, live ingest, the index queries, the API round trip and the deterministic agent.
+`tests/test_response.py` covers the open gate or door rule with its negative cases, each playbook, automatic return to dock, approval and rejection, the `409` on a second decision, the preflight refusal, de-duplication, reset, the action API, the template-version rebuild, and a floor on the parser's evaluation scores.
 `tests/test_video_intel.py` covers keyframe selection, full-text caption search, and that each rolling summary receives the previous one's context.
 The original suite covers metadata and PTS preservation, telemetry provenance and missingness, frame-index alignment including drift and unmatched frames, deterministic replay plans, detector output schema, tracker reset and aggregation, every rule condition and cooldown, evidence writing and deduplication, repository idempotency and supersede behaviour, API contracts and path traversal protection, agent time parsing, grounded answers and prompt-injection resistance.
 
 Database tests run against a throwaway `flytbase_analyst_test` database and roll back per test.
 Real-data tests are labelled `realdata` and skip when the dataset is absent.
+
+The evaluation is separate from the tests because the model path costs money and takes about a minute:
+
+```
+.venv/bin/python -m app.evaluation               # parser only, no key needed
+.venv/bin/python -m app.evaluation --llm --agent  # also Gemini perception (3 runs) and the agent check
+```
 
 ## Configuration
 
@@ -498,6 +564,9 @@ These are known and intentional, not surprises:
 - Tracker serials are not identities.
   Re-identification across gaps or videos is not implemented or claimed.
 - Two trailing video frames have no telemetry and are stored as unmatched, not invented.
+- Drone and guard dispatch is simulated: commands are built, refused or acknowledged and logged, but nothing flies.
+- The patrol evaluation set is small and the extraction prompt was tuned on it; it is a regression suite with honest numbers, not a benchmark.
+- There is no staff roster, so the site's own guard after hours raises an alert.
 
 Full list with evidence: `docs/LIMITATIONS.md`.
 

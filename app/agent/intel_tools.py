@@ -14,6 +14,7 @@ from sqlalchemy.orm import Session
 from app.agent.tools import TOOL_SCHEMAS, TOOLS, ToolArgumentError, ToolResult, _default_video
 from app.database.models import ScenarioRun
 from app.intelligence import video_intel
+from app.response import actions as response
 from app.scenario import store
 
 
@@ -169,7 +170,10 @@ def search_patrol_alerts(
         start=_opt_time(run, session, start, "start"),
         end=_opt_time(run, session, end, "end"),
     )
-    data = [{k: v for k, v in store.alert_dict(a).items() if k not in ("frame_id", "alert_id")} for a in rows]
+    data = [
+        {k: v for k, v in store.alert_dict(a, include_actions=False).items() if k not in ("frame_id", "alert_id")}
+        for a in rows
+    ]
     return ToolResult(
         "search_patrol_alerts",
         {"run_id": run, "min_severity": min_severity, "category": category},
@@ -207,6 +211,37 @@ def get_patrol_summary(session: Session, *, run_id: Any = None) -> ToolResult:
     )
 
 
+def get_patrol_actions(session: Session, *, run_id: Any = None, status: Any = None) -> ToolResult:
+    run = _run(session, run_id)
+    if status and str(status) not in ("pending", "executed", "rejected"):
+        raise ToolArgumentError("status must be pending, executed or rejected")
+    rows = response.list_actions(session, run, status=str(status) if status else None)
+    alerts = {a.id: a for a in store.list_alerts(session, run)}
+    data = []
+    for action in rows:
+        alert = alerts.get(action.alert_id)
+        data.append(
+            {
+                "time": action.ts.strftime("%H:%M"),
+                "action": action.title,
+                "status": action.status,
+                "needs_operator": action.requires_approval,
+                "decided_by": action.decided_by or None,
+                "for_alert": alert.message if alert else None,
+                "dispatch_reply": action.result or None,
+            }
+        )
+    return ToolResult(
+        "get_patrol_actions",
+        {"run_id": run, "status": status},
+        data,
+        [f"run {run}, action at {a.ts:%H:%M}: {a.action_type} ({a.status})" for a in rows],
+        "Read-only. Safety and passive-capture actions run automatically; the rest wait for an "
+        "operator in the approval queue. You cannot approve, reject or dispatch anything.",
+        empty=not data,
+    )
+
+
 _NEW_TOOLS = {
     "search_frame_captions": search_frame_captions,
     "get_video_summary": get_video_summary,
@@ -215,6 +250,7 @@ _NEW_TOOLS = {
     "search_patrol_alerts": search_patrol_alerts,
     "get_patrol_entities": get_patrol_entities,
     "get_patrol_summary": get_patrol_summary,
+    "get_patrol_actions": get_patrol_actions,
 }
 
 _NEW_SCHEMAS: list[dict[str, Any]] = [
@@ -313,7 +349,7 @@ _NEW_SCHEMAS: list[dict[str, Any]] = [
                 "type": "object",
                 "properties": {
                     "run_id": {"type": "string"},
-                    "category": {"type": "string", "enum": ["person", "vehicle", "object", "hazard"]},
+                    "category": {"type": "string", "enum": ["person", "vehicle", "object", "hazard", "access"]},
                 },
             },
         },
@@ -324,6 +360,24 @@ _NEW_SCHEMAS: list[dict[str, Any]] = [
             "name": "get_patrol_summary",
             "description": "Property patrol: day summary, key events and recommendations.",
             "parameters": {"type": "object", "properties": {"run_id": {"type": "string"}}},
+        },
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "get_patrol_actions",
+            "description": (
+                "Property patrol: drone and notification responses proposed for each alert (fly to "
+                "a spot, spotlight, loudspeaker, record, return to dock, call the guard or police), "
+                "with status: pending operator approval, executed or rejected. Read-only."
+            ),
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "run_id": {"type": "string"},
+                    "status": {"type": "string", "enum": ["pending", "executed", "rejected"]},
+                },
+            },
         },
     },
 ]

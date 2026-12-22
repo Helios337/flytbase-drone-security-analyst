@@ -40,7 +40,7 @@ class SiteConfig:
     unattended_minutes: float = 10.0
     presence_gap_minutes: float = 15.0
     alert_cooldown_minutes: float = 60.0
-    low_battery_pct: float = 20.0
+    low_battery_pct: float = 25.0
     high_wind_mps: float = 12.0
     extra: dict[str, str] = field(default_factory=dict)
 

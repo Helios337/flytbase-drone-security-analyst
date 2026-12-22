@@ -9,48 +9,53 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import streamlit as st
 
-from lib import ai_status, api_post
+from lib import ai_status, api_post, page_header
 
-st.title("Ask the agent")
 status = ai_status()
-if status.get("llm_enabled"):
-    st.caption(
-        f"{status['agent_model']} with tool calls over the indexed patrol feed and the real video. "
-        "It remembers the conversation, links observations across time and cites what it used."
-    )
-else:
-    st.caption(
-        "Deterministic mode: an intent router over the same tools. Configure an OpenRouter key for the "
-        "LLM agent with multi-turn reasoning."
-    )
+page_header(
+    "Ask the agent",
+    status["agent_model"] if status.get("llm_enabled") else "Rule-based answers (no model key)",
+    "Ask about the patrol day or the drone video. The agent calls tools over the index, remembers the "
+    "conversation and cites the frames it used. It can read alerts and actions but cannot change them.",
+)
 
 state = st.session_state
 state.setdefault("agent_chat", [])
+state.setdefault("agent_pending", None)
+
+SUGGESTIONS = {
+    "Patrol day": [
+        "Show all truck events.",
+        "Was anyone loitering at the main gate around midnight?",
+        "Did the blue F150 visit more than once?",
+        "Is the person at 02:31 likely the one who climbed the fence?",
+        "What should I do first today?",
+    ],
+    "Real video": [
+        "Summarise the drone video in one sentence.",
+        "What happened between 100 and 115 seconds?",
+    ],
+}
+
+
+def _pick(key: str) -> None:
+    state["agent_pending"] = state[key]
+    state[key] = None
+
 
 scope_label = st.segmented_control(
-    "Focus", ["Auto", "Property patrol", "Real video"], default="Auto",
+    "Source", ["Auto", "Patrol day", "Real video"], default="Auto",
     help="Auto lets the agent pick the source from your question.",
 )
-scope = {"Property patrol": "patrol", "Real video": "video"}.get(scope_label or "Auto")
-
-suggestions = [
-    "What objects were seen today?",
-    "Show all truck events.",
-    "Was anyone loitering at the main gate around midnight?",
-    "Did the blue F150 visit more than once? When?",
-    "Summarise the patrol day and tell me what to do first.",
-    "Summarise the real drone video in one sentence.",
-    "What happened in the video between 100 and 115 seconds?",
-    "Is the person at 02:31 likely the one who climbed the fence?",
-]
-cols = st.columns(4)
-picked = None
-for i, text in enumerate(suggestions):
-    if cols[i % 4].button(text, key=f"s{i}", use_container_width=True):
-        picked = text
+scope = {"Patrol day": "patrol", "Real video": "video"}.get(scope_label or "Auto")
+for group, questions in SUGGESTIONS.items():
+    st.pills(f"Try a question: {group.lower()}", questions, selection_mode="single", key=f"sugg-{group}",
+             on_change=_pick, args=(f"sugg-{group}",))
+picked = state.pop("agent_pending", None)
+state["agent_pending"] = None
 
 for turn in state["agent_chat"]:
-    with st.chat_message(turn["role"], avatar="🧑" if turn["role"] == "user" else "🛰️"):
+    with st.chat_message(turn["role"], avatar=":material/person:" if turn["role"] == "user" else ":material/radar:"):
         st.markdown(turn["content"])
         if turn["role"] == "assistant":
             meta = turn.get("meta", {})
@@ -58,15 +63,15 @@ for turn in state["agent_chat"]:
                 with st.expander(f"{len(meta['citations'])} citation(s)"):
                     for citation in meta["citations"]:
                         st.markdown(f"- {citation}")
-            st.caption(f"{meta.get('provider', '')} · tools: {', '.join(dict.fromkeys(meta.get('tools', []))) or 'none'}")
+            st.caption(f"Answered by {meta.get('provider', '')} · tools used: {', '.join(dict.fromkeys(meta.get('tools', []))) or 'none'}")
 
 question = st.chat_input("Ask about the patrol day or the drone video...") or picked
 if question:
     history = [{"role": t["role"], "content": t["content"]} for t in state["agent_chat"]][-12:]
     state["agent_chat"].append({"role": "user", "content": question})
-    with st.chat_message("user", avatar="🧑"):
+    with st.chat_message("user", avatar=":material/person:"):
         st.markdown(question)
-    with st.chat_message("assistant", avatar="🛰️"), st.spinner("Querying the index..."):
+    with st.chat_message("assistant", avatar=":material/radar:"), st.spinner("Calling tools over the index..."):
         try:
             result = api_post("/api/agent/chat", {"message": question, "history": history, "scope": scope})
         except Exception as exc:  # noqa: BLE001

@@ -186,7 +186,7 @@ def test_full_day_covers_every_rule_and_quiet_frames_stay_quiet():
     assert fired == {
         "after_hours_person", "loitering", "perimeter_breach", "vehicle_loitering",
         "drone_low_battery", "unattended_object", "fire_smoke", "repeat_vehicle",
-        "drone_high_wind",
+        "drone_high_wind", "open_gate_door",
     }
     quiet = [r for r in results if "clear at" in r.analysis]
     assert quiet and all(a.category == "safety" for r in quiet for a in r.alerts)

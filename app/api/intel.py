@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from datetime import datetime
-from typing import Annotated, Any
+from typing import Annotated, Any, Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Query
 from pydantic import BaseModel, Field
@@ -15,6 +15,7 @@ from app.database import repository
 from app.database.models import ScenarioRun
 from app.intelligence import video_intel
 from app.llm.client import get_llm
+from app.response import actions as response
 from app.scenario import store
 from app.scenario.site import DEFAULT_SITE
 
@@ -78,6 +79,12 @@ class IngestFrame(BaseModel):
     ts: datetime | None = None
     telemetry: dict[str, Any] | None = None
     use_llm: bool = Field(default=True, description="Use the LLM for perception when configured")
+
+
+class Decision(BaseModel):
+    decision: Literal["approve", "reject"]
+    operator: str = Field(default="operator", max_length=64)
+    note: str = Field(default="", max_length=500)
 
 
 def _run_or_404(session: Session, run_id: str):
@@ -241,3 +248,60 @@ def summarise(
     data = store.refresh_summary(session, run_id, get_llm(settings))
     session.commit()
     return {"run_id": run_id, "summary": data}
+
+
+# ---------------------------------------------------------------------------
+# Response actions: the operator approval queue
+# ---------------------------------------------------------------------------
+@router.get("/scenarios/{run_id}/actions")
+def list_actions(
+    run_id: str,
+    session: Annotated[Session, Depends(get_session)],
+    status: Literal["pending", "executed", "rejected"] | None = None,
+) -> dict[str, Any]:
+    _run_or_404(session, run_id)
+    rows = response.list_actions(session, run_id, status=status)
+    return {"run_id": run_id, "count": len(rows), "actions": [response.action_dict(a) for a in rows]}
+
+
+@router.post("/scenarios/{run_id}/actions/{action_id}/decision")
+def decide_action(
+    run_id: str,
+    action_id: int,
+    request: Decision,
+    session: Annotated[Session, Depends(get_session)],
+) -> dict[str, Any]:
+    """Approve (and dispatch through the adapter) or reject one pending action."""
+    _run_or_404(session, run_id)
+    try:
+        action = response.decide(
+            session, run_id, action_id, request.decision, operator=request.operator, note=request.note
+        )
+    except KeyError as exc:
+        raise HTTPException(status_code=404, detail="action not found") from exc
+    except ValueError as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
+    session.commit()
+    return response.action_dict(action)
+
+
+@router.post("/scenarios/{run_id}/actions/reset")
+def reset_actions(run_id: str, session: Annotated[Session, Depends(get_session)]) -> dict[str, Any]:
+    """Return every operator decision in the run to pending, to replay the demo."""
+    _run_or_404(session, run_id)
+    count = response.reset_decisions(session, run_id)
+    session.commit()
+    return {"run_id": run_id, "reset": count}
+
+
+# ---------------------------------------------------------------------------
+# Evaluation results (measured offline by `python -m app.evaluation`)
+# ---------------------------------------------------------------------------
+@router.get("/evaluation")
+def evaluation() -> dict[str, Any]:
+    from app.evaluation.__main__ import load_results  # noqa: PLC0415
+
+    results = load_results()
+    if not results:
+        raise HTTPException(status_code=404, detail="no evaluation results; run python -m app.evaluation")
+    return results

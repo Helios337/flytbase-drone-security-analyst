@@ -20,6 +20,10 @@ from app.scenario.perception import Observation
 from app.scenario.site import DEFAULT_SITE, SiteConfig
 
 SEVERITY_ORDER = ("info", "low", "medium", "high", "critical")
+# Bump when a rule changes what it raises, so stored demo runs are rebuilt.
+RULES_VERSION = "2"
+# Safety faults abort the patrol and send the drone home without waiting for an operator.
+AUTO_RETURN_RULES = ("drone_low_battery", "drone_high_wind")
 ORDINAL = {1: "1st", 2: "2nd", 3: "3rd"}
 
 
@@ -106,6 +110,7 @@ ACTION_PHRASE = {
     "left_behind": "left unattended",
     "active": "active",
     "subsiding": "subsiding",
+    "open": "open",
 }
 
 RECOMMENDATIONS = {
@@ -146,12 +151,17 @@ RECOMMENDATIONS = {
         "Possible fire at {location}: call the fire brigade, trigger the site alarm, and keep the "
         "drone overhead to guide responders."
     ),
+    "open_gate_door": (
+        "Send the night guard to {location} to check that nobody went through and to secure it. "
+        "Keep the drone over the opening with the spotlight on until it is closed."
+    ),
     "drone_low_battery": (
-        "Return the drone to the dock to recharge now; the next scheduled patrol covers the gap."
+        "The drone was sent back to the dock automatically (a safety action that needs no "
+        "approval). The next scheduled patrol covers the gap; check battery health if it recurs."
     ),
     "drone_high_wind": (
-        "Wind is above the safe patrol limit. Hold position at lower altitude or return to the "
-        "dock until it drops."
+        "The patrol was aborted and the drone returned to the dock automatically. Resume when the "
+        "wind drops back under the limit."
     ),
 }
 
@@ -392,19 +402,27 @@ class PatrolAnalyzer:
                     f"{observation.object_type.title()} reported in the frame.", category="safety",
                 )
 
+            if observation.category == "access" and observation.action == "open" and after_hours:
+                alert(
+                    "open_gate_door", "high" if restricted else "medium", key,
+                    f"{label} left open at {where} after hours, {at}.",
+                    f"{label} reported open at {at}; the site closes at {site.open_until:%H:%M}"
+                    + (" and this is a restricted area." if restricted else "."),
+                )
+
         # ---------------- drone safety rules (telemetry) ----------------
         battery = frame.telemetry.get("battery_pct")
         if isinstance(battery, (int, float)) and battery < site.low_battery_pct:
             alert(
                 "drone_low_battery", "high", "drone",
-                f"Drone battery low ({battery:.0f}%) at {where}, {at}.",
+                f"Drone battery low ({battery:.0f}%) at {where}, {at}; returning to dock.",
                 f"Battery {battery:.0f}% is below {site.low_battery_pct:.0f}%.", category="safety",
             )
         wind = frame.telemetry.get("wind_mps")
         if isinstance(wind, (int, float)) and wind > site.high_wind_mps:
             alert(
                 "drone_high_wind", "medium", "drone",
-                f"High wind {wind:.0f} m/s during patrol at {where}, {at}.",
+                f"High wind {wind:.0f} m/s at {where}, {at}; patrol aborted, returning to dock.",
                 f"Wind {wind:.0f} m/s exceeds {site.high_wind_mps:.0f} m/s.", category="safety",
             )
 

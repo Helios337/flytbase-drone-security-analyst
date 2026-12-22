@@ -12,9 +12,12 @@ import altair as alt
 import pandas as pd
 import streamlit as st
 
-from lib import SEVERITY_COLORS, alert_card, api_get, api_post, frame_card, hero
+from lib import SEVERITY_COLORS, SEVERITY_ORDER, alert_card, api_get, api_post, frame_card, hero, kpi_row, page_header
 
-st.title("Patrol index and alerts")
+page_header(
+    "Patrol index and alerts",
+    intro="Every frame, alert, action and remembered entity for a patrol run, searchable by time, object, colour, location and text.",
+)
 
 runs = api_get("/api/scenarios")["runs"]
 if not runs:
@@ -38,8 +41,8 @@ run = labels[st.selectbox("Patrol run", list(labels))]
 run_id = run["run_id"]
 day = datetime.fromisoformat(run["stats"]["start"]).date()
 
-tab_search, tab_alerts, tab_memory, tab_brief = st.tabs(
-    ["🔎 Frame index", "🚨 Alerts", "🧠 Memory", "📝 Day brief"]
+tab_search, tab_alerts, tab_actions, tab_memory, tab_brief = st.tabs(
+    ["Frame index", "Alerts", "Actions", "Memory", "Day brief"]
 )
 
 # ---------------------------------------------------------------------------
@@ -75,15 +78,9 @@ with tab_search:
     by_frame: dict[int, list] = {}
     for alert in alerts:
         by_frame.setdefault(alert["frame_id"], []).append(alert)
-    st.markdown(f"**{len(frames)} frame(s)** match.")
+    st.markdown(f"**{len(frames)}** frame(s) match.")
     for frame in frames:
-        frame_card(frame, by_frame.get(frame["frame_id"]))
-        for alert in by_frame.get(frame["frame_id"], []):
-            st.markdown(
-                f"&nbsp;&nbsp;&nbsp;↳ <span style='color:{SEVERITY_COLORS[alert['severity']]}'>"
-                f"**{alert['severity'].upper()}**</span> {alert['message']}",
-                unsafe_allow_html=True,
-            )
+        frame_card(frame, by_frame.get(frame["frame_id"]), show_alerts=True)
 
 # ---------------------------------------------------------------------------
 with tab_alerts:
@@ -91,19 +88,24 @@ with tab_alerts:
     if alerts:
         frame = pd.DataFrame(alerts)
         frame["ts"] = pd.to_datetime(frame["ts"])
+        frame["rule"] = frame["rule_key"].str.replace("_", " ")
+        present = [sev for sev in SEVERITY_ORDER if sev in set(frame["severity"])]
         chart = (
             alt.Chart(frame)
-            .mark_circle(size=220, opacity=0.9)
+            .mark_circle(size=150, opacity=1, stroke="#0E1116", strokeWidth=2)
             .encode(
-                x=alt.X("ts:T", title="Time of day", axis=alt.Axis(format="%H:%M")),
-                y=alt.Y("rule_key:N", title=None, sort="-x"),
+                x=alt.X("ts:T", title="Time of day", axis=alt.Axis(format="%H:%M", tickCount=12)),
+                y=alt.Y("rule:N", title=None, sort=alt.EncodingSortField("ts", op="min")),
                 color=alt.Color(
-                    "severity:N",
-                    scale=alt.Scale(domain=list(SEVERITY_COLORS)[:5], range=list(SEVERITY_COLORS.values())[:5]),
+                    "severity:N", title="Severity",
+                    scale=alt.Scale(domain=present, range=[SEVERITY_COLORS[sev] for sev in present]),
+                    legend=alt.Legend(orient="top", direction="horizontal"),
                 ),
-                tooltip=["time", "severity", "message", "recommendation"],
+                tooltip=[alt.Tooltip("time:N", title="Time"), alt.Tooltip("severity:N", title="Severity"),
+                         alt.Tooltip("message:N", title="Alert"),
+                         alt.Tooltip("recommendation:N", title="Recommended")],
             )
-            .properties(height=280)
+            .properties(height=320)
         )
         st.altair_chart(chart, use_container_width=True)
     a, b = st.columns(2)
@@ -120,6 +122,68 @@ with tab_alerts:
         alert_card(alert)
 
 # ---------------------------------------------------------------------------
+with tab_actions:
+    st.caption(
+        "Audit log of every proposed response: who or what decided it, and the command the dispatch "
+        "adapter sent. Commands are simulated; a live adapter would send the same payloads."
+    )
+    actions = api_get(f"/api/scenarios/{run_id}/actions")["actions"]
+    if actions:
+        counts = pd.Series([a["status"] for a in actions]).value_counts()
+        kpi_row(
+            [
+                ("Proposed", len(actions), "across all alerts"),
+                ("Ran automatically", sum(1 for a in actions if a["status"] == "executed" and not a["requires_approval"]),
+                 "safety and passive capture"),
+                ("Approved", sum(1 for a in actions if a["status"] == "executed" and a["requires_approval"]),
+                 "dispatched after a decision"),
+                ("Waiting", int(counts.get("pending", 0)), "need an operator"),
+                ("Rejected", int(counts.get("rejected", 0)), "not sent"),
+            ]
+        )
+        st.write("")
+        def dispatched(action: dict) -> str:
+            command = action.get("command") or {}
+            result = action.get("result") or {}
+            if not command:
+                return ""
+            name = command.get("command") or f"{command.get('channel', 'message')} message"
+            bits = [name]
+            if "duration_s" in command:
+                bits.append(f"{command['duration_s']} s")
+            if "eta_s" in result:
+                bits.append(f"ETA {result['eta_s']} s")
+            bits.append(result.get("ack", ""))
+            return " · ".join(b for b in bits if b)
+
+        STATUS_TEXT = {"pending": "Waiting", "executed": "Done", "rejected": "Rejected"}
+        st.dataframe(
+            pd.DataFrame(
+                [
+                    {
+                        "Time": a["time"],
+                        "Action": a["title"],
+                        "Status": STATUS_TEXT.get(a["status"], a["status"]),
+                        "Decided by": a["decided_by"] or ("awaiting operator" if a["status"] == "pending" else ""),
+                        "Dispatched (simulated)": dispatched(a),
+                    }
+                    for a in actions
+                ]
+            ),
+            hide_index=True,
+            use_container_width=True,
+            column_config={
+                "Time": st.column_config.TextColumn(width=60),
+                "Action": st.column_config.TextColumn(width=330),
+                "Status": st.column_config.TextColumn(width=85),
+                "Decided by": st.column_config.TextColumn(width=180),
+                "Dispatched (simulated)": st.column_config.TextColumn(width=280),
+            },
+        )
+    else:
+        st.caption("No actions in this run yet.")
+
+# ---------------------------------------------------------------------------
 with tab_memory:
     st.caption(
         "What the agent remembers across the whole run. Vehicles are matched by description "
@@ -130,15 +194,15 @@ with tab_memory:
         pd.DataFrame(
             [
                 {
-                    "entity": e["label"],
-                    "type": e["category"],
-                    "sightings": e["sightings"],
-                    "visits": e["visits"] or "",
-                    "visit times": ", ".join(e["visit_times"]),
-                    "first seen": e["first_seen"][11:16],
-                    "last seen": e["last_seen"][11:16],
-                    "locations": ", ".join(e["locations"]),
-                    "key": e["entity_key"],
+                    "Entity": e["label"],
+                    "Type": e["category"],
+                    "Sightings": e["sightings"],
+                    "Visits": e["visits"] or "",
+                    "Visit times": ", ".join(e["visit_times"]),
+                    "First seen": e["first_seen"][11:16],
+                    "Last seen": e["last_seen"][11:16],
+                    "Locations": ", ".join(e["locations"]),
+                    "Key": e["entity_key"],
                 }
                 for e in memory
             ]

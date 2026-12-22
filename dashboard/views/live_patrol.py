@@ -20,12 +20,13 @@ import httpx
 import pandas as pd
 import streamlit as st
 
-from lib import SEVERITY_ICONS, ai_status, alert_card, api_get, api_post, api_url, frame_card
+from lib import SEVERITY_ICONS, ai_status, alert_card, api_get, api_post, api_url, approval_queue, frame_card, page_header
 
-st.title("Live patrol feed")
-st.caption(
-    "Simulated drone frames arrive as text descriptions with telemetry, the input format the brief "
-    "specifies. Each one goes through perception → memory → rules → alerts in real time."
+page_header(
+    "Live patrol feed",
+    "Simulated frames, real pipeline",
+    "Drone frames arrive as text descriptions with telemetry, the input format the brief specifies. "
+    "Each frame goes through perception, memory and rules as it arrives. Play the scripted day or send your own.",
 )
 
 site = api_get("/api/site")
@@ -87,9 +88,9 @@ with controls:
     c1, c2, c3, c4 = st.columns([1.6, 1.6, 2.2, 1.2], vertical_alignment="bottom")
     with c1:
         play = st.button(
-            "▶ Play day" if state["live_cursor"] == 0 else "▶ Resume",
+            "Play the day" if state["live_cursor"] == 0 else "Resume",
             help="Stream the scripted 24-hour patrol, one frame at a time",
-            type="primary", use_container_width=True,
+            type="primary", use_container_width=True, icon=":material/play_arrow:",
             disabled=state["live_cursor"] >= len(template),
         )
     with c2:
@@ -113,21 +114,36 @@ with side_col:
 
 
 def render() -> None:
+    if state["live_run"]:
+        # Fresh from the API so action chips reflect approvals made since the last frame.
+        state["live_alerts"] = api_get(f"/api/scenarios/{state['live_run']}/alerts")["alerts"]
     progress_box.caption(
         f"Run `{state['live_run'] or 'not started'}` · {state['live_cursor']}/{len(template)} scripted frames sent · "
         f"{len(state['live_alerts'])} alerts · perception: "
         f"{'LLM for injected frames, parser for the script' if llm_on else 'deterministic parser'}"
     )
-    with feed_box.container(height=640, border=False):
+    # Fixed height only once there is something to scroll, so an empty feed does not push the form away.
+    height = 640 if state["live_frames"] else "content"
+    with feed_box.container(height=height, border=False):
         if not state["live_frames"]:
-            st.info("Press Play to stream the scripted 24-hour patrol, or inject a frame below.")
+            st.caption("Nothing sent yet. Play the scripted day, or send your own frame below.")
         for frame in reversed(state["live_frames"][-60:]):
             frame_card(frame, frame.get("_alerts"))
-    with alert_box.container(height=640, border=False):
+    with alert_box.container(height=height, border=False):
         if not state["live_alerts"]:
             st.caption("No alerts yet. Quiet frames stay quiet.")
         for alert in reversed(state["live_alerts"]):
             alert_card(alert)
+
+
+def announce(alerts: list[dict]) -> None:
+    """Toast each new alert, and any action that ran on its own (return to dock, recording)."""
+    for alert in alerts:
+        st.toast(f"{alert['time']} · {alert['message']}", icon=SEVERITY_ICONS.get(alert["severity"], ":material/warning:"))
+        for action in alert.get("actions") or []:
+            if action["status"] == "executed" and not action["requires_approval"] and \
+                    action["action_type"] == "return_to_dock":
+                st.toast(f"Safety action ran automatically: {action['title']}", icon=":material/flight_land:")
 
 
 def play_from_cursor(limit: int | None = None) -> None:
@@ -142,8 +158,7 @@ def play_from_cursor(limit: int | None = None) -> None:
             break
         state["live_cursor"] += 1
         sent += 1
-        for alert in body["alerts"]:
-            st.toast(f"{alert['time']} · {alert['message']}", icon=SEVERITY_ICONS.get(alert["severity"], "⚠️"))
+        announce(body["alerts"])
         render()
         if limit is None:
             time.sleep(delay)
@@ -180,7 +195,7 @@ last_ts = (
 )
 choice = st.selectbox("Scenario", list(presets))
 text, place, clock = presets[choice]
-with st.form("inject", border=True):
+with st.form("inject", border=True, enter_to_submit=False):
     description = st.text_area("Frame description", value=text, placeholder="e.g. Two people in hi-vis jackets climbing the north fence")
     a, b, c, d = st.columns([1.4, 1, 1, 1])
     with a:
@@ -212,12 +227,23 @@ if submitted:
             ts += timedelta(days=1)
         try:
             body = send(description, locations.get(where), ts, {"battery_pct": float(battery), "wind_mps": float(wind)}, use_llm)
-            for alert in body["alerts"]:
-                st.toast(f"{alert['time']} · {alert['message']}", icon=SEVERITY_ICONS.get(alert["severity"], "⚠️"))
+            announce(body["alerts"])
             st.success("Logged: " + " ".join(body["logs"]) if body["logs"] else "Frame stored: nothing detected.")
             render()
         except RuntimeError as exc:
             st.error(f"Rejected: {exc}")
+
+# ---------------------------------------------------------------------------
+# Approval queue
+# ---------------------------------------------------------------------------
+if state["live_run"] and state["live_alerts"]:
+    st.divider()
+    st.subheader("Approval queue")
+    st.caption(
+        "Actions proposed for this session's alerts. Return to dock and recording already ran; the rest "
+        "wait for you. Approved commands go through the mock dispatch adapter."
+    )
+    approval_queue(state["live_run"], key="live")
 
 # ---------------------------------------------------------------------------
 # Memory

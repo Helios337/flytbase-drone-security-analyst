@@ -2,20 +2,22 @@
 
 from __future__ import annotations
 
+import html
 import sys
+import textwrap
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import streamlit as st
 
-from lib import SEVERITY_COLORS, api_get, api_url, hero, pick_video, tag, videos_or_warn
+from lib import SEVERITY_COLORS, api_get, api_url, hero, page_header, pick_video, tag, videos_or_warn
 
-st.title("Video intelligence")
-st.caption(
-    "A vision-language model captions keyframes every 5 s and every evidence frame, grounded in the "
-    "detector's counts and the drone telemetry for that frame. Captions roll up into per-minute "
-    "summaries that carry context forward, then into one brief for the whole video."
+page_header(
+    "Video intelligence",
+    "Real footage · AirLock+ DJI_1002",
+    "A vision-language model captions a keyframe every 5 s and every evidence frame, told what the detector "
+    "counted and the drone's telemetry. Captions roll up into per-minute summaries, then one brief.",
 )
 
 videos = videos_or_warn()
@@ -29,29 +31,32 @@ if not insights.get("available"):
     )
 else:
     brief = insights.get("brief") or {}
-    hero("One-sentence summary", insights["one_sentence"], f"Model: {insights['model']}")
+    hero(f"One-sentence summary by {insights['model']}", insights["one_sentence"])
+    if brief.get("objects_seen"):
+        st.markdown(
+            '<div class="meta" style="margin:-.6rem 0 1rem">Objects seen&nbsp; '
+            + "".join(tag(item) for item in brief["objects_seen"]) + "</div>",
+            unsafe_allow_html=True,
+        )
     if brief.get("overview"):
-        st.write(brief["overview"])
-    a, b, c = st.columns(3)
+        st.markdown(f'<div style="max-width:80ch;color:#A7B0BD">{html.escape(brief["overview"])}</div>',
+                    unsafe_allow_html=True)
+    st.write("")
+    a, b = st.columns(2, gap="large")
     with a:
         st.subheader("Observations")
-        for item in brief.get("key_observations", []):
-            st.markdown(f"- {item}")
+        st.markdown("\n".join(f"- {item}" for item in brief.get("key_observations", [])))
     with b:
-        st.subheader("Objects seen")
-        for item in brief.get("objects_seen", []):
-            st.markdown(f"- {item}")
-    with c:
         st.subheader("Recommendations")
-        for item in brief.get("recommendations", []):
-            st.markdown(f"- {item}")
+        st.markdown("\n".join(f"- {item}" for item in brief.get("recommendations", [])))
     if brief.get("security_assessment"):
         st.info(brief["security_assessment"], icon=":material/shield:")
 
     st.subheader("Rolling context, minute by minute")
     st.caption("Each segment was written with the previous segment's summary as memory.")
     for segment in insights.get("segments", []):
-        title = f"t = {segment['start_s']:.0f}-{segment['end_s']:.0f} s · {segment['summary'][:110]}"
+        title = (f"{segment['start_s']:.0f}-{segment['end_s']:.0f} s · "
+                 + textwrap.shorten(segment["summary"], width=96, placeholder="..."))
         with st.expander(title):
             st.write(segment["summary"])
             for note in segment.get("notable", []):

@@ -11,9 +11,13 @@ import httpx
 import pandas as pd
 import streamlit as st
 
-from lib import api_get, api_post, api_url, hhmmss, pick_video, videos_or_warn
+from lib import api_get, api_post, api_url, hhmmss, page_header, pick_video, videos_or_warn
 
-st.title("Events and alerts")
+page_header(
+    "Rule events",
+    "Real footage",
+    "Events the deterministic rule engine raised on the real video, with the rule, zone and evidence frames behind each.",
+)
 
 videos = videos_or_warn()
 video_id = pick_video(videos)
@@ -51,13 +55,13 @@ if not events:
 table = pd.DataFrame(
     [
         {
-            "event": e["event_id"],
-            "type": e["event_type"],
-            "severity": e["severity"],
-            "start (s)": round(e["start_pts_s"], 2),
-            "end (s)": round(e["end_pts_s"], 2),
-            "frames": f"{e['first_frame_index']}-{e['last_frame_index']}",
-            "status": e["status"],
+            "Event": e["event_id"],
+            "Type": e["event_type"],
+            "Severity": e["severity"],
+            "Start (s)": round(e["start_pts_s"], 2),
+            "End (s)": round(e["end_pts_s"], 2),
+            "Frames": f"{e['first_frame_index']}-{e['last_frame_index']}",
+            "Status": e["status"],
         }
         for e in events
     ]
@@ -95,11 +99,13 @@ with meta_right:
             f"Rule `{rule['rule_key']}` v{rule['version']} ({rule['rule_type']}, "
             f"severity {rule['severity']}, {'enabled' if rule['enabled'] else 'disabled'})."
         )
-        st.json(rule["params"], expanded=False)
+        with st.expander("Rule parameters"):
+            st.json(rule["params"])
     if zone:
         st.write(
-            f"Zone `{zone['zone_id']}` in {zone['space']} space, operator assumption: "
-            f"{zone['is_assumption']}. {zone['description']}"
+            f"Zone `{zone['zone_id']}` in {zone['space']} space"
+            + (", set by the operator rather than the dataset. " if zone["is_assumption"] else ". ")
+            + zone["description"]
         )
     if alert:
         st.write(f"Alert {alert['alert_id']} - {alert['status']}: {alert['headline']}")
@@ -114,10 +120,10 @@ evidence = detail.get("evidence", [])
 if not evidence:
     st.caption("No evidence frames stored for this event.")
 else:
-    columns = st.columns(min(3, len(evidence)))
+    columns = st.columns(max(2, min(3, len(evidence))), gap="medium")
     for position, item in enumerate(evidence):
         with columns[position % len(columns)]:
-            st.write(f"Frame {item['frame_index']} at {item['pts_s']:.2f}s")
+            st.caption(f"Frame {item['frame_index']} at {item['pts_s']:.2f} s")
             if item.get("url"):
                 try:
                     response = httpx.get(api_url(item["url"]), timeout=30)

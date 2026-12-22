@@ -8,6 +8,7 @@ lose memory. At larger scale the same state would live in a cache keyed by run.
 
 from __future__ import annotations
 
+import hashlib
 import logging
 import uuid
 from collections import Counter
@@ -15,18 +16,21 @@ from datetime import datetime
 from typing import Any
 
 from sqlalchemy import delete, func, select, text
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, selectinload
 
-from app.database.models import ScenarioAlert, ScenarioDetection, ScenarioFrame, ScenarioRun
+from app.database.models import ScenarioAction, ScenarioAlert, ScenarioDetection, ScenarioFrame, ScenarioRun
 from app.llm.client import LLMClient, LLMError
-from app.scenario.analyzer import SEVERITY_ORDER, FrameInput, FrameResult, PatrolAnalyzer, hhmm
-from app.scenario.perception import Observation, extract_with_llm, parse_description
+from app.response.actions import action_dict, propose_actions
+from app.scenario.analyzer import RULES_VERSION, SEVERITY_ORDER, FrameInput, FrameResult, PatrolAnalyzer, hhmm
+from app.scenario.perception import PERCEPTION_VERSION, Observation, extract_with_llm, parse_description
 from app.scenario.site import DEFAULT_SITE
-from app.scenario.template import build_frames
+from app.scenario.template import SCRIPT, build_frames
 
 logger = logging.getLogger(__name__)
 
 DEMO_RUN_ID = "patrol_demo_day"
+# Changes whenever the scripted day or the rules change, so a stored demo is rebuilt.
+TEMPLATE_VERSION = hashlib.sha1(f"{SCRIPT!r}|{RULES_VERSION}|{PERCEPTION_VERSION}".encode()).hexdigest()[:12]
 
 
 # ---------------------------------------------------------------------------
@@ -101,8 +105,9 @@ def _persist(session: Session, run_id: str, result: FrameResult, source: str) ->
                 visit_no=detection.visit_no,
             )
         )
+    alert_rows: list[ScenarioAlert] = []
     for alert in result.alerts:
-        session.add(
+        alert_rows.append(
             ScenarioAlert(
                 run_id=run_id,
                 frame_id=row.id,
@@ -117,7 +122,10 @@ def _persist(session: Session, run_id: str, result: FrameResult, source: str) ->
                 recommendation=alert.recommendation,
             )
         )
+    session.add_all(alert_rows)
     session.flush()
+    for alert_row in alert_rows:
+        propose_actions(session, alert_row)
     return row
 
 
@@ -137,12 +145,13 @@ def create_run(session: Session, name: str, *, source: str = "live", run_id: str
 def ensure_demo_run(session: Session, *, rebuild: bool = False) -> ScenarioRun:
     """Create the scripted patrol day once. Idempotent."""
     run = session.get(ScenarioRun, DEMO_RUN_ID)
-    if run is not None and not rebuild:
+    if run is not None and not rebuild and run.template_version == TEMPLATE_VERSION:
         return run
     if run is not None:
         session.delete(run)
         session.flush()
     run = create_run(session, "Patrol day 2026-12-21", source="template", run_id=DEMO_RUN_ID)
+    run.template_version = TEMPLATE_VERSION
     analyzer = PatrolAnalyzer(DEFAULT_SITE)
     for frame in build_frames():
         result = analyzer.process(frame, parse_description(frame.description))
@@ -205,6 +214,7 @@ def ingest_frame(
 
 
 def reset_run(session: Session, run_id: str) -> None:
+    session.execute(delete(ScenarioAction).where(ScenarioAction.run_id == run_id))
     session.execute(delete(ScenarioFrame).where(ScenarioFrame.run_id == run_id))
     session.execute(delete(ScenarioAlert).where(ScenarioAlert.run_id == run_id))
     session.flush()
@@ -293,7 +303,9 @@ def list_alerts(
     end: datetime | None = None,
     limit: int = 200,
 ) -> list[ScenarioAlert]:
-    statement = select(ScenarioAlert).where(ScenarioAlert.run_id == run_id)
+    statement = (
+        select(ScenarioAlert).where(ScenarioAlert.run_id == run_id).options(selectinload(ScenarioAlert.actions))
+    )
     if severity:
         if severity in SEVERITY_ORDER:
             statement = statement.where(
@@ -327,6 +339,11 @@ def run_stats(session: Session, run_id: str) -> dict[str, Any]:
     span = session.execute(
         select(func.min(ScenarioFrame.ts), func.max(ScenarioFrame.ts)).where(ScenarioFrame.run_id == run_id)
     ).one()
+    actions = session.execute(
+        select(ScenarioAction.status, func.count(ScenarioAction.id))
+        .where(ScenarioAction.run_id == run_id)
+        .group_by(ScenarioAction.status)
+    ).all()
     return {
         "frames": frames,
         "detections_by_type": [
@@ -334,6 +351,7 @@ def run_stats(session: Session, run_id: str) -> dict[str, Any]:
         ],
         "alerts_by_severity": {s: int(n) for s, n in alerts},
         "alerts": sum(int(n) for _, n in alerts),
+        "actions_by_status": {status: int(n) for status, n in actions},
         "start": span[0].isoformat() if span[0] else None,
         "end": span[1].isoformat() if span[1] else None,
     }
@@ -458,8 +476,8 @@ def detection_dict(detection: ScenarioDetection) -> dict[str, Any]:
     }
 
 
-def alert_dict(alert: ScenarioAlert) -> dict[str, Any]:
-    return {
+def alert_dict(alert: ScenarioAlert, *, include_actions: bool = True) -> dict[str, Any]:
+    data = {
         "alert_id": alert.id,
         "run_id": alert.run_id,
         "frame_id": alert.frame_id,
@@ -475,6 +493,9 @@ def alert_dict(alert: ScenarioAlert) -> dict[str, Any]:
         "recommendation": alert.recommendation,
         "status": alert.status,
     }
+    if include_actions:
+        data["actions"] = [action_dict(a) for a in alert.actions]
+    return data
 
 
 def run_dict(run: ScenarioRun) -> dict[str, Any]:

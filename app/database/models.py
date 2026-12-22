@@ -476,6 +476,8 @@ class ScenarioRun(Base):
     status: Mapped[str] = mapped_column(String(16), default="ready")
     summary: Mapped[str] = mapped_column(Text, default="")
     summary_data: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict)
+    # Script and rules version a template run was built from; a mismatch triggers a rebuild.
+    template_version: Mapped[str] = mapped_column(String(32), default="", server_default="")
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
 
     frames: Mapped[list["ScenarioFrame"]] = relationship(
@@ -557,6 +559,40 @@ class ScenarioAlert(Base):
     recommendation: Mapped[str] = mapped_column(Text, default="")
     status: Mapped[str] = mapped_column(String(16), default="open")
 
+    actions: Mapped[list["ScenarioAction"]] = relationship(
+        back_populates="alert", cascade="all, delete-orphan", order_by="ScenarioAction.id"
+    )
+
+
+class ScenarioAction(Base):
+    """A drone or notification response proposed for one alert.
+
+    Safety actions (return to dock) run at once. Everything that affects people,
+    leaves the system or changes the flight plan waits for an operator decision.
+    `command` is the payload the dispatch adapter sent; `result` is its reply.
+    """
+
+    __tablename__ = "scenario_actions"
+    __table_args__ = (Index("ix_scenario_actions_run_status", "run_id", "status"),)
+
+    id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)
+    run_id: Mapped[str] = mapped_column(ForeignKey("scenario_runs.id", ondelete="CASCADE"), index=True)
+    alert_id: Mapped[int] = mapped_column(ForeignKey("scenario_alerts.id", ondelete="CASCADE"), index=True)
+    ts: Mapped[datetime] = mapped_column(DateTime(timezone=False))
+    action_type: Mapped[str] = mapped_column(String(32))
+    title: Mapped[str] = mapped_column(String(160), default="")
+    params: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict)
+    requires_approval: Mapped[bool] = mapped_column(Boolean, default=True)
+    # pending | executed | rejected
+    status: Mapped[str] = mapped_column(String(16), default="pending")
+    command: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict)
+    result: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict)
+    decided_by: Mapped[str] = mapped_column(String(64), default="")
+    decided_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    note: Mapped[str] = mapped_column(Text, default="")
+
+    alert: Mapped[ScenarioAlert] = relationship(back_populates="actions")
+
 
 __all__ = [
     "Alert",
@@ -566,6 +602,7 @@ __all__ = [
     "EventEvidence",
     "Frame",
     "FrameCaption",
+    "ScenarioAction",
     "ScenarioAlert",
     "ScenarioDetection",
     "ScenarioFrame",

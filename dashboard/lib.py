@@ -7,6 +7,7 @@ reads PostgreSQL. It never invents counts or demo rows.
 from __future__ import annotations
 
 from functools import lru_cache
+from pathlib import Path
 from typing import Any
 
 import cv2
@@ -63,14 +64,14 @@ def pick_video(videos: list[dict[str, Any]]) -> str:
     if not videos:
         st.warning("No video is registered yet. Run the register step first.")
         st.stop()
-    ids = [v["video_id"] for v in videos]
-    return st.selectbox("Video", ids, index=0)
+    labels = {v["video_id"]: video_label(v) for v in videos}
+    return st.selectbox("Video", list(labels), index=0, format_func=labels.get)
 
 
 def hhmmss(seconds: float | None) -> str:
     if seconds is None:
         return "unavailable"
-    total = int(round(seconds))
+    total = round(seconds)
     return f"{total // 3600:02d}:{(total % 3600) // 60:02d}:{total % 60:02d}"
 
 
@@ -128,50 +129,104 @@ def draw_overlay(image: np.ndarray, boxes: list[dict[str, Any]]) -> np.ndarray:
 
 # ---------------------------------------------------------------------------
 # Presentation helpers shared by every view.
+#
+# One graphite console: neutral surfaces, one signal blue for interaction, and the
+# status colours reserved for severity. Severity always pairs a colour mark with a
+# written label, so it never relies on colour alone.
 # ---------------------------------------------------------------------------
-SEVERITY_COLORS = {
-    "critical": "#EF4444",
-    "high": "#F97316",
-    "medium": "#EAB308",
-    "low": "#22C55E",
-    "info": "#64748B",
-    "none": "#64748B",
+INK = {
+    "bg": "#0E1116", "panel": "#161B22", "inset": "#11151B", "line": "#262D37",
+    "text": "#E6EAF0", "text2": "#A7B0BD", "text3": "#7F8A99", "accent": "#5B9BF8",
 }
-SEVERITY_ICONS = {"critical": "🚨", "high": "⚠️", "medium": "🔶", "low": "🟢", "info": "ℹ️"}
+SEVERITY_COLORS = {
+    "critical": "#DC3C3D",
+    "high": "#F18A59",
+    "medium": "#FBB315",
+    "low": "#0AAC23",
+    "info": "#7F8A99",
+    "none": "#7F8A99",
+}
+SEVERITY_ORDER = ["critical", "high", "medium", "low", "info"]
+SEVERITY_ICONS = {
+    "critical": ":material/error:", "high": ":material/warning:", "medium": ":material/info:",
+    "low": ":material/check_circle:", "info": ":material/info:",
+}
 
 _CSS = """
 <style>
-.block-container {padding-top: 2.2rem; max-width: 1400px;}
-h1 {font-weight: 800; letter-spacing: -0.02em;}
-.hero {background: linear-gradient(135deg, #0F2A44 0%, #111A2E 60%, #1B1340 100%);
-  border: 1px solid #1F2A44; border-radius: 16px; padding: 22px 26px; margin-bottom: 18px;}
-.hero .eyebrow {color: #22D3EE; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em;
-  text-transform: uppercase;}
-.hero .headline {font-size: 1.25rem; font-weight: 650; color: #F1F5F9; margin-top: 6px; line-height: 1.45;}
-.hero .sub {color: #94A3B8; font-size: 0.88rem; margin-top: 8px;}
-.kpi {background: #111A2E; border: 1px solid #1F2A44; border-radius: 14px; padding: 14px 16px;}
-.kpi .label {color: #94A3B8; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.08em;}
-.kpi .value {color: #F8FAFC; font-size: 1.7rem; font-weight: 750; margin-top: 2px;}
-.kpi .hint {color: #64748B; font-size: 0.76rem;}
-.card {background: #111A2E; border: 1px solid #1F2A44; border-radius: 14px; padding: 14px 16px;
-  margin-bottom: 10px;}
-.alert-card {border-left: 4px solid var(--sev); background: #111A2E; border-radius: 10px;
-  padding: 12px 14px; margin-bottom: 10px; border-top: 1px solid #1F2A44;
-  border-right: 1px solid #1F2A44; border-bottom: 1px solid #1F2A44;}
-.alert-card .top {display: flex; gap: 8px; align-items: center; flex-wrap: wrap;}
-.alert-card .msg {color: #F1F5F9; font-weight: 600; margin-top: 4px;}
-.alert-card .why {color: #94A3B8; font-size: 0.84rem; margin-top: 4px;}
-.alert-card .rec {color: #A5F3FC; font-size: 0.84rem; margin-top: 6px;}
-.pill {display: inline-block; padding: 1px 9px; border-radius: 999px; font-size: 0.72rem;
-  font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #0B1220;}
-.tag {display: inline-block; padding: 1px 8px; border-radius: 6px; font-size: 0.74rem;
-  background: #1E293B; color: #CBD5E1; margin-right: 4px;}
-.frame-card {background: #0E1628; border: 1px solid #1F2A44; border-radius: 12px; padding: 12px 14px;
+.block-container {padding-top: 2.4rem; padding-bottom: 4rem; max-width: 1320px;}
+h1 {letter-spacing: -0.02em;}
+h2, h3 {letter-spacing: -0.01em;}
+/* The accent is light, so primary buttons carry dark text (6.7:1). */
+[data-testid="stBaseButton-primary"], button[kind="primary"] {color: #0E1116 !important; font-weight: 600;}
+[data-testid="stBaseButton-primary"] p {color: #0E1116 !important;}
+[data-testid="stCaptionContainer"], .stCaption {color: #A7B0BD;}
+
+.page-head {display: flex; justify-content: space-between; align-items: baseline; gap: .5rem 2rem;
+  flex-wrap: wrap; margin: 0 0 1.1rem;}
+.page-head .title {font-size: 1.9rem; font-weight: 600; letter-spacing: -0.02em; color: #E6EAF0;
+  line-height: 1.2;}
+.page-head .scope {color: #A7B0BD; font-size: .92rem;}
+.page-intro {color: #A7B0BD; font-size: .95rem; max-width: 78ch; margin: -.35rem 0 1.4rem;}
+
+.brief {font-size: 1.2rem; line-height: 1.5; font-weight: 500; color: #E6EAF0; max-width: 72ch;
+  margin: 0 0 .35rem;}
+.brief-meta {color: #7F8A99; font-size: .85rem; margin: 0 0 1.3rem;}
+
+/* Hairlines come from each cell's right and bottom shadow, clipped at the frame, so an odd
+   last row leaves plain panel instead of a grey hole. */
+.stats {display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  background: #161B22; border: 1px solid #262D37; border-radius: 10px; overflow: hidden;
+  margin: 0 0 1.6rem;}
+.stat {padding: 12px 16px 13px; box-shadow: 1px 0 0 #262D37, 0 1px 0 #262D37;}
+.stat .label {color: #A7B0BD; font-size: .84rem;}
+.stat .value {color: #E6EAF0; font-size: 1.65rem; font-weight: 600; line-height: 1.25;
+  font-variant-numeric: tabular-nums; margin-top: 2px;}
+.stat .hint {color: #7F8A99; font-size: .78rem; margin-top: 1px;}
+
+.sev {display: inline-flex; align-items: center; gap: 6px; font-size: .8rem; font-weight: 600;
+  color: #E6EAF0; white-space: nowrap;}
+.sev i {width: 8px; height: 8px; border-radius: 2px; background: var(--sev); display: inline-block;}
+.tag {display: inline-block; padding: 1px 7px; border-radius: 6px; font-size: .76rem;
+  background: #11151B; border: 1px solid #262D37; color: #A7B0BD; margin-right: 4px;}
+.meta {color: #7F8A99; font-size: .8rem; font-variant-numeric: tabular-nums;}
+
+.alert {background: #161B22; border: 1px solid #262D37; border-left: 3px solid var(--sev);
+  border-radius: 8px; padding: 12px 14px; margin-bottom: 10px;}
+.alert .head {display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap;}
+.alert .msg {color: #E6EAF0; font-weight: 600; margin-top: 4px; line-height: 1.4;}
+.alert .why {color: #A7B0BD; font-size: .86rem; margin-top: 4px; line-height: 1.45;}
+.alert .rec {color: #E6EAF0; font-size: .86rem; margin-top: 6px; line-height: 1.45;}
+.alert .rec b, .q-why b {color: #A7B0BD; font-weight: 600;}
+
+.acts {margin: 9px 0 6px; display: flex; gap: 6px; flex-wrap: wrap;}
+.act {display: inline-flex; align-items: center; gap: 6px; padding: 2px 8px; border-radius: 6px;
+  font-size: .78rem; border: 1px solid #262D37; background: #11151B; color: #A7B0BD;}
+.act .ok {color: #0AAC23; font-weight: 700;}
+.act .wait {width: 7px; height: 7px; border-radius: 50%; background: #FBB315; display: inline-block;}
+.act em {font-style: normal; color: #7F8A99;}
+.act.no {color: #7F8A99; text-decoration: line-through;}
+
+.q-head {display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap;}
+.q-head .msg {color: #E6EAF0; font-weight: 600;}
+.q-why {color: #A7B0BD; font-size: .84rem; margin: 3px 0 2px; line-height: 1.45;}
+.q-act {color: #E6EAF0; font-size: .92rem; line-height: 1.35;}
+/* In a wrapping action row the text shrinks first; buttons only drop below it on narrow screens. */
+[data-testid="stElementContainer"]:has(.q-act) {flex: 1 1 180px !important; min-width: 0 !important;}
+
+.frame {background: #161B22; border: 1px solid #262D37; border-radius: 8px; padding: 11px 14px;
   margin-bottom: 8px;}
-.frame-card .meta {color: #64748B; font-size: 0.76rem;}
-.frame-card .raw {color: #CBD5E1; font-size: 0.9rem; margin-top: 4px;}
-.frame-card .analysis {color: #F1F5F9; font-size: 0.92rem; margin-top: 6px;}
-.muted {color: #94A3B8;}
+.frame.flag {border-left: 3px solid var(--sev);}
+.frame .seen, .frame .logged {display: grid; grid-template-columns: 3.6rem 1fr; gap: 8px;
+  margin-top: 4px; line-height: 1.45;}
+.frame .seen {color: #A7B0BD; font-size: .9rem;}
+.frame .logged {color: #E6EAF0; font-size: .92rem;}
+.frame .k {color: #7F8A99; font-size: .76rem; padding-top: 2px;}
+
+.ai-status {display: flex; gap: 9px; align-items: flex-start; padding: 10px 12px; border-radius: 8px;
+  border: 1px solid #262D37; background: #161B22; font-size: .86rem; color: #E6EAF0; line-height: 1.35;}
+.ai-status i {width: 8px; height: 8px; border-radius: 50%; margin-top: 6px; flex: none;}
+.ai-status span {color: #7F8A99; font-size: .78rem; display: block;}
 </style>
 """
 
@@ -187,59 +242,155 @@ def _esc(value: Any) -> str:
 
 
 def pill(severity: str) -> str:
-    color = SEVERITY_COLORS.get(severity, "#64748B")
-    return f'<span class="pill" style="background:{color}">{_esc(severity)}</span>'
+    """Severity as a colour mark plus its written name."""
+    color = SEVERITY_COLORS.get(severity, SEVERITY_COLORS["info"])
+    return f'<span class="sev" style="--sev:{color}"><i></i>{_esc(severity.capitalize())}</span>'
 
 
 def tag(text: str) -> str:
     return f'<span class="tag">{_esc(text)}</span>'
 
 
-def hero(eyebrow: str, headline: str, sub: str = "") -> None:
+def page_header(title: str, scope: str = "", intro: str = "") -> None:
+    """Page title with its scope on the same line, and an optional one-line explanation."""
     st.markdown(
-        f'<div class="hero"><div class="eyebrow">{_esc(eyebrow)}</div>'
-        f'<div class="headline">{_esc(headline)}</div>'
-        + (f'<div class="sub">{_esc(sub)}</div>' if sub else "")
-        + "</div>",
+        f'<div class="page-head"><div class="title">{_esc(title)}</div>'
+        + (f'<div class="scope">{_esc(scope)}</div>' if scope else "")
+        + "</div>"
+        + (f'<div class="page-intro">{_esc(intro)}</div>' if intro else ""),
+        unsafe_allow_html=True,
+    )
+
+
+def hero(context: str, headline: str, sub: str = "") -> None:
+    """A headline sentence with where it came from underneath."""
+    meta = " · ".join(part for part in (context, sub) if part)
+    st.markdown(
+        f'<div class="brief">{_esc(headline)}</div>'
+        + (f'<div class="brief-meta">{_esc(meta)}</div>' if meta else ""),
         unsafe_allow_html=True,
     )
 
 
 def kpi_row(items: list[tuple[str, Any, str]]) -> None:
-    columns = st.columns(len(items))
-    for column, (label, value, hint) in zip(columns, items):
-        column.markdown(
-            f'<div class="kpi"><div class="label">{_esc(label)}</div>'
-            f'<div class="value">{_esc(value)}</div><div class="hint">{_esc(hint)}</div></div>',
-            unsafe_allow_html=True,
-        )
+    """One strip of figures that wraps on narrow screens instead of squeezing."""
+    cells = "".join(
+        f'<div class="stat"><div class="label">{_esc(label)}</div>'
+        f'<div class="value">{_esc(value)}</div><div class="hint">{_esc(hint)}</div></div>'
+        for label, value, hint in items
+    )
+    st.markdown(f'<div class="stats">{cells}</div>', unsafe_allow_html=True)
+
+
+def _place(alert: dict[str, Any]) -> str:
+    return alert.get("location_name") or (alert.get("location") or "").replace("_", " ").capitalize()
 
 
 def alert_card(alert: dict[str, Any], *, show_recommendation: bool = True) -> None:
     severity = alert.get("severity", "info")
-    color = SEVERITY_COLORS.get(severity, "#64748B")
+    color = SEVERITY_COLORS.get(severity, SEVERITY_COLORS["info"])
     when = alert.get("time") or alert.get("when") or ""
-    location = alert.get("location_name") or (alert.get("location") or "").replace("_", " ").title()
-    category = alert.get("category", "")
+    rule = (alert.get("rule_key") or "").replace("_", " ")
+    meta = " · ".join(bit for bit in (when, _place(alert), f"{rule} rule" if rule else "") if bit)
     html = (
-        f'<div class="alert-card" style="--sev:{color}"><div class="top">{pill(severity)}'
-        + (tag(when) if when else "")
-        + (tag(location) if location else "")
-        + (tag(category) if category else "")
-        + (tag(alert["rule_key"]) if alert.get("rule_key") else "")
-        + f'</div><div class="msg">{_esc(alert.get("message") or alert.get("headline"))}</div>'
-        + (f'<div class="why">Why: {_esc(alert.get("reason"))}</div>' if alert.get("reason") else "")
+        f'<div class="alert" style="--sev:{color}"><div class="head">{pill(severity)}'
+        f'<span class="meta">{_esc(meta)}</span></div>'
+        f'<div class="msg">{_esc(alert.get("message") or alert.get("headline"))}</div>'
+        + (f'<div class="why">{_esc(alert.get("reason"))}</div>' if alert.get("reason") else "")
         + (
-            f'<div class="rec">➜ {_esc(alert.get("recommendation"))}</div>'
+            f'<div class="rec"><b>Recommended:</b> {_esc(alert.get("recommendation"))}</div>'
             if show_recommendation and alert.get("recommendation")
             else ""
         )
+        + action_chips(alert.get("actions") or [])
         + "</div>"
     )
     st.markdown(html, unsafe_allow_html=True)
 
 
-def frame_card(frame: dict[str, Any], alerts: list[dict[str, Any]] | None = None) -> None:
+def action_chips(actions: list[dict[str, Any]]) -> str:
+    """One chip per response action: done (automatic or approved), waiting, or rejected."""
+    if not actions:
+        return ""
+    chips = []
+    for action in actions:
+        title = _esc(action["title"])
+        if action["status"] == "executed":
+            who = "automatic" if not action["requires_approval"] else "approved"
+            chips.append(f'<span class="act"><b class="ok">✓</b>{title} <em>{who}</em></span>')
+        elif action["status"] == "pending":
+            chips.append(f'<span class="act"><i class="wait"></i>{title} <em>waiting</em></span>')
+        else:
+            chips.append(f'<span class="act no">{title}</span>')
+    return '<div class="acts">' + "".join(chips) + "</div>"
+
+
+def _dispatch_summary(action: dict[str, Any]) -> str:
+    command = action.get("command") or {}
+    result = action.get("result") or {}
+    name = command.get("command") or f"{command.get('channel', 'message')} message"
+    eta = f", ETA {result['eta_s']} s" if "eta_s" in result else ""
+    return f"{name}{eta} (simulated)"
+
+
+def _decide(run_id: str, action_id: int, decision: str, title: str) -> None:
+    try:
+        action = api_post(
+            f"/api/scenarios/{run_id}/actions/{action_id}/decision",
+            {"decision": decision, "operator": "dashboard operator"},
+        )
+    except httpx.HTTPStatusError as exc:
+        st.toast(f"Not sent: {exc.response.json().get('detail', exc)}", icon=":material/block:")
+        return
+    if decision == "approve":
+        st.toast(f"Sent: {title}. {_dispatch_summary(action)}", icon=":material/flight_takeoff:")
+    else:
+        st.toast(f"Rejected: {title}", icon=":material/do_not_disturb_on:")
+
+
+def approval_queue(run_id: str, *, key: str, max_alerts: int | None = None) -> int:
+    """Alerts with actions still waiting, most severe first: what happened, why, and the decision."""
+    alerts = api_get(f"/api/scenarios/{run_id}/alerts")["alerts"]
+    order = {name: i for i, name in enumerate(SEVERITY_ORDER)}
+    waiting = [a for a in alerts if any(x["status"] == "pending" for x in a.get("actions") or [])]
+    waiting.sort(key=lambda a: (order.get(a["severity"], 9), a["ts"]))
+    total = sum(1 for a in waiting for x in a["actions"] if x["status"] == "pending")
+    if not waiting:
+        st.caption("Nothing is waiting. Every proposed action was decided or ran automatically.")
+        return 0
+    for alert in waiting[:max_alerts] if max_alerts else waiting:
+        with st.container(border=True):
+            meta = " · ".join(bit for bit in (alert["time"], _place(alert)) if bit)
+            st.markdown(
+                f'<div class="q-head">{pill(alert["severity"])}<span class="meta">{_esc(meta)}</span></div>'
+                f'<div class="q-head"><span class="msg">{_esc(alert["message"])}</span></div>'
+                + (f'<div class="q-why">{_esc(alert["reason"])}</div>' if alert.get("reason") else "")
+                + action_chips([x for x in alert["actions"] if x["status"] != "pending"]),
+                unsafe_allow_html=True,
+            )
+            for action in alert["actions"]:
+                if action["status"] != "pending":
+                    continue
+                # A wrapping row: buttons sit beside the action on wide screens and drop under it,
+                # still side by side, on a phone.
+                row = st.container(horizontal=True, vertical_alignment="center", gap="small")
+                with row:
+                    st.markdown(f'<div class="q-act">{_esc(action["title"])}</div>', unsafe_allow_html=True,
+                                width="stretch")
+                    st.button(
+                        "Approve", key=f"{key}-ok-{action['action_id']}", type="primary", width="content",
+                        on_click=_decide, args=(run_id, action["action_id"], "approve", action["title"]),
+                    )
+                    st.button(
+                        "Reject", key=f"{key}-no-{action['action_id']}", width="content",
+                        on_click=_decide, args=(run_id, action["action_id"], "reject", action["title"]),
+                    )
+    return total
+
+
+def frame_card(
+    frame: dict[str, Any], alerts: list[dict[str, Any]] | None = None, *, show_alerts: bool = False
+) -> None:
     telemetry = frame.get("telemetry") or {}
     bits = [f"Frame {frame.get('frame_no')}", frame.get("time", ""), frame.get("location_name", "")]
     if telemetry.get("battery_pct") is not None:
@@ -249,17 +400,40 @@ def frame_card(frame: dict[str, Any], alerts: list[dict[str, Any]] | None = None
     if telemetry.get("wind_mps") is not None:
         bits.append(f"wind {telemetry['wind_mps']:.0f} m/s")
     if frame.get("perception_source") == "llm":
-        bits.append("perception: LLM")
+        bits.append("read by the LLM")
     worst = None
     for alert in alerts or []:
-        order = ["info", "low", "medium", "high", "critical"]
-        if worst is None or order.index(alert["severity"]) > order.index(worst):
+        if worst is None or SEVERITY_ORDER.index(alert["severity"]) < SEVERITY_ORDER.index(worst):
             worst = alert["severity"]
-    border = f"border-left: 4px solid {SEVERITY_COLORS[worst]};" if worst else ""
+    flag = f' flag" style="--sev:{SEVERITY_COLORS[worst]}' if worst else ""
     st.markdown(
-        f'<div class="frame-card" style="{border}"><div class="meta">{_esc(" · ".join(b for b in bits if b))}</div>'
-        f'<div class="raw">📷 {_esc(frame.get("description"))}</div>'
-        f'<div class="analysis">🧠 {_esc(frame.get("analysis"))}</div></div>',
+        f'<div class="frame{flag}"><div class="meta">{_esc(" · ".join(b for b in bits if b))}</div>'
+        f'<div class="seen"><span class="k">Drone</span><span>{_esc(frame.get("description"))}</span></div>'
+        f'<div class="logged"><span class="k">Agent</span><span>{_esc(frame.get("analysis"))}</span></div>'
+        + "".join(
+            f'<div class="logged"><span class="k">Alert</span><span>{pill(a["severity"])} {_esc(a["message"])}</span></div>'
+            for a in (alerts or []) if show_alerts
+        )
+        + "</div>",
+        unsafe_allow_html=True,
+    )
+
+
+def video_label(video: dict[str, Any]) -> str:
+    """'DJI_1002 · 6 min 30 s · 1080p' instead of an internal id."""
+    name = Path(video.get("relative_source_path") or video["video_id"]).stem.replace("_1080p", "")
+    seconds = round(video.get("duration_s") or 0)
+    return f"{name} · {seconds // 60} min {seconds % 60} s · {video.get('height', '')}p"
+
+
+def ai_status_box(status: dict[str, Any]) -> None:
+    if status.get("llm_enabled"):
+        dot, line, detail = "#0AAC23", "AI online", status.get("agent_model") or ""
+    else:
+        dot, line, detail = "#FBB315", "AI offline", "Rule-based answers only"
+    st.markdown(
+        f'<div class="ai-status"><i style="background:{dot}"></i><div>{_esc(line)}'
+        f'<span>{_esc(detail)}</span></div></div>',
         unsafe_allow_html=True,
     )
 

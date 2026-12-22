@@ -10,9 +10,13 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import pandas as pd
 import streamlit as st
 
-from lib import api_get, draw_overlay, hhmmss, pick_video, read_frame, videos_or_warn
+from lib import api_get, draw_overlay, hhmmss, page_header, pick_video, read_frame, videos_or_warn
 
-st.title("Frame explorer")
+page_header(
+    "Frame explorer",
+    "Real footage",
+    "Any source frame with the detector's boxes, the tracks through it and the telemetry row it was joined to.",
+)
 
 videos = videos_or_warn()
 video_id = pick_video(videos)
@@ -99,13 +103,13 @@ with tab_det:
             pd.DataFrame(
                 [
                     {
-                        "class": d["class_name"],
-                        "confidence": round(d["confidence"], 3),
+                        "Class": d["class_name"],
+                        "Confidence": round(d["confidence"], 3),
                         "x1": round(d["bbox"]["x1"], 1),
                         "y1": round(d["bbox"]["y1"], 1),
                         "x2": round(d["bbox"]["x2"], 1),
                         "y2": round(d["bbox"]["y2"], 1),
-                        "model": d["model_name"],
+                        "Model": d["model_name"],
                     }
                     for d in detections
                 ]
@@ -123,12 +127,12 @@ with tab_tracks:
             pd.DataFrame(
                 [
                     {
-                        "track_id": t["track_id"],
-                        "class": t["class_name"],
-                        "confidence": round(t["confidence"], 3),
-                        "drone lat": t["drone_lat"],
-                        "drone lon": t["drone_lon"],
-                        "drone alt (m)": t["drone_altitude_m"],
+                        "Track": t["track_id"],
+                        "Class": t["class_name"],
+                        "Confidence": round(t["confidence"], 3),
+                        "Drone lat": t["drone_lat"],
+                        "Drone lon": t["drone_lon"],
+                        "Drone alt (m)": t["drone_altitude_m"],
                         "x1": round(t["bbox"]["x1"], 1),
                         "y1": round(t["bbox"]["y1"], 1),
                     }

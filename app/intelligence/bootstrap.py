@@ -27,6 +27,7 @@ from app.database.connection import session_scope
 from app.database.models import Frame, FrameCaption, ScenarioRun, VideoInsight
 from app.intelligence.video_intel import enrich_video
 from app.llm.client import LLMError, get_llm
+from app.response.actions import ensure_actions
 from app.scenario import store
 
 logger = logging.getLogger("bootstrap")
@@ -46,7 +47,10 @@ def export_ai_seed(path: Path = AI_SEED_PATH) -> dict[str, int]:
             for row in session.scalars(select(VideoInsight).order_by(VideoInsight.video_id, VideoInsight.scope, VideoInsight.start_s))
         ]
         demo = session.get(ScenarioRun, store.DEMO_RUN_ID)
-        patrol = {"summary": demo.summary, "summary_data": demo.summary_data} if demo else None
+        patrol = (
+            {"summary": demo.summary, "summary_data": demo.summary_data, "template_version": demo.template_version}
+            if demo else None
+        )
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(
         json.dumps({"captions": captions, "insights": insights, "patrol_summary": patrol}, indent=1, default=str),
@@ -75,7 +79,12 @@ def import_ai_seed(path: Path = AI_SEED_PATH) -> dict[str, int]:
                 written["insights"] += 1
         demo = session.get(ScenarioRun, store.DEMO_RUN_ID)
         patrol = data.get("patrol_summary")
-        if demo is not None and patrol and (demo.summary_data or {}).get("provider") in (None, "deterministic"):
+        # A brief written for an older script or rule set would describe events that no longer exist.
+        if (
+            demo is not None and patrol
+            and patrol.get("template_version") == demo.template_version
+            and (demo.summary_data or {}).get("provider") in (None, "deterministic")
+        ):
             demo.summary = patrol["summary"]
             demo.summary_data = patrol["summary_data"]
     return written
@@ -96,7 +105,11 @@ def main(argv: list[str] | None = None) -> int:
     settings = get_settings()
     with session_scope() as session:
         run = store.ensure_demo_run(session, rebuild=args.rebuild_demo)
-        logger.info("Patrol demo run %s ready", run.id)
+        logger.info("Patrol demo run %s ready (template %s)", run.id, run.template_version)
+        for other in store.list_runs(session):
+            proposed = ensure_actions(session, other.id)
+            if proposed:
+                logger.info("Proposed %d response actions for older alerts in %s", proposed, other.id)
 
     # Reuse verified AI output when this database has none, so a fresh deployment shows the
     # same captions and briefs as the run that was reviewed, without paying for them again.

@@ -43,7 +43,11 @@ MAKES: dict[str, dict[str, str]] = {
 }
 MODEL_TYPE = {"F150": "pickup", "Ranger": "pickup", "Hilux": "pickup", "Silverado": "pickup",
               "Transit": "van", "Sprinter": "van"}
+# Bump when parsing changes what a description yields, so stored demo runs are rebuilt.
+PERCEPTION_VERSION = "2"
+
 MAKE_DISPLAY = {"bmw": "BMW"}
+TYPE_DISPLAY = {"suv": "SUV"}
 
 VEHICLE_WORDS = {
     "pickup truck": "pickup", "pickup": "pickup", "pick-up": "pickup", "box truck": "truck",
@@ -62,6 +66,12 @@ OBJECT_WORDS = {
     "parcel": "package", "box": "package", "boxes": "package", "ladder": "ladder",
     "drone": "drone",
 }
+# Entry points. They are only observed when the clause says they are open; a
+# gate named as a place ("entering through the main gate") is not an observation.
+ACCESS_WORDS = {"roller shutter": "shutter", "shutter": "shutter", "gate": "gate",
+                "door": "door", "doors": "door", "hatch": "hatch", "window": "window"}
+OPEN_STATE = re.compile(r"\b(?:open|opened|ajar|unlocked|unsecured|propped|wide open|left open)\b")
+CLOSED_STATE = re.compile(r"\b(?:closed|shut|locked|secured|intact)\b|\bnot open\b")
 HAZARD_WORDS = {"smoke": "smoke", "fire": "fire", "flames": "fire", "flame": "fire",
                 "flood": "flooding", "water leak": "flooding", "spill": "spill"}
 NUMBER_WORDS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6,
@@ -86,12 +96,13 @@ ACTIONS: tuple[tuple[str, str], ...] = (
     ("extinguish", "subsiding"),
 )
 ATTRIBUTE_PATTERNS = (
-    "hoodie", "mask", "balaclava", "helmet", "hi-vis", "high-vis", "uniform", "flashlight",
+    "hoodie", "mask", "balaclava", "helmet", "hi-vis", "high-vis", "uniform", "jacket", "flashlight",
     "torch", "backpack", "engine running", "lights off", "headlights off", "no markings",
     "no plates", "at speed", "carrying",
 )
 
 CATEGORY_BY_TYPE = {"person": "person", **{v: "vehicle" for v in VEHICLE_WORDS.values()},
+                    **{v: "access" for v in ACCESS_WORDS.values()},
                     **{v: "object" for v in OBJECT_WORDS.values()},
                     **{v: "hazard" for v in HAZARD_WORDS.values()}}
 
@@ -112,7 +123,7 @@ def _attire(attributes: list[str], color: str | None) -> tuple[str | None, str |
 
 @dataclass
 class Observation:
-    category: str  # person | vehicle | object | hazard
+    category: str  # person | vehicle | object | hazard | access
     object_type: str
     color: str | None = None
     make: str | None = None
@@ -129,8 +140,12 @@ class Observation:
             noun = "Person" if self.count == 1 else f"Group of {self.count} people"
             garment_color, garment = _attire(self.attributes, self.color)
             if garment:
+                if self.count > 1 and not garment.endswith("vis"):
+                    garment += "s"  # "2 people in dark jackets", "hi-vis" stays as is
                 noun += " in " + (f"{garment_color} " if garment_color else "") + garment
             return noun
+        if self.category == "access":
+            return self.object_type.title()
         if self.color:
             parts.append(self.color)
         if self.make:
@@ -138,7 +153,7 @@ class Observation:
         if self.model:
             parts.append(self.model)
         if not self.model:
-            parts.append(self.object_type)
+            parts.append(TYPE_DISPLAY.get(self.object_type, self.object_type))
         text = " ".join(parts)
         return text[:1].upper() + text[1:]
 
@@ -312,6 +327,17 @@ def parse_description(description: str) -> list[Observation]:
             found_subject = True
             break
 
+        if OPEN_STATE.search(clause) and not CLOSED_STATE.search(clause):
+            for word, atype in ACCESS_WORDS.items():
+                if re.search(rf"\b{word}\b", clause):
+                    access = Observation("access", atype, action="open", attributes=attributes)
+                    key = ("access", atype, None, None)
+                    if key not in seen_keys:
+                        observations.append(access)
+                        seen_keys.add(key)
+                    found_subject = True
+                    break
+
         hazard_text = _NON_ACTION_PHRASES.sub(" ", clause)
         for word, htype in HAZARD_WORDS.items():
             if re.search(rf"\b{word}\b", hazard_text):
@@ -335,24 +361,52 @@ def parse_description(description: str) -> list[Observation]:
 
 LLM_SYSTEM = """You are the perception module of a drone security agent. You read one
 text description of a drone camera frame and extract every person, vehicle, left
-object and hazard in it. Return only JSON. Do not add things that are not stated."""
+object and hazard in it, and any gate, door, shutter or window that is stated to be
+open. Return only JSON. Do not add things that are not stated. A gate or door that is
+only mentioned as a place, or is closed, is not an observation."""
 
 LLM_SCHEMA = """Return JSON: {"observations": [{
-  "category": "person|vehicle|object|hazard",
-  "object_type": "person | car|sedan|suv|pickup|van|truck|bus|motorcycle|bicycle | backpack|bag|package|ladder | smoke|fire|flooding",
+  "category": "person|vehicle|object|hazard|access",
+  "object_type": "person | car|sedan|suv|pickup|van|truck|bus|motorcycle|bicycle | backpack|bag|package|ladder | smoke|fire|flooding | gate|door|shutter|hatch|window",
   "color": "lowercase colour or null",
   "make": "lowercase make or null", "model": "model as written, e.g. F150, or null",
-  "action": "one of: entering, exiting, parked, stopped, standing, walking, running, loitering, climbing, tampering, surveilling, carrying, unloading, delivering, left_behind, active, subsiding, or null",
+  "action": "one of: entering, exiting, parked, stopped, standing, walking, running, loitering, climbing, tampering, surveilling, carrying, unloading, delivering, left_behind, active, subsiding, open (for access points), or null",
   "count": 1,
   "attributes": ["e.g. hoodie, mask, flashlight, engine running, lights off"],
   "same_as_before": false
-}]}"""
+}]}
+Rules: a vehicle that is not moving (sitting, waiting, idling, parked) is "parked" or "stopped".
+An object nobody is with (sits alone, still there, abandoned) is "left_behind". Climbing, hopping
+or scaling a fence is "climbing"; prying, forcing or cutting is "tampering". "Nobody" or "no one"
+is not a person: leave it out."""
 
-_ALLOWED_ACTIONS = {a for _, a in ACTIONS} | {"loading"}
+_ALLOWED_ACTIONS = {a for _, a in ACTIONS} | {"loading", "open"}
+
+
+def _canonical_attribute(text: str) -> str:
+    """Map free phrasing ("lights are off", "engine idling") onto the rule vocabulary."""
+    lowered = text.lower().strip()
+    words = set(re.findall(r"[a-z]+", lowered))
+    if "off" in words and any(w.endswith("lights") or w == "light" for w in words):
+        return "headlights off" if any(w.startswith("headlight") for w in words) else "lights off"
+    if "engine" in words and words & {"running", "on", "idling", "idle"}:
+        return "engine running"
+    if "no" in words and any(w.startswith("marking") for w in words):
+        return "no markings"
+    if words & {"unmarked"}:
+        return "no markings"
+    if "no" in words and any(w.startswith("plate") for w in words):
+        return "no plates"
+    return lowered
 
 
 def extract_with_llm(llm: LLMClient, description: str) -> list[Observation]:
     """LLM extraction with the deterministic parser as the fallback."""
+    return extract_with_llm_detailed(llm, description)[0]
+
+
+def extract_with_llm_detailed(llm: LLMClient, description: str) -> tuple[list[Observation], bool]:
+    """As `extract_with_llm`, also saying whether it fell back to the parser."""
     try:
         data = llm.complete_json(LLM_SYSTEM, f"Frame description: {description}\n\n{LLM_SCHEMA}")
         raw = data.get("observations")
@@ -364,14 +418,19 @@ def extract_with_llm(llm: LLMClient, description: str) -> list[Observation]:
                 continue
             category = str(item.get("category", "")).lower()
             object_type = str(item.get("object_type", "")).lower() or category
-            if category not in ("person", "vehicle", "object", "hazard"):
+            if category not in ("person", "vehicle", "object", "hazard", "access"):
                 category = CATEGORY_BY_TYPE.get(object_type, "object")
             make = (item.get("make") or None)
             model = item.get("model") or None
             if make and model:
                 # Canonicalise "f-150" -> "F150" using the parser's table.
                 model = MAKES.get(str(make).lower(), {}).get(str(model).lower(), model)
+            raw_count = item.get("count")
+            if raw_count is not None and str(raw_count).strip() in ("0", "0.0"):
+                continue  # "nobody near it" is the absence of a person, not a person
             action = item.get("action")
+            if category == "access" and action != "open":
+                continue  # a closed or merely mentioned gate is not an observation
             color = item.get("color")
             result.append(
                 Observation(
@@ -382,11 +441,13 @@ def extract_with_llm(llm: LLMClient, description: str) -> list[Observation]:
                     model=str(model) if model else None,
                     action=action if action in _ALLOWED_ACTIONS else None,
                     count=max(1, int(item.get("count") or 1)),
-                    attributes=[str(a).lower() for a in (item.get("attributes") or [])][:8],
+                    attributes=list(dict.fromkeys(
+                        _canonical_attribute(str(a)) for a in (item.get("attributes") or [])
+                    ))[:8],
                     same_as_before=bool(item.get("same_as_before")),
                 )
             )
-        return result
+        return result, False
     except (LLMError, ValueError, TypeError) as exc:
         logger.warning("LLM perception failed, using parser: %s", exc)
-        return parse_description(description)
+        return parse_description(description), True

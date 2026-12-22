@@ -10,9 +10,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import pandas as pd
 import streamlit as st
 
-from lib import api_get, pick_video, videos_or_warn
+from lib import api_get, kpi_row, page_header, pick_video, videos_or_warn
 
-st.title("Telemetry")
+page_header("Telemetry", "Real footage")
 
 videos = videos_or_warn()
 video_id = pick_video(videos)
@@ -48,24 +48,27 @@ frame = pd.DataFrame(
     }
 )
 
-col1, col2, col3, col4 = st.columns([1, 1.25, 1.35, 1])
-col1.metric("Rows shown", f"{len(frame):,}")
-col2.metric("Drone altitude", f"{frame['drone_alt_m'].min():.0f}-{frame['drone_alt_m'].max():.0f} m")
 speeds = frame["vehicle_speed"].dropna()
-col3.metric(
-    "Target vehicle speed",
-    f"{speeds.min():.1f}-{speeds.max():.1f} m/s" if len(speeds) else "unavailable",
+kpi_row(
+    [
+        ("Rows shown", f"{len(frame):,}", f"every {stride} frame(s)"),
+        ("Drone altitude", f"{frame['drone_alt_m'].min():.0f}-{frame['drone_alt_m'].max():.0f} m", "above take-off"),
+        ("Target vehicle speed",
+         f"{speeds.min():.1f}-{speeds.max():.1f} m/s" if len(speeds) else "unavailable", "interpolated 1 Hz GPS"),
+        ("Video covered", f"0-{frame['video_time_s'].max():.0f} s", f"{len(rows):,} rows"),
+    ]
 )
-col4.metric("Video coverage", f"0-{frame['video_time_s'].max():.0f} s")
 
-st.subheader("Drone altitude over time")
-st.line_chart(frame.set_index("video_time_s")[["drone_alt_m"]], height=260)
+st.subheader("Drone altitude")
+st.line_chart(frame, x="video_time_s", y="drone_alt_m", x_label="Video time (s)", y_label="Altitude (m)",
+              height=240)
 
-st.subheader("Target-vehicle speed over time")
+st.subheader("Target-vehicle speed")
 if speeds.empty:
     st.caption("No target-vehicle speed values available.")
 else:
-    st.line_chart(frame.set_index("video_time_s")[["vehicle_speed"]], height=260)
+    st.line_chart(frame, x="video_time_s", y="vehicle_speed", x_label="Video time (s)", y_label="Speed (m/s)",
+                  height=240)
     provenance = ", ".join(
         f"{name}: {count:,}" for name, count in frame["vehicle_provenance"].value_counts().items()
     )
@@ -75,7 +78,7 @@ st.subheader("Drone ground path")
 map_rows = frame.dropna(subset=["drone_lat", "drone_lon"]).rename(
     columns={"drone_lat": "lat", "drone_lon": "lon"}
 )
-st.map(map_rows[["lat", "lon"]], size=6, height=420)
+st.map(map_rows[["lat", "lon"]], size=6, height=420, color="#5B9BF8")
 st.caption(
     "The drone flies a transit route rather than orbiting one property, so fixed image-space "
     "zones would drift. Rules therefore use geographic zones."

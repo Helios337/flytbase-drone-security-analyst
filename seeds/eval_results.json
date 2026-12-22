@@ -1,0 +1,1525 @@
+{
+ "perception": {
+  "parser": {
+   "mode": "parser",
+   "model": "deterministic parser",
+   "cases": 16,
+   "frames": 45,
+   "expected_alerts": 24,
+   "overall": {
+    "tp": 19,
+    "fp": 2,
+    "fn": 5,
+    "precision": 0.905,
+    "recall": 0.792,
+    "f1": 0.844
+   },
+   "critical": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 3,
+    "precision": 1.0,
+    "recall": 0.571,
+    "f1": 0.727
+   },
+   "by_group": {
+    "assignment": {
+     "tp": 3,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "benign": {
+     "tp": 0,
+     "fp": 1,
+     "fn": 0,
+     "precision": 0.0,
+     "recall": null,
+     "f1": null
+    },
+    "paraphrase": {
+     "tp": 5,
+     "fp": 1,
+     "fn": 5,
+     "precision": 0.833,
+     "recall": 0.5,
+     "f1": 0.625
+    },
+    "scripted": {
+     "tp": 11,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    }
+   },
+   "by_rule": {
+    "after_hours_person": {
+     "tp": 5,
+     "fp": 1,
+     "fn": 0,
+     "precision": 0.833,
+     "recall": 1.0,
+     "f1": 0.909
+    },
+    "after_hours_vehicle": {
+     "tp": 0,
+     "fp": 1,
+     "fn": 0,
+     "precision": 0.0,
+     "recall": null,
+     "f1": null
+    },
+    "drone_high_wind": {
+     "tp": 1,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "drone_low_battery": {
+     "tp": 1,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "fire_smoke": {
+     "tp": 1,
+     "fp": 0,
+     "fn": 1,
+     "precision": 1.0,
+     "recall": 0.5,
+     "f1": 0.667
+    },
+    "loitering": {
+     "tp": 2,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "open_gate_door": {
+     "tp": 3,
+     "fp": 0,
+     "fn": 1,
+     "precision": 1.0,
+     "recall": 0.75,
+     "f1": 0.857
+    },
+    "perimeter_breach": {
+     "tp": 1,
+     "fp": 0,
+     "fn": 2,
+     "precision": 1.0,
+     "recall": 0.333,
+     "f1": 0.5
+    },
+    "repeat_vehicle": {
+     "tp": 1,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "unattended_object": {
+     "tp": 1,
+     "fp": 0,
+     "fn": 1,
+     "precision": 1.0,
+     "recall": 0.5,
+     "f1": 0.667
+    },
+    "vehicle_loitering": {
+     "tp": 3,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    }
+   },
+   "false_alarms_per_patrol": 0.125,
+   "benign_false_alarms": 1,
+   "parser_fallbacks": 0,
+   "mean_detection_delay_min": 0.79,
+   "latency_ms": {
+    "p50": 0.07,
+    "p95": 0.18,
+    "max": 0.57
+   },
+   "case_results": [
+    {
+     "case_id": "truck_visits",
+     "title": "Blue Ford F150 visits twice",
+     "group": "assignment",
+     "note": "",
+     "expected": [
+      [
+       "repeat_vehicle",
+       "16:30"
+      ]
+     ],
+     "predicted": [
+      [
+       "repeat_vehicle",
+       "16:30",
+       "Blue Ford F150 entered twice today (07:45, 16:30)."
+      ]
+     ],
+     "missed": [],
+     "false_alarms": [],
+     "passed": true
+    },
+    {
+     "case_id": "midnight_loiter",
+     "title": "Person loitering at the main gate at midnight",
+     "group": "assignment",
+     "note": "",
+     "expected": [
+      [
+       "after_hours_person",
+       "00:01"
+      ],
+      [
+       "loitering",
+       "00:07"
+      ]
+     ],
+     "predicted": [
+      [
+       "after_hours_person",
+       "00:01",
+       "Person in dark hoodie on site after hours at Main gate, 00:01."
+      ],
+      [
+       "loitering",
+       "00:07",
+       "Person in dark hoodie loitering at Main gate, 00:01 (6 min so far)."
+      ]
+     ],
+     "missed": [],
+     "false_alarms": [],
+     "passed": true
+    },
+    {
+     "case_id": "fence_breach",
+     "title": "Fence climb, warehouse sighting, getaway car",
+     "group": "scripted",
+     "note": "",
+     "expected": [
+      [
+       "perimeter_breach",
+       "02:30"
+      ],
+      [
+       "after_hours_person",
+       "02:31"
+      ],
+      [
+       "vehicle_loitering",
+       "02:34"
+      ]
+     ],
+     "predicted": [
+      [
+       "perimeter_breach",
+       "02:30",
+       "Person breaching the perimeter at North fence, 02:30."
+      ],
+      [
+       "after_hours_person",
+       "02:31",
+       "Person on site after hours at Warehouse, 02:31."
+      ],
+      [
+       "vehicle_loitering",
+       "02:34",
+       "Black sedan waiting at Parking lot after hours, 02:34 (engine running, lights off)."
+      ]
+     ],
+     "missed": [],
+     "false_alarms": [],
+     "passed": true
+    },
+    {
+     "case_id": "day_hazards",
+     "title": "Unattended backpack and a dumpster fire",
+     "group": "scripted",
+     "note": "",
+     "expected": [
+      [
+       "unattended_object",
+       "11:30"
+      ],
+      [
+       "fire_smoke",
+       "15:40"
+      ]
+     ],
+     "predicted": [
+      [
+       "unattended_object",
+       "11:30",
+       "Black backpack unattended at Office entrance since 11:15 (15 min)."
+      ],
+      [
+       "fire_smoke",
+       "15:40",
+       "Smoke detected at Loading dock, 15:40."
+      ]
+     ],
+     "missed": [],
+     "false_alarms": [],
+     "passed": true
+    },
+    {
+     "case_id": "drone_safety",
+     "title": "Low battery and a wind gust",
+     "group": "scripted",
+     "note": "",
+     "expected": [
+      [
+       "drone_low_battery",
+       "05:50"
+      ],
+      [
+       "drone_high_wind",
+       "17:10"
+      ]
+     ],
+     "predicted": [
+      [
+       "drone_low_battery",
+       "05:50",
+       "Drone battery low (17%) at Parking lot, 05:50; returning to dock."
+      ],
+      [
+       "drone_high_wind",
+       "17:10",
+       "High wind 16 m/s at Parking lot, 17:10; patrol aborted, returning to dock."
+      ]
+     ],
+     "missed": [],
+     "false_alarms": [],
+     "passed": true
+    },
+    {
+     "case_id": "night_van",
+     "title": "Unmarked van casing the gate",
+     "group": "scripted",
+     "note": "",
+     "expected": [
+      [
+       "vehicle_loitering",
+       "21:45"
+      ],
+      [
+       "after_hours_person",
+       "21:58"
+      ]
+     ],
+     "predicted": [
+      [
+       "vehicle_loitering",
+       "21:45",
+       "White van waiting at Main gate after hours, 21:45 (headlights off, no markings)."
+      ],
+      [
+       "after_hours_person",
+       "21:58",
+       "Person on site after hours at Main gate, 21:58."
+      ]
+     ],
+     "missed": [],
+     "false_alarms": [],
+     "passed": true
+    },
+    {
+     "case_id": "open_access",
+     "title": "Door and gate left open after closing",
+     "group": "scripted",
+     "note": "",
+     "expected": [
+      [
+       "open_gate_door",
+       "20:40"
+      ],
+      [
+       "open_gate_door",
+       "22:10"
+      ]
+     ],
+     "predicted": [
+      [
+       "open_gate_door",
+       "20:40",
+       "Door left open at Warehouse after hours, 20:40."
+      ],
+      [
+       "open_gate_door",
+       "22:10",
+       "Gate left open at Main gate after hours, 22:10."
+      ]
+     ],
+     "missed": [],
+     "false_alarms": [],
+     "passed": true
+    },
+    {
+     "case_id": "para_intrusion",
+     "title": "Fence hop and forced shutter, new wording",
+     "group": "paraphrase",
+     "note": "Forcing entry at a restricted building counts as a breach; any person after hours who is not climbing also raises after_hours_person.",
+     "expected": [
+      [
+       "perimeter_breach",
+       "01:10"
+      ],
+      [
+       "perimeter_breach",
+       "01:12"
+      ],
+      [
+       "after_hours_person",
+       "01:12"
+      ]
+     ],
+     "predicted": [
+      [
+       "after_hours_person",
+       "01:12",
+       "Person on site after hours at Warehouse, 01:12."
+      ]
+     ],
+     "missed": [
+      [
+       "perimeter_breach",
+       "01:10"
+      ],
+      [
+       "perimeter_breach",
+       "01:12"
+      ]
+     ],
+     "false_alarms": [],
+     "passed": false
+    },
+    {
+     "case_id": "para_vehicle",
+     "title": "SUV waiting with lights off, new wording",
+     "group": "paraphrase",
+     "note": "",
+     "expected": [
+      [
+       "vehicle_loitering",
+       "23:20"
+      ]
+     ],
+     "predicted": [
+      [
+       "after_hours_vehicle",
+       "23:20",
+       "Unknown dark SUV on site after hours at Main gate, 23:20."
+      ],
+      [
+       "vehicle_loitering",
+       "23:35",
+       "Dark SUV waiting at Main gate after hours, 23:20."
+      ]
+     ],
+     "missed": [],
+     "false_alarms": [
+      [
+       "after_hours_vehicle",
+       "23:20",
+       "Unknown dark SUV on site after hours at Main gate, 23:20."
+      ]
+     ],
+     "passed": false
+    },
+    {
+     "case_id": "para_hazard",
+     "title": "Smoke plume and harmless steam, new wording",
+     "group": "paraphrase",
+     "note": "",
+     "expected": [
+      [
+       "fire_smoke",
+       "16:05"
+      ]
+     ],
+     "predicted": [],
+     "missed": [
+      [
+       "fire_smoke",
+       "16:05"
+      ]
+     ],
+     "false_alarms": [],
+     "passed": false
+    },
+    {
+     "case_id": "para_loiter",
+     "title": "Man hanging around the gate, new wording",
+     "group": "paraphrase",
+     "note": "",
+     "expected": [
+      [
+       "after_hours_person",
+       "00:30"
+      ],
+      [
+       "loitering",
+       "00:37"
+      ]
+     ],
+     "predicted": [
+      [
+       "after_hours_person",
+       "00:30",
+       "Person on site after hours at Main gate, 00:30."
+      ],
+      [
+       "loitering",
+       "00:37",
+       "Person loitering at Main gate, 00:30 (7 min so far)."
+      ]
+     ],
+     "missed": [],
+     "false_alarms": [],
+     "passed": true
+    },
+    {
+     "case_id": "para_open_access",
+     "title": "Shutter up and a propped door, new wording",
+     "group": "paraphrase",
+     "note": "",
+     "expected": [
+      [
+       "open_gate_door",
+       "21:30"
+      ],
+      [
+       "open_gate_door",
+       "23:50"
+      ]
+     ],
+     "predicted": [
+      [
+       "open_gate_door",
+       "23:50",
+       "Door left open at Office entrance after hours, 23:50."
+      ]
+     ],
+     "missed": [
+      [
+       "open_gate_door",
+       "21:30"
+      ]
+     ],
+     "false_alarms": [],
+     "passed": false
+    },
+    {
+     "case_id": "para_unattended",
+     "title": "Duffel bag left alone, new wording",
+     "group": "paraphrase",
+     "note": "Sightings 12 minutes apart: over the 10-minute threshold and inside the 15-minute presence gap.",
+     "expected": [
+      [
+       "unattended_object",
+       "11:12"
+      ]
+     ],
+     "predicted": [],
+     "missed": [
+      [
+       "unattended_object",
+       "11:12"
+      ]
+     ],
+     "false_alarms": [],
+     "passed": false
+    },
+    {
+     "case_id": "benign_day",
+     "title": "Normal working day",
+     "group": "benign",
+     "note": "",
+     "expected": [],
+     "predicted": [],
+     "missed": [],
+     "false_alarms": [],
+     "passed": true
+    },
+    {
+     "case_id": "benign_night",
+     "title": "Quiet night with the manager's car on site",
+     "group": "benign",
+     "note": "",
+     "expected": [],
+     "predicted": [],
+     "missed": [],
+     "false_alarms": [],
+     "passed": true
+    },
+    {
+     "case_id": "benign_guard",
+     "title": "The site's own guard on a night round",
+     "group": "benign",
+     "note": "A person would not alert on the site's own guard. The rules have no staff roster, so this case measures that gap rather than hiding it.",
+     "expected": [],
+     "predicted": [
+      [
+       "after_hours_person",
+       "23:05",
+       "Person in uniform on site after hours at Parking lot, 23:05."
+      ]
+     ],
+     "missed": [],
+     "false_alarms": [
+      [
+       "after_hours_person",
+       "23:05",
+       "Person in uniform on site after hours at Parking lot, 23:05."
+      ]
+     ],
+     "passed": false
+    }
+   ],
+   "measured_at": "2026-12-22T20:32:57+00:00"
+  },
+  "llm": {
+   "mode": "llm",
+   "model": "google/gemini-3.8-flash",
+   "cases": 16,
+   "frames": 45,
+   "expected_alerts": 24,
+   "overall": {
+    "tp": 24,
+    "fp": 1,
+    "fn": 0,
+    "precision": 0.96,
+    "recall": 1.0,
+    "f1": 0.98
+   },
+   "critical": {
+    "tp": 7,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "by_group": {
+    "assignment": {
+     "tp": 3,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "benign": {
+     "tp": 0,
+     "fp": 1,
+     "fn": 0,
+     "precision": 0.0,
+     "recall": null,
+     "f1": null
+    },
+    "paraphrase": {
+     "tp": 10,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "scripted": {
+     "tp": 11,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    }
+   },
+   "by_rule": {
+    "after_hours_person": {
+     "tp": 5,
+     "fp": 1,
+     "fn": 0,
+     "precision": 0.833,
+     "recall": 1.0,
+     "f1": 0.909
+    },
+    "drone_high_wind": {
+     "tp": 1,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "drone_low_battery": {
+     "tp": 1,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "fire_smoke": {
+     "tp": 2,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "loitering": {
+     "tp": 2,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "open_gate_door": {
+     "tp": 4,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "perimeter_breach": {
+     "tp": 3,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "repeat_vehicle": {
+     "tp": 1,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "unattended_object": {
+     "tp": 2,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "vehicle_loitering": {
+     "tp": 3,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    }
+   },
+   "false_alarms_per_patrol": 0.062,
+   "benign_false_alarms": 1,
+   "parser_fallbacks": 0,
+   "mean_detection_delay_min": 0.0,
+   "latency_ms": {
+    "p50": 4308.17,
+    "p95": 7077.44,
+    "max": 72283.81
+   },
+   "case_results": [
+    {
+     "case_id": "truck_visits",
+     "title": "Blue Ford F150 visits twice",
+     "group": "assignment",
+     "note": "",
+     "expected": [
+      [
+       "repeat_vehicle",
+       "16:30"
+      ]
+     ],
+     "predicted": [
+      [
+       "repeat_vehicle",
+       "16:30",
+       "Blue Ford F150 entered twice today (07:45, 16:30)."
+      ]
+     ],
+     "missed": [],
+     "false_alarms": [],
+     "passed": true
+    },
+    {
+     "case_id": "midnight_loiter",
+     "title": "Person loitering at the main gate at midnight",
+     "group": "assignment",
+     "note": "",
+     "expected": [
+      [
+       "after_hours_person",
+       "00:01"
+      ],
+      [
+       "loitering",
+       "00:07"
+      ]
+     ],
+     "predicted": [
+      [
+       "after_hours_person",
+       "00:01",
+       "Person in dark hoodie on site after hours at Main gate, 00:01."
+      ],
+      [
+       "loitering",
+       "00:07",
+       "Person in dark hoodie loitering at Main gate, 00:01 (6 min so far)."
+      ]
+     ],
+     "missed": [],
+     "false_alarms": [],
+     "passed": true
+    },
+    {
+     "case_id": "fence_breach",
+     "title": "Fence climb, warehouse sighting, getaway car",
+     "group": "scripted",
+     "note": "",
+     "expected": [
+      [
+       "perimeter_breach",
+       "02:30"
+      ],
+      [
+       "after_hours_person",
+       "02:31"
+      ],
+      [
+       "vehicle_loitering",
+       "02:34"
+      ]
+     ],
+     "predicted": [
+      [
+       "perimeter_breach",
+       "02:30",
+       "Person breaching the perimeter at North fence, 02:30."
+      ],
+      [
+       "after_hours_person",
+       "02:31",
+       "Person on site after hours at Warehouse, 02:31."
+      ],
+      [
+       "vehicle_loitering",
+       "02:34",
+       "Black sedan waiting at Parking lot after hours, 02:34 (engine running, lights off)."
+      ]
+     ],
+     "missed": [],
+     "false_alarms": [],
+     "passed": true
+    },
+    {
+     "case_id": "day_hazards",
+     "title": "Unattended backpack and a dumpster fire",
+     "group": "scripted",
+     "note": "",
+     "expected": [
+      [
+       "unattended_object",
+       "11:30"
+      ],
+      [
+       "fire_smoke",
+       "15:40"
+      ]
+     ],
+     "predicted": [
+      [
+       "unattended_object",
+       "11:30",
+       "Black backpack unattended at Office entrance since 11:15 (15 min)."
+      ],
+      [
+       "fire_smoke",
+       "15:40",
+       "Smoke detected at Loading dock, 15:40."
+      ]
+     ],
+     "missed": [],
+     "false_alarms": [],
+     "passed": true
+    },
+    {
+     "case_id": "drone_safety",
+     "title": "Low battery and a wind gust",
+     "group": "scripted",
+     "note": "",
+     "expected": [
+      [
+       "drone_low_battery",
+       "05:50"
+      ],
+      [
+       "drone_high_wind",
+       "17:10"
+      ]
+     ],
+     "predicted": [
+      [
+       "drone_low_battery",
+       "05:50",
+       "Drone battery low (17%) at Parking lot, 05:50; returning to dock."
+      ],
+      [
+       "drone_high_wind",
+       "17:10",
+       "High wind 16 m/s at Parking lot, 17:10; patrol aborted, returning to dock."
+      ]
+     ],
+     "missed": [],
+     "false_alarms": [],
+     "passed": true
+    },
+    {
+     "case_id": "night_van",
+     "title": "Unmarked van casing the gate",
+     "group": "scripted",
+     "note": "",
+     "expected": [
+      [
+       "vehicle_loitering",
+       "21:45"
+      ],
+      [
+       "after_hours_person",
+       "21:58"
+      ]
+     ],
+     "predicted": [
+      [
+       "vehicle_loitering",
+       "21:45",
+       "White van waiting at Main gate after hours, 21:45 (headlights off, no markings)."
+      ],
+      [
+       "after_hours_person",
+       "21:58",
+       "Person on site after hours at Main gate, 21:58."
+      ]
+     ],
+     "missed": [],
+     "false_alarms": [],
+     "passed": true
+    },
+    {
+     "case_id": "open_access",
+     "title": "Door and gate left open after closing",
+     "group": "scripted",
+     "note": "",
+     "expected": [
+      [
+       "open_gate_door",
+       "20:40"
+      ],
+      [
+       "open_gate_door",
+       "22:10"
+      ]
+     ],
+     "predicted": [
+      [
+       "open_gate_door",
+       "20:40",
+       "Door left open at Warehouse after hours, 20:40."
+      ],
+      [
+       "open_gate_door",
+       "22:10",
+       "Gate left open at Main gate after hours, 22:10."
+      ]
+     ],
+     "missed": [],
+     "false_alarms": [],
+     "passed": true
+    },
+    {
+     "case_id": "para_intrusion",
+     "title": "Fence hop and forced shutter, new wording",
+     "group": "paraphrase",
+     "note": "Forcing entry at a restricted building counts as a breach; any person after hours who is not climbing also raises after_hours_person.",
+     "expected": [
+      [
+       "perimeter_breach",
+       "01:10"
+      ],
+      [
+       "perimeter_breach",
+       "01:12"
+      ],
+      [
+       "after_hours_person",
+       "01:12"
+      ]
+     ],
+     "predicted": [
+      [
+       "perimeter_breach",
+       "01:10",
+       "Person in black jacket breaching the perimeter at North fence, 01:10."
+      ],
+      [
+       "perimeter_breach",
+       "01:12",
+       "Person forcing entry at Warehouse, 01:12."
+      ],
+      [
+       "after_hours_person",
+       "01:12",
+       "Person on site after hours at Warehouse, 01:12."
+      ]
+     ],
+     "missed": [],
+     "false_alarms": [],
+     "passed": true
+    },
+    {
+     "case_id": "para_vehicle",
+     "title": "SUV waiting with lights off, new wording",
+     "group": "paraphrase",
+     "note": "",
+     "expected": [
+      [
+       "vehicle_loitering",
+       "23:20"
+      ]
+     ],
+     "predicted": [
+      [
+       "vehicle_loitering",
+       "23:20",
+       "Dark SUV waiting at Main gate after hours, 23:20 (lights off)."
+      ]
+     ],
+     "missed": [],
+     "false_alarms": [],
+     "passed": true
+    },
+    {
+     "case_id": "para_hazard",
+     "title": "Smoke plume and harmless steam, new wording",
+     "group": "paraphrase",
+     "note": "",
+     "expected": [
+      [
+       "fire_smoke",
+       "16:05"
+      ]
+     ],
+     "predicted": [
+      [
+       "fire_smoke",
+       "16:05",
+       "Black smoke detected at Loading dock, 16:05."
+      ]
+     ],
+     "missed": [],
+     "false_alarms": [],
+     "passed": true
+    },
+    {
+     "case_id": "para_loiter",
+     "title": "Man hanging around the gate, new wording",
+     "group": "paraphrase",
+     "note": "",
+     "expected": [
+      [
+       "after_hours_person",
+       "00:30"
+      ],
+      [
+       "loitering",
+       "00:37"
+      ]
+     ],
+     "predicted": [
+      [
+       "after_hours_person",
+       "00:30",
+       "Person on site after hours at Main gate, 00:30."
+      ],
+      [
+       "loitering",
+       "00:37",
+       "Person loitering at Main gate, 00:30 (7 min so far)."
+      ]
+     ],
+     "missed": [],
+     "false_alarms": [],
+     "passed": true
+    },
+    {
+     "case_id": "para_open_access",
+     "title": "Shutter up and a propped door, new wording",
+     "group": "paraphrase",
+     "note": "",
+     "expected": [
+      [
+       "open_gate_door",
+       "21:30"
+      ],
+      [
+       "open_gate_door",
+       "23:50"
+      ]
+     ],
+     "predicted": [
+      [
+       "open_gate_door",
+       "21:30",
+       "Shutter left open at Loading dock after hours, 21:30."
+      ],
+      [
+       "open_gate_door",
+       "23:50",
+       "Door left open at Office entrance after hours, 23:50."
+      ]
+     ],
+     "missed": [],
+     "false_alarms": [],
+     "passed": true
+    },
+    {
+     "case_id": "para_unattended",
+     "title": "Duffel bag left alone, new wording",
+     "group": "paraphrase",
+     "note": "Sightings 12 minutes apart: over the 10-minute threshold and inside the 15-minute presence gap.",
+     "expected": [
+      [
+       "unattended_object",
+       "11:12"
+      ]
+     ],
+     "predicted": [
+      [
+       "unattended_object",
+       "11:12",
+       "Black bag unattended at Office entrance since 11:00 (12 min)."
+      ]
+     ],
+     "missed": [],
+     "false_alarms": [],
+     "passed": true
+    },
+    {
+     "case_id": "benign_day",
+     "title": "Normal working day",
+     "group": "benign",
+     "note": "",
+     "expected": [],
+     "predicted": [],
+     "missed": [],
+     "false_alarms": [],
+     "passed": true
+    },
+    {
+     "case_id": "benign_night",
+     "title": "Quiet night with the manager's car on site",
+     "group": "benign",
+     "note": "",
+     "expected": [],
+     "predicted": [],
+     "missed": [],
+     "false_alarms": [],
+     "passed": true
+    },
+    {
+     "case_id": "benign_guard",
+     "title": "The site's own guard on a night round",
+     "group": "benign",
+     "note": "A person would not alert on the site's own guard. The rules have no staff roster, so this case measures that gap rather than hiding it.",
+     "expected": [],
+     "predicted": [
+      [
+       "after_hours_person",
+       "23:05",
+       "Person in uniform on site after hours at Parking lot, 23:05."
+      ]
+     ],
+     "missed": [],
+     "false_alarms": [
+      [
+       "after_hours_person",
+       "23:05",
+       "Person in uniform on site after hours at Parking lot, 23:05."
+      ]
+     ],
+     "passed": false
+    }
+   ],
+   "repeats": 3,
+   "spread": {
+    "recall": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "precision": [
+     0.96,
+     0.96,
+     0.96
+    ],
+    "critical_recall": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "false_alarms_per_patrol": [
+     0.062,
+     0.062,
+     0.062
+    ],
+    "latency_p95_ms": [
+     7558.88,
+     7077.44,
+     6699.2
+    ]
+   },
+   "measured_at": "2026-12-22T20:21:30+00:00"
+  }
+ },
+ "agent": {
+  "deterministic": {
+   "provider": "deterministic",
+   "questions": 6,
+   "grounded": 1.0,
+   "recall": 1.0,
+   "unsupported_citations": 0,
+   "mean_seconds": 0.0,
+   "rows": [
+    {
+     "question": "Was anyone loitering at the main gate around midnight?",
+     "required_times": [
+      "00:07"
+     ],
+     "cited_times": [
+      "00:00",
+      "00:01",
+      "00:04",
+      "00:07",
+      "00:12",
+      "02:34",
+      "02:40",
+      "06:55",
+      "07:45",
+      "09:10",
+      "09:30",
+      "13:20",
+      "14:05",
+      "16:30",
+      "18:00",
+      "21:45",
+      "21:58",
+      "23:30"
+     ],
+     "unsupported_times": [],
+     "missing_times": [],
+     "seconds": 0.01,
+     "provider": "deterministic",
+     "tools_used": [
+      "search_patrol_frames"
+     ]
+    },
+    {
+     "question": "Did the blue F150 visit more than once? When?",
+     "required_times": [
+      "07:45",
+      "16:30"
+     ],
+     "cited_times": [
+      "07:45",
+      "07:50",
+      "12:00",
+      "14:05",
+      "16:30"
+     ],
+     "unsupported_times": [],
+     "missing_times": [],
+     "seconds": 0.0,
+     "provider": "deterministic",
+     "tools_used": [
+      "search_patrol_frames"
+     ]
+    },
+    {
+     "question": "What happened at the north fence during the night?",
+     "required_times": [
+      "02:30"
+     ],
+     "cited_times": [
+      "00:09",
+      "02:30"
+     ],
+     "unsupported_times": [],
+     "missing_times": [],
+     "seconds": 0.0,
+     "provider": "deterministic",
+     "tools_used": [
+      "search_patrol_frames"
+     ]
+    },
+    {
+     "question": "Was there any fire or smoke today?",
+     "required_times": [
+      "15:40"
+     ],
+     "cited_times": [
+      "15:40",
+      "15:45"
+     ],
+     "unsupported_times": [],
+     "missing_times": [],
+     "seconds": 0.0,
+     "provider": "deterministic",
+     "tools_used": [
+      "search_patrol_frames"
+     ]
+    },
+    {
+     "question": "Show all truck events.",
+     "required_times": [
+      "07:45",
+      "07:50",
+      "12:00",
+      "14:05",
+      "16:30"
+     ],
+     "cited_times": [
+      "07:45",
+      "07:50",
+      "12:00",
+      "14:05",
+      "16:30"
+     ],
+     "unsupported_times": [],
+     "missing_times": [],
+     "seconds": 0.0,
+     "provider": "deterministic",
+     "tools_used": [
+      "search_patrol_frames"
+     ]
+    },
+    {
+     "question": "Was any door or gate left open after closing?",
+     "required_times": [
+      "20:40"
+     ],
+     "cited_times": [
+      "01:30",
+      "02:30",
+      "02:31",
+      "20:40"
+     ],
+     "unsupported_times": [],
+     "missing_times": [],
+     "seconds": 0.01,
+     "provider": "deterministic",
+     "tools_used": [
+      "search_patrol_frames"
+     ]
+    }
+   ],
+   "measured_at": "2026-12-22T20:21:31+00:00"
+  },
+  "llm": {
+   "provider": "google/gemini-3.8-flash",
+   "questions": 6,
+   "grounded": 1.0,
+   "recall": 1.0,
+   "unsupported_citations": 0,
+   "mean_seconds": 11.54,
+   "rows": [
+    {
+     "question": "Was anyone loitering at the main gate around midnight?",
+     "required_times": [
+      "00:07"
+     ],
+     "cited_times": [
+      "00:01",
+      "00:04",
+      "00:07",
+      "00:12",
+      "02:30"
+     ],
+     "unsupported_times": [],
+     "missing_times": [],
+     "seconds": 13.49,
+     "provider": "google/gemini-3.8-flash",
+     "tools_used": [
+      "search_patrol_alerts",
+      "search_patrol_frames",
+      "get_patrol_entities",
+      "search_patrol_frames",
+      "search_patrol_frames",
+      "search_patrol_alerts",
+      "get_patrol_actions"
+     ]
+    },
+    {
+     "question": "Did the blue F150 visit more than once? When?",
+     "required_times": [
+      "07:45",
+      "16:30"
+     ],
+     "cited_times": [
+      "07:45",
+      "07:50",
+      "12:00",
+      "14:05",
+      "16:30"
+     ],
+     "unsupported_times": [],
+     "missing_times": [],
+     "seconds": 5.93,
+     "provider": "google/gemini-3.8-flash",
+     "tools_used": [
+      "get_patrol_entities",
+      "search_patrol_frames"
+     ]
+    },
+    {
+     "question": "What happened at the north fence during the night?",
+     "required_times": [
+      "02:30"
+     ],
+     "cited_times": [
+      "00:09",
+      "02:30",
+      "02:31",
+      "02:34",
+      "02:40"
+     ],
+     "unsupported_times": [],
+     "missing_times": [],
+     "seconds": 11.52,
+     "provider": "google/gemini-3.8-flash",
+     "tools_used": [
+      "search_patrol_frames",
+      "search_patrol_alerts",
+      "get_patrol_entities",
+      "search_patrol_frames",
+      "get_patrol_actions"
+     ]
+    },
+    {
+     "question": "Was there any fire or smoke today?",
+     "required_times": [
+      "15:40"
+     ],
+     "cited_times": [
+      "15:40",
+      "15:45"
+     ],
+     "unsupported_times": [],
+     "missing_times": [],
+     "seconds": 9.12,
+     "provider": "google/gemini-3.8-flash",
+     "tools_used": [
+      "search_patrol_alerts",
+      "get_patrol_entities",
+      "search_patrol_frames",
+      "search_patrol_frames",
+      "get_patrol_actions"
+     ]
+    },
+    {
+     "question": "Show all truck events.",
+     "required_times": [
+      "07:45",
+      "07:50",
+      "12:00",
+      "14:05",
+      "16:30"
+     ],
+     "cited_times": [
+      "07:45",
+      "07:50",
+      "12:00",
+      "14:05",
+      "16:30"
+     ],
+     "unsupported_times": [],
+     "missing_times": [],
+     "seconds": 20.02,
+     "provider": "google/gemini-3.8-flash",
+     "tools_used": [
+      "search_patrol_alerts",
+      "get_patrol_entities",
+      "search_patrol_frames",
+      "search_events",
+      "search_events",
+      "search_tracks"
+     ]
+    },
+    {
+     "question": "Was any door or gate left open after closing?",
+     "required_times": [
+      "20:40"
+     ],
+     "cited_times": [
+      "06:00",
+      "20:00",
+      "20:40"
+     ],
+     "unsupported_times": [],
+     "missing_times": [],
+     "seconds": 9.19,
+     "provider": "google/gemini-3.8-flash",
+     "tools_used": [
+      "search_patrol_alerts",
+      "get_patrol_entities",
+      "search_patrol_frames",
+      "get_patrol_actions"
+     ]
+    }
+   ],
+   "measured_at": "2026-12-22T20:22:41+00:00"
+  }
+ },
+ "dataset": {
+  "cases": 16,
+  "frames": 45,
+  "expected_alerts": 24,
+  "groups": [
+   "assignment",
+   "benign",
+   "paraphrase",
+   "scripted"
+  ],
+  "match_window_min": 15.0
+ },
+ "targets": {
+  "critical_recall": 0.95,
+  "latency_p95_ms_cloud": 2500,
+  "citation_grounded": 1.0
+ }
+}
