@@ -123,17 +123,18 @@ Video, telemetry and rules therefore agree on the same physical event, which is 
 
 ## Architecture
 
-```
-recorded MP4 + synchronized telemetry CSV
-  -> ingestion     probe, decode, parse, align, replay plan
-  -> perception    YOLO11s VisDrone detector, ByteTrack
-  -> context       drone GPS, target GPS, sync and inference status
-  -> rules         deterministic and versioned
-  -> events, alerts, evidence JPEGs
-  -> PostgreSQL    13 tables, indexed for time, track and status queries
-  -> FastAPI       async job queue plus query surface
-  -> Streamlit     overview, video explorer, telemetry, events, assistant
-  -> agent         read-only tools over stored rows, with citations
+```mermaid
+flowchart TD
+    input["Recorded MP4 and telemetry CSV"] --> ingest["Ingestion<br/>probe, decode, parse, align, replay plan"]
+    ingest --> see["Perception<br/>YOLO11s VisDrone detector, ByteTrack"]
+    see --> context["Context<br/>drone GPS, target GPS, sync status"]
+    context --> rules["Rules<br/>deterministic and versioned"]
+    rules --> events["Events, alerts, evidence JPEGs"]
+    events --> db[("PostgreSQL<br/>13 tables")]
+    db --> api["FastAPI<br/>job queue and queries"]
+    api --> dash["Streamlit dashboard"]
+    db --> agent["Agent<br/>read-only tools, with citations"]
+    agent --> dash
 ```
 
 It is a modular monolith.
