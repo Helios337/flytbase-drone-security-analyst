@@ -1,117 +1,95 @@
-# Deploying on Railway
+# Deploying on Vercel
 
-Two Railway services plus a managed PostgreSQL database share one repository and one image.
-`SERVICE_ROLE` decides which process a container runs.
+One Vercel project runs two container services on one domain, plus a hosted PostgreSQL database.
+`vercel.json` defines the services, the routing and the private link between them.
 
-| Railway service | Role | Volume | Public domain |
+| Service | Image | Role | Public paths |
 | --- | --- | --- | --- |
-| `app` | FastAPI on `PORT` plus one worker process | `/data` | yes, the API |
-| `dashboard` | Streamlit on `PORT` | none | yes, the UI |
-| `Postgres` | managed Railway database | managed | no |
+| `api` | `Dockerfile.api` | FastAPI over the stored results, with the recorded clip baked in | `/api/*`, `/docs`, `/openapi.json` |
+| `dashboard` | `Dockerfile.dashboard` | Streamlit, small image without the video or PyTorch | everything else |
 
-The worker runs inside the `app` container as a separate process. Railway mounts a volume on exactly one service, so the worker and the API must share the container to share the recorded video and evidence files.
-The dashboard owns no data: every count comes from the API, and frames are fetched as JPEGs from `GET /api/videos/{id}/frames/{index}/image`.
+The dashboard owns no data: every count and image comes from the API.
+It reaches the API through a Vercel service binding, which sets `API_BASE_URL` automatically.
 
-## What the app service does on start
+Vercel functions have no volume and stop when idle, so three things live outside the running containers:
 
-`scripts/start_app.sh` runs in order:
+- Rows live in PostgreSQL.
+- The 659 MB clip is downloaded into the API image at build time by `scripts/bootstrap_dataset.py`, which fails the build if the size or SHA-256 prefix is wrong.
+- The evidence frames of the verified run are committed under `seeds/evidence`.
 
-1. `scripts/bootstrap_dataset.py` verifies the baked dataset files and the video SHA-256 prefix. The files are downloaded into the image at build time by `scripts/bake_assets.py`, because Railway's smallest volume is 500 MB and the clip is 659 MB. A partial or mismatched file stops the boot instead of entering the pipeline.
-2. If `SEED_DB_FILE` points at a SQL dump, `scripts/seed_results.py` restores it once (see "Preloading verified results" below).
-3. `alembic upgrade head` applies the schema.
-4. Unless `AUTO_PROCESS=0`, `python -m app.worker --register --submit --fps 5` starts in the background. Registration is idempotent; the submit reuses an existing job with the same config hash, so restarts do not duplicate work.
-5. `uvicorn` serves the API on `$PORT`.
+The detection worker is not deployed.
+A full CPU pass takes hours and a function may run for minutes, so the deployment serves the results of a run that was verified locally.
 
-The first boot processes 1,948 of 23,372 source frames.
-Processing took 623 s on the local Apple M3 GPU path; expect longer on Railway CPU.
-The job is queued in PostgreSQL, so the API answers immediately and the dashboard shows progress.
-Evidence JPEGs are written to the mounted volume, so they survive restarts.
+## First deployment
 
-## Preloading verified results
+### 1. Import the repository
 
-A full CPU pass on Railway takes hours, so a deployment can be given the rows of a run that was already verified locally:
+In Vercel, choose Add New, Project, and import the GitHub repository with the root directory unchanged.
+The framework preset must be **Services**.
+Do not set a `PORT` variable: both containers listen on Vercel's default port 80.
 
-1. `pg_dump -d flytbase_analyst --no-owner --no-acl --inserts -f seed.sql` on the machine that holds the verified run, after removing any line that starts with a backslash (psql meta-commands such as `\restrict`, added by recent `pg_dump` versions).
-2. Build an image that copies `seed.sql` and runs `python scripts/seed_results.py /app/seed.sql` before `uvicorn`.
-3. Set `RAILWAY_DOCKERFILE_PATH` to that Dockerfile, deploy, then set it back to `Dockerfile`.
+### 2. Attach PostgreSQL
 
-The script drops and recreates the `public` schema, so it must only run against a database whose contents can be replaced.
-It writes a `.seed_complete` marker next to `ARTIFACTS_ROOT` and never seeds twice, which matters because a crash loop that re-seeds on every restart will fill the 500 MB Postgres volume and leave PostgreSQL unable to start.
-The seeded rows are real measurements; the job row, metrics and evidence pointers come from the verified run.
+Add a Postgres database to the project from the Storage tab, for example Neon.
+The API needs its connection string in `DATABASE_URL`.
+Neon sets that name itself; for another provider, add the variable by hand.
+A plain `postgres://` or `postgresql://` URL works, because `app/config.py` adds the driver name.
 
-## Variables
+### 3. Load the verified results
 
-`app` service:
-
-```text
-DATABASE_URL=${{Postgres.DATABASE_URL}}
-DATA_ROOT=/opt/assets/airlock
-ARTIFACTS_ROOT=/data/artifacts
-MODEL_WEIGHTS=/opt/assets/models/visdrone-yolo11s/yolo11s-visdrone.pt
-DEVICE=cpu
-INFERENCE_FPS=5
-SERVICE_ROLE=app
-```
-
-`dashboard` service:
-
-```text
-SERVICE_ROLE=dashboard
-API_BASE_URL=https://<app public domain>
-RAILWAY_DOCKERFILE_PATH=Dockerfile.dashboard
-```
-
-The dashboard builds from `Dockerfile.dashboard`, a small image with no PyTorch, weights or video. It needs no volume.
-
-`API_BASE_URL` must be the public API domain because the browser loads evidence images from it directly.
-The database URL may use the `postgresql://` scheme Railway provides; `app/config.py` rewrites it to the psycopg driver SQLAlchemy needs.
-
-## CLI sequence
+Run this once, from the machine that holds the processed local database, against the new empty database.
+Use the direct (unpooled) connection string, which Neon calls `DATABASE_URL_UNPOOLED`.
 
 ```bash
-railway login
-railway init --name flytbase-drone-security-analyst
-railway add --database postgres
-
-railway add --service app
-railway volume add --service app --mount-path /data
-railway domain --service app --port 8080
-railway variables --service app --set 'DATABASE_URL=${{Postgres.DATABASE_URL}}' \
-  --set 'DATA_ROOT=/opt/assets/airlock' --set 'ARTIFACTS_ROOT=/data/artifacts' \
-  --set 'MODEL_WEIGHTS=/opt/assets/models/visdrone-yolo11s/yolo11s-visdrone.pt' \
-  --set 'DEVICE=cpu' --set 'INFERENCE_FPS=5' --set 'SERVICE_ROLE=app'
-railway up --service app
-
-railway add --service dashboard
-railway domain --service dashboard --port 8080
-railway variables --service dashboard --set 'SERVICE_ROLE=dashboard' \
-  --set 'RAILWAY_DOCKERFILE_PATH=Dockerfile.dashboard' \
-  --set 'API_BASE_URL=https://<app domain>'
-railway up --service dashboard
+pg_dump -d flytbase_analyst --no-owner --no-acl | psql "<direct connection string>" -v ON_ERROR_STOP=1 --single-transaction
 ```
 
-`railway up` respects `.dockerignore`, so the local dataset, weights, artifacts and virtualenv stay out of the build context.
-The image is about 4 GB because it contains CPU PyTorch, Ultralytics and the 659 MB recorded clip, which the build downloads from Hugging Face.
+It copies the schema, the video index, the captions and the patrol runs, about 60 MB.
+If any statement fails, nothing is written.
 
-## Checks after the first deploy
+### 4. Set the optional variables
+
+| Variable | Effect |
+| --- | --- |
+| `OPENROUTER_API_KEY` | Enables the LLM assistant and LLM perception. Without it both use the deterministic path. |
+| `LLM_MODEL`, `VISION_MODEL` | Override the default models. |
+
+Redeploy after changing any variable.
+
+## Checks after a deployment
 
 ```bash
-curl https://<app domain>/api/health
-curl https://<app domain>/api/ready
-curl https://<app domain>/api/videos
-railway logs --service app
+curl https://<domain>/api/health
+curl https://<domain>/api/ready
+curl https://<domain>/api/videos
 ```
 
-`/api/videos` must show one video, and `/api/videos/{id}/status` must eventually show a succeeded job with real counts.
-If the first boot is still downloading, `/api/ready` may fail until PostgreSQL is reachable and migrations finish.
+`/api/ready` fails until `DATABASE_URL` is set, and `/api/videos` must list one video.
+Then open the dashboard and look at Video intelligence and Rule events, which load frames from the clip and from `seeds/evidence`.
 
-## Cost and limits
+## Later changes
 
-- CPU only. No GPU is available on Railway.
-- The volume holds evidence JPEGs only, so 500 MB is enough; the 659 MB video and 19 MB weights live in the image.
-- Railway bills service runtime, volume storage and egress. The dashboard re-fetches frame JPEGs, so heavy browsing costs egress.
-- The public API has no authentication. It serves recorded footage from a public research dataset and read-only metadata. Do not register private footage on this deployment.
+Containers do not run migrations at start, so several instances never race to change the schema.
+Apply a new migration before deploying the code that needs it:
 
-## Re-processing
+```bash
+DATABASE_URL="<direct connection string>" .venv/bin/alembic upgrade head
+```
 
-A new successful job replaces the previous result set for the video by design. To rebuild, submit a new job with a different config (`reuse=false`), or delete the volume and let the bootstrap run again.
+`POST /api/videos/{id}/process` only queues a job in PostgreSQL.
+To run it, start the worker on a machine that has the dataset, the weights and the `inference` extra:
+
+```bash
+DATABASE_URL="<direct connection string>" .venv/bin/python -m app.worker --once
+```
+
+A new successful job replaces the previous result set, so copy its evidence JPEGs from `artifacts/evidence` to `seeds/evidence`, commit them and redeploy.
+
+## Limits
+
+- Container functions and Services are in beta on Vercel.
+- Both images are larger than the standard function size and rely on Vercel's large functions beta (up to 5 GB). New projects have it by default; for an existing project set `VERCEL_SUPPORT_LARGE_FUNCTIONS=1`.
+- A function stops after 5 idle minutes in production, so the first visit after a quiet period is slower.
+- Streamlit keeps a WebSocket open, and Vercel closes it at the function's maximum duration (300 s by default). The page reconnects by itself, but if it reaches a different instance, the assistant's chat history and an unfinished live patrol start again.
+- A response may not exceed 4.5 MB.
+- The public API has no authentication. It serves footage from a public research dataset. Do not register private footage on this deployment.

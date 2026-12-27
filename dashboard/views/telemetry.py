@@ -30,8 +30,13 @@ stride = st.select_slider(
     value=60,
     format_func=lambda value: f"every {value} frame(s)",
 )
-payload = api_get(f"/api/videos/{video_id}/telemetry", stride=stride, limit=20000)
-rows = payload["telemetry"]
+PAGE = 10_000  # About 3.6 MB of JSON; Vercel rejects responses over 4.5 MB.
+rows = []
+while True:
+    page = api_get(f"/api/videos/{video_id}/telemetry", stride=stride, limit=PAGE, offset=len(rows))["telemetry"]
+    rows += page
+    if len(page) < PAGE:
+        break
 if not rows:
     st.warning("No telemetry rows indexed for this video.")
     st.stop()

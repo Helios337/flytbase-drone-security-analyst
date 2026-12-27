@@ -10,7 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import pandas as pd
 import streamlit as st
 
-from lib import api_get, draw_overlay, hhmmss, page_header, pick_video, read_frame, videos_or_warn
+from lib import api_get, data_uri, draw_overlay, hhmmss, page_header, pick_video, read_frame, videos_or_warn
 
 page_header(
     "Frame explorer",
@@ -71,7 +71,7 @@ if image is None:
 else:
     overlay_items = tracks if tracks else detections
     st.image(
-        draw_overlay(image, overlay_items),
+        data_uri(draw_overlay(image, overlay_items)),
         caption=(
             f"Frame {frame_index} at {hhmmss(frame['pts_s'])} - "
             f"{len(detections)} detections, {len(tracks)} tracked boxes. "

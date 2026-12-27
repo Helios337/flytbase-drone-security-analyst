@@ -7,11 +7,10 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-import httpx
 import pandas as pd
 import streamlit as st
 
-from lib import api_get, api_post, api_url, hhmmss, page_header, pick_video, videos_or_warn
+from lib import api_get, api_image, api_post, data_uri, hhmmss, page_header, pick_video, videos_or_warn
 
 page_header(
     "Rule events",
@@ -126,8 +125,6 @@ else:
             st.caption(f"Frame {item['frame_index']} at {item['pts_s']:.2f} s")
             if item.get("url"):
                 try:
-                    response = httpx.get(api_url(item["url"]), timeout=30)
-                    response.raise_for_status()
-                    st.image(response.content, use_container_width=True)
+                    st.image(data_uri(api_image(item["url"])), use_container_width=True)
                 except Exception as exc:  # noqa: BLE001
                     st.caption(f"Evidence image unavailable: {exc}")

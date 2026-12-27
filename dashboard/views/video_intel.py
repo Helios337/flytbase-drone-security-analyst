@@ -9,9 +9,10 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+import httpx
 import streamlit as st
 
-from lib import SEVERITY_COLORS, api_get, api_url, hero, page_header, pick_video, tag, videos_or_warn
+from lib import SEVERITY_COLORS, api_get, api_image, data_uri, hero, page_header, pick_video, tag, videos_or_warn
 
 page_header(
     "Video intelligence",
@@ -87,7 +88,11 @@ for start in range(0, len(captions), 3):
     columns = st.columns(3)
     for column, caption in zip(columns, captions[start : start + 3]):
         with column, st.container(border=True):
-            st.image(api_url(f"/api/videos/{video_id}/frames/{caption['frame_index']}/image?width=640"), use_container_width=True)
+            try:
+                jpeg = api_image(f"/api/videos/{video_id}/frames/{caption['frame_index']}/image?width=640")
+                st.image(data_uri(jpeg), use_container_width=True)
+            except httpx.HTTPError as exc:
+                st.caption(f"Frame image unavailable: {exc}")
             color = SEVERITY_COLORS.get(caption["risk_level"], "#64748B")
             when = tag("t=%.1fs" % caption["pts_s"])
             which = tag("frame %d" % caption["frame_index"])

@@ -20,7 +20,6 @@ from dataclasses import dataclass
 from types import SimpleNamespace
 
 import numpy as np
-import torch
 
 from app.perception.detector import FrameDetections
 
@@ -157,6 +156,8 @@ class ByteTrackTracker:
 
 
 def _to_boxes(detections, height: int, width: int):
+    # Imported here so the API, which only needs TrackerConfig, runs without PyTorch.
+    import torch
     from ultralytics.engine.results import Boxes
 
     count = len(detections)
@@ -172,6 +173,7 @@ def _to_boxes(detections, height: int, width: int):
 
 
 def _empty_boxes(height: int, width: int):
+    import torch
     from ultralytics.engine.results import Boxes
 
     return Boxes(torch.zeros((0, 6), dtype=torch.float32), orig_shape=(height, width))
