@@ -6,6 +6,7 @@ reads PostgreSQL. It never invents counts or demo rows.
 
 from __future__ import annotations
 
+import base64
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
@@ -75,15 +76,30 @@ def hhmmss(seconds: float | None) -> str:
     return f"{total // 3600:02d}:{(total % 3600) // 60:02d}:{total % 60:02d}"
 
 
+@st.cache_data(max_entries=128, show_spinner=False)
+def api_image(path: str) -> bytes:
+    """Fetch an immutable JPEG from the API. The browser may not be able to reach the API itself."""
+    response = httpx.get(api_url(path), timeout=60)
+    response.raise_for_status()
+    return response.content
+
+
+def data_uri(jpeg: bytes) -> str:
+    """Inline image for st.image.
+
+    Streamlit otherwise serves images from the memory of one process, and on Vercel the
+    browser's follow-up request can reach another instance that does not have them.
+    """
+    return "data:image/jpeg;base64," + base64.b64encode(jpeg).decode()
+
+
 def read_frame(video_id: str, frame_index: int) -> np.ndarray | None:
     """Fetch the original frame as a JPEG from the API. Frames are never stored in the DB."""
-    response = httpx.get(
-        api_url(f"/api/videos/{video_id}/frames/{frame_index}/image"), timeout=60
-    )
-    if response.status_code != 200:
+    try:
+        jpeg = api_image(f"/api/videos/{video_id}/frames/{frame_index}/image")
+    except httpx.HTTPStatusError:
         return None
-    image = cv2.imdecode(np.frombuffer(response.content, np.uint8), cv2.IMREAD_COLOR)
-    return image
+    return cv2.imdecode(np.frombuffer(jpeg, np.uint8), cv2.IMREAD_COLOR)
 
 
 CLASS_COLORS = {
@@ -101,8 +117,8 @@ CLASS_COLORS = {
 DEFAULT_COLOR = (200, 200, 200)
 
 
-def draw_overlay(image: np.ndarray, boxes: list[dict[str, Any]]) -> np.ndarray:
-    """Draw stored boxes on the source frame. Labels come from the database rows."""
+def draw_overlay(image: np.ndarray, boxes: list[dict[str, Any]]) -> bytes:
+    """Draw stored boxes on the source frame, as a JPEG. Labels come from the database rows."""
     canvas = image.copy()
     for item in boxes:
         bbox = item["bbox"]
@@ -124,7 +140,7 @@ def draw_overlay(image: np.ndarray, boxes: list[dict[str, Any]]) -> np.ndarray:
             1,
             cv2.LINE_AA,
         )
-    return cv2.cvtColor(canvas, cv2.COLOR_BGR2RGB)
+    return cv2.imencode(".jpg", canvas, [cv2.IMWRITE_JPEG_QUALITY, 90])[1].tobytes()
 
 
 # ---------------------------------------------------------------------------

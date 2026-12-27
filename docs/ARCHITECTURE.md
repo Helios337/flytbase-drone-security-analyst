@@ -126,3 +126,5 @@ The agent is a natural-language interface to the evidence store, not a surveilla
 The dataset and model weights are mounted read-only from the host.
 Alembic migrations run at API and worker start, so the schema is reproducible.
 In a container the detector runs on CPU; MPS is a local-only convenience.
+
+The public deployment runs on Vercel without the worker: `Dockerfile.api` and `Dockerfile.dashboard` are two container services that serve stored results (see `docs/DEPLOYMENT.md`).

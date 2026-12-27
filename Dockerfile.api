@@ -1,0 +1,33 @@
+# API image for Vercel. It serves stored results, so it has no PyTorch and no worker.
+FROM python:3.11-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    DATA_ROOT=/opt/assets/airlock \
+    MODEL_WEIGHTS=/opt/assets/models/yolo11s-visdrone.pt \
+    ARTIFACTS_ROOT=/app/seeds
+
+# ffmpeg/ffprobe read the original video.
+RUN sed -i 's|http://deb.debian.org|https://deb.debian.org|g; s|http://security.debian.org|https://security.debian.org|g' \
+        /etc/apt/sources.list.d/debian.sources \
+    && apt-get update \
+    && apt-get install -y --no-install-recommends ffmpeg \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+
+COPY pyproject.toml ./
+COPY app ./app
+RUN pip install .
+
+# Containers on Vercel have no volume, so the recorded clip is part of the image.
+# The script fails the build if the download is partial or its checksum differs.
+COPY scripts/bootstrap_dataset.py ./scripts/
+RUN python scripts/bootstrap_dataset.py
+
+# seeds/evidence holds the evidence frames of the verified run.
+COPY seeds ./seeds
+
+# Vercel routes to port 80 unless the project sets PORT.
+CMD ["sh", "-c", "exec uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-80}"]

@@ -12,11 +12,7 @@ Every patrol alert proposes concrete drone and guard actions.
 Safety returns to dock and passive recording run on their own; anything that flies, lights, speaks or calls someone waits for an operator's approval and then goes through a dispatch adapter (simulated).
 A labelled evaluation of 16 patrols measures recall, false alarms, latency and citation grounding for the rule parser and for Gemini side by side.
 
-Live deployment:
-
-- Dashboard: https://dashboard-production-e1eea9ba.up.railway.app
-- API: https://app-production-ad63d3d1.up.railway.app/api/health
-- API docs: https://app-production-ad63d3d1.up.railway.app/docs
+It deploys to Vercel as one project: the dashboard at `/`, the API under `/api` and its docs at `/docs` (see [Vercel](#vercel)).
 
 What the outputs look like (real output of the patrol pipeline):
 
@@ -51,7 +47,7 @@ Actions  02:30 record_clip   executed  auto: passive capture   START_RECORDING 1
 - [Setup](#setup)
 - [Running it](#running-it)
 - [Docker Compose](#docker-compose)
-- [Railway](#railway)
+- [Vercel](#vercel)
 - [Testing](#testing)
 - [Configuration](#configuration)
 - [Repository layout](#repository-layout)
@@ -469,18 +465,17 @@ The dataset and weights are mounted read-only from the host, and container infer
 The worker waits for the API health check, and the schema is applied by the API container at start.
 Compose is the reproducible local demo; it is not a production deployment.
 
-## Railway
+## Vercel
 
-The live deployment runs the same image as two services.
+`vercel.json` deploys two container services on one domain.
 
-- `app`: FastAPI plus one worker process, with a volume at `/data` for evidence. The dataset and weights are baked into the image at build time, because the video alone is 659 MB and the volume is 500 MB.
-- `dashboard`: a small image without torch or the video, talking to the API over HTTPS.
-- `Postgres`: managed by Railway.
+- `api`: FastAPI over the stored results. The recorded clip is baked into the image at build time, because functions have no volume.
+- `dashboard`: a small Streamlit image without PyTorch or the video, talking to the API over a private service binding.
 
-The public deployment is preloaded with the rows of the verified local run, so the dashboard has real data on first visit instead of waiting hours for a CPU inference pass.
-`scripts/seed_results.py` performs that restore once, guarded by a marker file, and the worker then reuses the succeeded job.
+PostgreSQL is a hosted database attached to the project, loaded once with the rows of the verified local run.
+The detection worker is not deployed, because a full CPU pass takes hours and a function may run for minutes.
 
-Exact variables, CLI commands and first-boot behaviour: `docs/DEPLOYMENT.md`.
+Setup steps, variables and limits: `docs/DEPLOYMENT.md`.
 
 ## Testing
 
@@ -488,7 +483,7 @@ Exact variables, CLI commands and first-boot behaviour: `docs/DEPLOYMENT.md`.
 .venv/bin/python -m pytest -q
 ```
 
-158 tests pass with no network access: LLM paths are tested with fake clients, and `tests/conftest.py` forces the deterministic provider so a developer's key is never used.
+159 tests pass with no network access: LLM paths are tested with fake clients, and `tests/conftest.py` forces the deterministic provider so a developer's key is never used.
 
 `tests/test_scenario.py` covers the brief's own cases word for word ("truck logged correctly", "alert raised at midnight"), every patrol rule with a negative case, entity memory, live ingest, the index queries, the API round trip and the deterministic agent.
 `tests/test_response.py` covers the open gate or door rule with its negative cases, each playbook, automatic return to dock, approval and rejection, the `409` on a second decision, the preflight refusal, de-duplication, reset, the action API, the template-version rebuild, and a floor on the parser's evaluation scores.
@@ -516,7 +511,6 @@ All settings come from environment variables or `.env`; see `.env.example`.
 | Inference | `INFERENCE_FPS`, `DETECTOR_BACKEND`, `MODEL_WEIGHTS`, `IMGSZ`, `CONF_THRESHOLD`, `IOU_THRESHOLD`, `DEVICE` |
 | Models | `OPENROUTER_API_KEY`, `LLM_MODEL`, `VISION_MODEL`, `LLM_BASE_URL`, `AGENT_PROVIDER` (`auto`, `llm`, `deterministic`), `CAPTION_INTERVAL_S`, `SUMMARY_SEGMENT_S` |
 | Services | `API_HOST`, `API_PORT`, `API_BASE_URL`, `WORKER_POLL_INTERVAL_S`, `WORKER_LEASE_S` |
-| Deployment | `SERVICE_ROLE`, `AUTO_PROCESS`, `SEED_DB_FILE` |
 
 Zones and rules live in `app/security/rules.yaml`, are versioned, and are synced into the database at registration.
 Secrets are read from the environment and never committed; `.env` is gitignored.
@@ -527,7 +521,9 @@ Secrets are read from the environment and never committed; `.env` is gitignored.
 app/                 API, ingestion, perception, context, security, agent, database
 dashboard/           Streamlit app and pages
 migrations/          Alembic revisions
-scripts/             bootstrap, asset baking, seeding, container start scripts, smoke slice
+scripts/             dataset bootstrap, smoke slice
+seeds/               AI captions, evaluation results and evidence frames of the verified run
+vercel.json          Vercel services and routing
 tests/               unit, database and real-data tests
 docs/                requirements, plan, audit, architecture, experiments, limits, deploy
 data/                dataset, gitignored
@@ -541,7 +537,7 @@ artifacts/           manifests, overlays and evidence JPEGs, gitignored
 - `docs/ARCHITECTURE.md`: modules, data flow, storage decisions and boundaries.
 - `docs/EXPERIMENTS.md`: detector comparison, sampling rate, threshold experiments and full-run metrics.
 - `docs/LIMITATIONS.md`: twelve measured or structural limits and what each one rules out.
-- `docs/DEPLOYMENT.md`: Railway services, volumes, variables, seeding and first-boot behaviour.
+- `docs/DEPLOYMENT.md`: Vercel services, database setup, variables, checks and limits.
 
 ## Limitations
 

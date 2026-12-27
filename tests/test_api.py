@@ -6,11 +6,15 @@ rows and the whole test still rolls back.
 
 from __future__ import annotations
 
+import subprocess
+import sys
+
 import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import select
 
 from app.api.deps import get_session
+from app.config import PROJECT_ROOT
 from app.database.models import Alert, Event, ProcessingJob, VideoAsset
 from app.main import app as fastapi_app
 
@@ -216,3 +220,12 @@ def test_process_reuses_a_succeeded_job_with_the_same_config(client, seeded, db_
 
     assert second["job_id"] == first["job_id"]
     assert second["created"] is False
+
+
+def test_api_starts_without_pytorch():
+    """The Vercel API image has no PyTorch, so importing the app must not need it."""
+    code = "import sys; sys.modules.update(torch=None, ultralytics=None); import app.main"
+    result = subprocess.run(
+        [sys.executable, "-c", code], capture_output=True, text=True, cwd=PROJECT_ROOT, check=False
+    )
+    assert result.returncode == 0, result.stderr
